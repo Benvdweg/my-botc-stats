@@ -58,12 +58,13 @@ You need two values from Supabase. To find them:
 3. Your Project URL is: `https://` + your Project ID + `.supabase.co`
    - Example: if your Project ID is `lusnxllufwpptzwswctj`, your URL is `https://lusnxllufwpptzwswctj.supabase.co`
 
-**Anon Key:**
+**Publishable Key:**
 1. Go to **Settings** > **API Keys**
-2. Click the **"Legacy anon, service_role API keys"** tab
-3. Find the **anon public** key and click **Copy** (it's a long string starting with `eyJhb...`)
+2. Find the **Publishable key** (create one if there is none yet) and copy it (it starts with `sb_publishable_`)
 
-> **Important:** Use the key from the **"Legacy"** tab (starts with `eyJhb...`), NOT the "Publishable key" tab (starts with `sb_publishable_`).
+> **Important:** Never use a key that starts with `sb_secret_`: it gives full access to your database. The publishable key is meant to be public.
+
+> **Using an older key?** Supabase is retiring the legacy `anon` key (starts with `eyJhb...`). Replace it with the publishable key; the setting is still called `supabaseAnonKey`.
 
 Now edit your config file on GitHub:
 1. In your new repo, navigate to **botc-web > js > site-config.js**
@@ -73,7 +74,7 @@ Now edit your config file on GitHub:
 ```javascript
 const SITE_CONFIG = {
     supabaseUrl: 'https://your-project-id.supabase.co',    // https:// + your Project ID + .supabase.co
-    supabaseAnonKey: 'eyJhbGci...',                         // your anon public key from the Legacy tab
+    supabaseAnonKey: 'sb_publishable_...',               // your Publishable key
     communityName: 'My BotC Group',                         // your group's name
     minGamesForLeaderboard: 1,
 };
@@ -121,7 +122,7 @@ All settings are in `botc-web/js/site-config.js` (edit via the pencil icon on Gi
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `supabaseUrl` | `YOUR_SUPABASE_URL` | Your Supabase Project URL |
-| `supabaseAnonKey` | `YOUR_SUPABASE_ANON_KEY` | Your **anon public** key from the Legacy tab (starts with `eyJhb...`) |
+| `supabaseAnonKey` | `YOUR_SUPABASE_ANON_KEY` | Your Supabase **Publishable key** (starts with `sb_publishable_`) |
 | `communityName` | `Blood on the Clocktower` | Shown in the site header |
 | `minGamesForLeaderboard` | `1` | Min games to appear on leaderboard |
 | `defaultRating` | `1500` | Starting ELO for new players |

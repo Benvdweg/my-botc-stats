@@ -9,11 +9,12 @@ const SITE_CONFIG = {
     // ==========================================
     // REQUIRED: Supabase Connection
     // ==========================================
-    // Get these from: Supabase Dashboard > Settings > API
+    // Get these from: Supabase Dashboard > Settings > API Keys
+    // Never put a secret key (sb_secret_...) here!
     // Leave as-is to use demo mode with sample data.
 
     supabaseUrl: 'https://zovrdisqarvuegdbuucp.supabase.co',           // e.g., 'https://abcdefgh.supabase.co'
-    supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpvdnJkaXNxYXJ2dWVnZGJ1dWNwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NzA2NDAsImV4cCI6MjA5MzU0NjY0MH0.2lE21locBSESl34HHFkgww99hyFdRkzOalF8ms2SXIs',   // The "anon public" key
+    supabaseAnonKey: 'sb_publishable_-LjaJg8si_Irt2K0GlxsEQ_F4rL1oFE',   // The "Publishable key" (safe to be public)
 
     // ==========================================
     // OPTIONAL: Customize Your Site
