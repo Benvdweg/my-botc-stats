@@ -19,3 +19,6 @@ table_screenshots/
 # Temp files
 *.tmp
 *.log
+
+# Node.js (tests)
+node_modules/

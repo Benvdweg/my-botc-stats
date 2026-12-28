@@ -51,3 +51,29 @@ export function mergeNameVariants(games) {
         story_teller: game.story_teller && splitStorytellers(game.story_teller).map(fix).join('+')
     }));
 }
+
+/**
+ * Parse game range input such as "67-69" or "67"
+ * @param {string} text
+ * @returns {{start: number|null, end: number|null}}
+ */
+export function parseGameRange(text) {
+    const rangeStr = text.trim();
+    if (!rangeStr) {
+        return { start: null, end: null };
+    }
+
+    const parts = rangeStr.split('-');
+    if (parts.length > 2) return { start: null, end: null };
+
+    const [start, end] = [parts[0], parts[parts.length - 1]].map(part => {
+        const number = parseInt(part, 10);
+        return Number.isNaN(number) ? null : number;
+    });
+
+    // Accept a reversed range such as 69-67
+    if (start !== null && end !== null && start > end) {
+        return { start: end, end: start };
+    }
+    return { start, end };
+}

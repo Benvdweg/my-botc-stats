@@ -121,7 +121,7 @@ All settings are in `botc-web/js/site-config.js` (edit via the pencil icon on Gi
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `supabaseUrl` | `YOUR_SUPABASE_URL` | Your Supabase Project URL |
-| `supabaseAnonKey` | `YOUR_SUPABASE_ANON_KEY` | Your Supabase Publishable key |
+| `supabaseAnonKey` | `YOUR_SUPABASE_ANON_KEY` | Your **anon public** key from the Legacy tab (starts with `eyJhb...`) |
 | `communityName` | `Blood on the Clocktower` | Shown in the site header |
 | `minGamesForLeaderboard` | `1` | Min games to appear on leaderboard |
 | `defaultRating` | `1500` | Starting ELO for new players |
@@ -145,12 +145,26 @@ botc-web/
     analyticsApp.js   # Analytics page controller
     autocomplete.js   # Smart input suggestions
     config.js         # Character & script definitions
+    playerInput.js    # Reads and checks the player lines
+    utils.js          # Shared helpers
     settings.js       # Colorblind mode
 setup/
   schema.sql          # Database setup (run first)
   migrations/         # Updates for existing databases
   seed-data.sql       # Sample data for Supabase (optional)
+tests/                # Automated tests (only needed for development)
 ```
+
+## Tests
+
+Only needed if you change the code. Requires [Node.js](https://nodejs.org) 22 or newer:
+
+```
+npm install
+npm test
+```
+
+The database tests run in a temporary in-memory database; your Supabase data is never touched. GitHub also runs the tests on every push.
 
 ## Staying updated
 

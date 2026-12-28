@@ -6,7 +6,7 @@ import { recalcAll, getLeaderboard, pctToStr, getRatingDelta } from './elo.js';
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { initGameEntry, updatePlayerNames } from './gameEntry.js';
 import { categorizeScript, setScriptCategories } from './config.js';
-import { escapeHtml, updateScrollLock } from './utils.js';
+import { escapeHtml, parseGameRange, updateScrollLock } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 
 // Global state
@@ -52,7 +52,7 @@ async function init() {
         if (isDemoMode()) {
             const banner = document.createElement('div');
             banner.className = 'demo-banner';
-            banner.innerHTML = 'Demo Mode — showing sample data. <a href="https://github.com/RossFW/botc-stats#quick-start-5-steps" target="_blank">Set up your own</a>';
+            banner.innerHTML = 'Demo Mode — showing sample data. <a href="https://github.com/RossFW/botc-stats#quick-start-20-minutes" target="_blank">Set up your own</a>';
             document.querySelector('.container').prepend(banner);
         }
 
@@ -213,35 +213,10 @@ function updateStatsSummary() {
 }
 
 /**
- * Parse game range input
- * @returns {{start: number|null, end: number|null}}
- */
-function parseGameRange() {
-    const rangeStr = gameRangeInput.value.trim();
-    if (!rangeStr) {
-        return { start: null, end: null };
-    }
-
-    const parts = rangeStr.split('-');
-    if (parts.length > 2) return { start: null, end: null };
-
-    const [start, end] = [parts[0], parts[parts.length - 1]].map(part => {
-        const number = parseInt(part, 10);
-        return Number.isNaN(number) ? null : number;
-    });
-
-    // Accept a reversed range such as 69-67
-    if (start !== null && end !== null && start > end) {
-        return { start: end, end: start };
-    }
-    return { start, end };
-}
-
-/**
  * Render the leaderboard table
  */
 function renderLeaderboard() {
-    const { start, end } = parseGameRange();
+    const { start, end } = parseGameRange(gameRangeInput.value);
 
     // Sort the leaderboard
     const sortedLeaderboard = [...leaderboard].sort((a, b) => {

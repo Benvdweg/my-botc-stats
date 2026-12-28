@@ -56,7 +56,7 @@ async function loadData() {
     if (isDemoMode()) {
         const banner = document.createElement('div');
         banner.className = 'demo-banner';
-        banner.innerHTML = 'Demo Mode — showing sample data. <a href="https://github.com/RossFW/botc-stats#quick-start-5-steps" target="_blank">Set up your own</a>';
+        banner.innerHTML = 'Demo Mode — showing sample data. <a href="https://github.com/RossFW/botc-stats#quick-start-20-minutes" target="_blank">Set up your own</a>';
         document.querySelector('.container').prepend(banner);
     }
 
