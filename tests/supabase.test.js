@@ -29,7 +29,7 @@ globalThis.document = {
     head: { appendChild: script => setTimeout(() => script.onload()) }
 };
 
-const { fetchGames, searchGames, isDemoMode } = await import('../botc-web/js/supabase.js');
+const { fetchGames, isDemoMode } = await import('../botc-web/js/supabase.js');
 const options = { skip: isDemoMode() && 'Supabase is not configured' };
 
 test('fetches all games, also above 1000', options, async () => {
@@ -39,21 +39,4 @@ test('fetches all games, also above 1000', options, async () => {
     assert.equal(games.length, 2345);
     assert.equal(games.at(-1).game_id, 2345);
     assert.equal(requests.length, 3);
-});
-
-test('search text cannot break or extend the filter', options, async () => {
-    const filterFor = async text => {
-        requests = [];
-        await searchGames(text);
-        return requests[0].or[0][0];
-    };
-    assert.match(await filterFor('a, (b)'), /^story_teller\.ilike\."%a,_\(b\)%",/);
-    assert.match(await filterFor('say "hi"'), /ilike\."%say_\\"hi\\"%"/);
-    assert.match(await filterFor('100%'), /ilike\."%100\\\\%%"/);
-});
-
-test('a number searches by game number', options, async () => {
-    requests = [];
-    await searchGames('42');
-    assert.deepEqual(requests[0].eq, [['game_id', 42]]);
 });

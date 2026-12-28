@@ -1,408 +1,101 @@
 /**
- * Blood on the Clocktower Stats - Main Application
+ * Ranking page.
  */
 
-import { recalcAll, getLeaderboard, pctToStr, getRatingDelta, sortLeaderboard } from './elo.js';
-import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
-import { initGameEntry, updatePlayerNames } from './gameEntry.js';
+import { fetchGames, fetchScripts } from './supabase.js';
 import { categorizeScript, learnScriptSizes, setScriptCategories } from './config.js';
-import { renderRatingChart } from './ratingChart.js';
-import { escapeHtml, onActivate, parseGameRange, profileUrl, updateScrollLock } from './utils.js';
-import SITE_CONFIG from './site-config.js';
+import { getLeaderboard, getRatingDelta, MIN_GAMES_FOR_LEADERBOARD, recalcAll, sortLeaderboard } from './elo.js';
+import { initGameForm } from './gameForm.js';
+import { showPage } from './page.js';
+import { escapeHtml, onActivate, parseGameRange, plural, profileUrl } from './utils.js';
 
-// Global state
-let gameLog = [];
-let players = {};
+const byId = id => document.getElementById(id);
+
+let games = [];
 let leaderboard = [];
-let currentSort = { column: 'rating', ascending: false };
-let currentGameTypeFilter = 'all'; // 'all' | 'normal' | 'teensyville'
+let sort = { column: 'rating', ascending: false };
 
-// DOM Elements
-const loadingEl = document.getElementById('loading');
-const errorEl = document.getElementById('error');
-const contentEl = document.getElementById('content');
-const tableBodyEl = document.getElementById('leaderboard-body');
-const gameRangeInput = document.getElementById('game-range');
-const clearRangeBtn = document.getElementById('clear-range');
-const gameTypeFilterEl = document.getElementById('game-type-filter');
+showPage(async () => {
+    const [allGames, scripts] = await Promise.all([fetchGames(), fetchScripts()]);
+    games = allGames;
+    setScriptCategories(scripts);
+    learnScriptSizes(games);
+    initGameForm(games);
 
-// Stats elements
-const totalGamesEl = document.getElementById('total-games');
-const totalPlayersEl = document.getElementById('total-players');
-const goodWinsEl = document.getElementById('good-wins');
-const evilWinsEl = document.getElementById('evil-wins');
-const goodWinsCountEl = document.getElementById('good-wins-count');
-const evilWinsCountEl = document.getElementById('evil-wins-count');
-const winBarGoodEl = document.getElementById('win-bar-good');
-const winBarEvilEl = document.getElementById('win-bar-evil');
+    byId('type').addEventListener('change', calculate);
+    byId('range').addEventListener('input', render);
+    document.querySelectorAll('th[data-sort]').forEach(header => onActivate(header, () => {
+        const column = header.dataset.sort;
+        const ascending = sort.column === column ? !sort.ascending : column === 'name' || column === 'rank';
+        sort = { column, ascending };
+        render();
+    }));
+    calculate();
+});
 
-/**
- * Initialize the application
- */
-async function init() {
-    try {
-        showLoading();
+function calculate() {
+    const type = byId('type').value;
+    const selected = type === 'all' ? games : games.filter(game => categorizeScript(game.game_mode) === type);
+    leaderboard = getLeaderboard(recalcAll(selected), undefined, true);
 
-        // Apply community name from config
-        const h1 = document.querySelector('header h1');
-        if (h1 && SITE_CONFIG.communityName) {
-            h1.textContent = SITE_CONFIG.communityName;
+    byId('rating-note').hidden = type === 'all';
+    byId('rating-note').textContent = `Separate ratings, calculated from ${type} games only.`;
+    renderWinBar(selected);
+    render();
+}
+
+function renderWinBar(selected) {
+    const good = selected.filter(game => game.winning_team === 'Good').length;
+    const evil = selected.length - good;
+    byId('win-bar').hidden = selected.length === 0;
+    byId('win-bar').innerHTML = [['good', 'Good', good], ['evil', 'Evil', evil]]
+        .filter(([, , wins]) => wins > 0)
+        .map(([className, team, wins]) => {
+            const percent = wins / selected.length * 100;
+            return `<span class="${className}" style="width: ${percent}%">${team} won ${wins} (${percent.toFixed(0)}%)</span>`;
+        }).join('');
+}
+
+function percentCell(value, className = '') {
+    if (value === null) return `<td class="pct ${className}">-</td>`;
+    return `<td class="pct ${className}">${value.toFixed(0)}% <i><b style="width: ${value}%"></b></i></td>`;
+}
+
+function render() {
+    const { start, end } = parseGameRange(byId('range').value);
+    const showChange = start !== null && end !== null;
+    byId('change-header').hidden = !showChange;
+
+    document.querySelectorAll('th[data-sort]').forEach(header => {
+        const active = header.dataset.sort === sort.column;
+        header.classList.toggle('sorted-asc', active && sort.ascending);
+        header.classList.toggle('sorted-desc', active && !sort.ascending);
+    });
+
+    const rows = [];
+    for (const player of sortLeaderboard(leaderboard, sort.column, sort.ascending)) {
+        if (player.provisional && !rows.some(row => row.className === 'group')) {
+            const group = document.createElement('tr');
+            group.className = 'group';
+            group.innerHTML = `<td colspan="8">Fewer than ${plural(MIN_GAMES_FOR_LEADERBOARD, 'game')}, no rank yet</td>`;
+            rows.push(group);
         }
 
-        // Show demo banner if in demo mode
-        if (isDemoMode()) {
-            const banner = document.createElement('div');
-            banner.className = 'demo-banner';
-            banner.innerHTML = 'Demo Mode — showing sample data. <a href="https://github.com/RossFW/botc-stats#quick-start-20-minutes" target="_blank">Set up your own</a>';
-            document.querySelector('.container').prepend(banner);
-        }
-
-        // Fetch scripts first so categorizeScript() knows custom categories
-        try {
-            const scripts = await fetchScripts();
-            setScriptCategories(scripts);
-        } catch (e) {
-            console.warn('Could not load scripts for categorization:', e);
-        }
-
-        // Fetch game data
-        gameLog = await fetchGames();
-        learnScriptSizes(gameLog);
-
-        // Calculate ELO ratings based on current filter
-        recalcForFilter();
-
-        // Update stats summary
-        updateStatsSummary();
-
-        // Render the leaderboard
-        renderLeaderboard();
-
-        // Set up event listeners
-        setupEventListeners();
-
-        // Initialize game entry module with refresh callback and player names from Supabase
-        const playerNames = [...new Set(gameLog.flatMap(g => g.players.map(p => p.name)))].sort();
-        initGameEntry(refreshData, playerNames);
-
-        showContent();
-    } catch (error) {
-        console.error('Failed to initialize:', error);
-        showError(error.message);
-    }
-}
-
-/**
- * Show loading state
- */
-function showLoading() {
-    loadingEl.style.display = 'flex';
-    errorEl.style.display = 'none';
-    contentEl.style.display = 'none';
-}
-
-/**
- * Show error state
- */
-function showError(message) {
-    loadingEl.style.display = 'none';
-    errorEl.style.display = 'block';
-    errorEl.querySelector('.error-text').textContent = message;
-    contentEl.style.display = 'none';
-}
-
-/**
- * Show main content
- */
-function showContent() {
-    loadingEl.style.display = 'none';
-    errorEl.style.display = 'none';
-    contentEl.style.display = 'block';
-}
-
-/**
- * Refresh data from the database (called after game is added)
- */
-async function refreshData() {
-    try {
-        // Refetch scripts (in case new ones were added) and games
-        try {
-            const scripts = await fetchScripts();
-            setScriptCategories(scripts);
-        } catch (e) {
-            console.warn('Could not refresh scripts:', e);
-        }
-
-        // Refetch games
-        gameLog = await fetchGames();
-        learnScriptSizes(gameLog);
-
-        // Recalculate ELO ratings based on current filter
-        recalcForFilter();
-
-        // Update display
-        updateStatsSummary();
-        renderLeaderboard();
-
-        // Update autocomplete with any new player names from Supabase
-        const updatedNames = [...new Set(gameLog.flatMap(g => g.players.map(p => p.name)))].sort();
-        updatePlayerNames(updatedNames);
-    } catch (error) {
-        console.error('Failed to refresh data:', error);
-    }
-}
-
-/**
- * Filter games by the current game type filter.
- * @returns {Array} Filtered game log
- */
-function getFilteredGames() {
-    if (currentGameTypeFilter === 'all') return gameLog;
-    const targetCategory = currentGameTypeFilter === 'normal' ? 'Normal' : 'Teensyville';
-    return gameLog.filter(g => categorizeScript(g.game_mode) === targetCategory);
-}
-
-/**
- * Recalculate ELO and leaderboard based on current game type filter.
- */
-function recalcForFilter() {
-    const filteredGames = getFilteredGames();
-    players = recalcAll(filteredGames);
-    leaderboard = getLeaderboard(players, undefined, true);
-
-    const note = document.getElementById('rating-note');
-    note.textContent = currentGameTypeFilter === 'all' ? '' :
-        `These are separate ratings, calculated from ${currentGameTypeFilter === 'normal' ? 'Normal' : 'Teensyville'} games only.`;
-}
-
-/**
- * Update the stats summary cards
- */
-function updateStatsSummary() {
-    const filteredGames = getFilteredGames();
-    const totalGames = filteredGames.length;
-    const noGamesMsg = document.getElementById('no-games-msg');
-
-    if (totalGames === 0) {
-        totalGamesEl.textContent = 0;
-        totalPlayersEl.textContent = 0;
-        if (winBarGoodEl) winBarGoodEl.style.display = 'none';
-        if (winBarEvilEl) winBarEvilEl.style.display = 'none';
-        if (noGamesMsg) noGamesMsg.style.display = 'block';
-        return;
-    }
-
-    // Hide message
-    if (noGamesMsg) noGamesMsg.style.display = 'none';
-
-    const goodWins = filteredGames.filter(g => g.winning_team === 'Good').length;
-    const evilWins = filteredGames.filter(g => g.winning_team === 'Evil').length;
-    const uniquePlayers = new Set(filteredGames.flatMap(g => g.players.map(p => p.name))).size;
-
-    totalGamesEl.textContent = totalGames;
-    totalPlayersEl.textContent = uniquePlayers;
-    const goodPct = ((goodWins / totalGames) * 100).toFixed(1);
-    const evilPct = ((evilWins / totalGames) * 100).toFixed(1);
-    goodWinsEl.textContent = `${goodPct}%`;
-    evilWinsEl.textContent = `${evilPct}%`;
-    if (goodWinsCountEl) goodWinsCountEl.textContent = goodWins;
-    if (evilWinsCountEl) evilWinsCountEl.textContent = evilWins;
-
-    // Hide bar segment when 0%, show when > 0%
-    if (winBarGoodEl) {
-        winBarGoodEl.style.display = goodWins > 0 ? '' : 'none';
-        winBarGoodEl.style.width = `${goodPct}%`;
-    }
-    if (winBarEvilEl) {
-        winBarEvilEl.style.display = evilWins > 0 ? '' : 'none';
-        winBarEvilEl.style.width = `${evilPct}%`;
-    }
-}
-
-/**
- * Render the leaderboard table
- */
-function renderLeaderboard() {
-    const { start, end } = parseGameRange(gameRangeInput.value);
-
-    // Without a range there is nothing to show in the Delta column
-    document.querySelector('.leaderboard-table').classList.toggle('no-delta', start === null || end === null);
-
-    const sortedLeaderboard = sortLeaderboard(leaderboard, currentSort.column, currentSort.ascending);
-
-    // Clear existing rows
-    tableBodyEl.innerHTML = '';
-
-    // Add rows
-    sortedLeaderboard.forEach((player, index) => {
-        const delta = getRatingDelta(player, start, end);
-        const deltaStr = delta !== null ? (delta >= 0 ? `+${delta.toFixed(1)}` : delta.toFixed(1)) : '-';
-        const deltaClass = delta !== null ? (delta > 0 ? 'delta-positive' : delta < 0 ? 'delta-negative' : '') : '';
-        const deltaTextClass = delta !== null ? (delta > 0 ? 'delta-positive-text' : delta < 0 ? 'delta-negative-text' : '') : '';
-
+        const change = showChange ? getRatingDelta(player, start, end) : null;
+        const changeText = change === null ? '-' : `${change >= 0 ? '+' : ''}${change.toFixed(1)}`;
         const row = document.createElement('tr');
-        row.className = `clickable ${deltaClass} ${player.provisional ? 'provisional' : ''}`;
-        row.dataset.playerName = player.name;
-
-        // Rank styling
-        let rankClass = '';
-        if (player.rank === 1) rankClass = 'rank-1';
-        else if (player.rank === 2) rankClass = 'rank-2';
-        else if (player.rank === 3) rankClass = 'rank-3';
-
+        row.className = player.provisional ? 'clickable provisional' : 'clickable';
         row.innerHTML = `
-            <td class="rank ${rankClass}">${player.rank ?? '-'}</td>
-            <td class="player-name">${escapeHtml(formatPlayerName(player.name))}${player.provisional ? ' <span class="provisional-label">provisional</span>' : ''}</td>
-            <td class="rating">${player.rating.toFixed(0)} <span class="rating-margin">±${player.margin.toFixed(0)}</span></td>
-            <td class="delta ${deltaTextClass}">${deltaStr}</td>
-            <td class="pct">
-                <div class="pct-bar">
-                    <span>${pctLabel(player.overallWinPct)}</span>
-                    <div class="bar">
-                        <div class="bar-fill overall" style="width: ${player.overallWinPct || 0}%"></div>
-                    </div>
-                </div>
-            </td>
-            <td class="pct">
-                <div class="pct-bar">
-                    <span>${pctLabel(player.goodWinPct)}</span>
-                    <div class="bar">
-                        <div class="bar-fill good" style="width: ${player.goodWinPct || 0}%"></div>
-                    </div>
-                </div>
-            </td>
-            <td class="pct">
-                <div class="pct-bar">
-                    <span>${pctLabel(player.evilWinPct)}</span>
-                    <div class="bar">
-                        <div class="bar-fill evil" style="width: ${player.evilWinPct || 0}%"></div>
-                    </div>
-                </div>
-            </td>
-            <td class="games">${player.gamesPlayed}</td>
-        `;
-
-        onActivate(row, () => showPlayerModal(player));
-        tableBodyEl.appendChild(row);
-    });
-
-    // Update column headers for sort indicators
-    updateSortIndicators();
-}
-
-/** Percentage, or "-" when there are no games to calculate it from */
-function pctLabel(value) {
-    return value === null ? '-' : `${pctToStr(value)}%`;
-}
-
-/**
- * Format player name for display (replace underscores with spaces)
- */
-function formatPlayerName(name) {
-    return name.replace(/_/g, ' ');
-}
-
-/**
- * Update sort indicators on column headers
- */
-function updateSortIndicators() {
-    document.querySelectorAll('.leaderboard-table th[data-sort]').forEach(th => {
-        th.classList.remove('sorted-asc', 'sorted-desc');
-        if (th.dataset.sort === currentSort.column) {
-            th.classList.add(currentSort.ascending ? 'sorted-asc' : 'sorted-desc');
-        }
-    });
-}
-
-/**
- * Set up event listeners
- */
-function setupEventListeners() {
-    // Game range input
-    gameRangeInput.addEventListener('input', () => {
-        renderLeaderboard();
-    });
-
-    // Clear range button
-    clearRangeBtn.addEventListener('click', () => {
-        gameRangeInput.value = '';
-        renderLeaderboard();
-    });
-
-    // Game type filter
-    if (gameTypeFilterEl) {
-        gameTypeFilterEl.addEventListener('change', () => {
-            currentGameTypeFilter = gameTypeFilterEl.value;
-            recalcForFilter();
-            updateStatsSummary();
-            renderLeaderboard();
-        });
+            <td class="${player.rank && player.rank <= 3 ? `rank-${player.rank}` : 'muted'}">${player.rank ?? ''}</td>
+            <td class="strong">${escapeHtml(player.name.replace(/_/g, ' '))}</td>
+            <td class="rating">${player.rating.toFixed(0)} <small>±${player.margin.toFixed(0)}</small></td>
+            ${showChange ? `<td class="${change > 0 ? 'up' : change < 0 ? 'down' : ''}">${changeText}</td>` : ''}
+            ${percentCell(player.overallWinPct)}
+            ${percentCell(player.goodWinPct, 'good wide-only')}
+            ${percentCell(player.evilWinPct, 'evil wide-only')}
+            <td class="num">${player.gamesPlayed}</td>`;
+        onActivate(row, () => { location.href = profileUrl(player.name); });
+        rows.push(row);
     }
-
-    // Column sorting
-    document.querySelectorAll('.leaderboard-table th[data-sort]').forEach(th => {
-        onActivate(th, () => {
-            const column = th.dataset.sort;
-            if (currentSort.column === column) {
-                currentSort.ascending = !currentSort.ascending;
-            } else {
-                currentSort.column = column;
-                currentSort.ascending = column === 'name' || column === 'rank';
-            }
-            renderLeaderboard();
-        });
-    });
-
-    // Modal close
-    document.querySelector('.modal-close').addEventListener('click', closePlayerModal);
-    document.querySelector('.modal-overlay').addEventListener('click', (e) => {
-        if (e.target.classList.contains('modal-overlay')) {
-            closePlayerModal();
-        }
-    });
-
-    // ESC key to close modal
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closePlayerModal();
-        }
-    });
+    byId('ranking').replaceChildren(...rows);
 }
-
-/**
- * Show player details modal with rating chart
- */
-function showPlayerModal(player) {
-    const modal = document.querySelector('.modal-overlay');
-    const modalTitle = document.querySelector('.modal h3');
-    const chartContainer = document.getElementById('rating-chart');
-
-    modalTitle.textContent = `${formatPlayerName(player.name)} - Rating History`;
-
-    document.getElementById('profile-link').href = profileUrl(player.name);
-
-    // Show modal
-    modal.classList.add('active');
-    updateScrollLock();
-
-    // Render chart using Chart.js
-    renderRatingChart(player, chartContainer);
-}
-
-/**
- * Close player modal
- */
-function closePlayerModal() {
-    const modal = document.querySelector('.modal-overlay');
-    modal.classList.remove('active');
-    updateScrollLock();
-
-    // Destroy existing chart
-    const chartContainer = document.getElementById('rating-chart');
-    if (chartContainer.chart) {
-        chartContainer.chart.destroy();
-    }
-}
-
-// Initialize app when DOM is ready
-document.addEventListener('DOMContentLoaded', init);

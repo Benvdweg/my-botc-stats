@@ -69,6 +69,7 @@ export function buildPlayerProfile(games, name, minGames = MIN_GAMES_FOR_LEADERB
     const gamesById = new Map(games.map(game => [game.game_id, game]));
 
     const roles = new Tally();
+    const scripts = new Tally();
     const teammates = new Tally();
     const opponents = new Tally();
     let streak = 0;
@@ -80,6 +81,7 @@ export function buildPlayerProfile(games, name, minGames = MIN_GAMES_FOR_LEADERB
         for (const role of new Set(record.roles)) {
             if (role) roles.add(role, record);
         }
+        scripts.add(game.game_mode || 'Unknown', record);
         for (const other of game.players) {
             if (other.name === name) continue;
             (other.team === record.team ? teammates : opponents).add(other.name, record);
@@ -107,6 +109,7 @@ export function buildPlayerProfile(games, name, minGames = MIN_GAMES_FOR_LEADERB
         good: { games: player.gamesGood, wins: player.winsGood, winPct: winPct.good },
         evil: { games: player.gamesEvil, wins: player.winsEvil, winPct: winPct.evil },
         roles: roles.list().sort(byGames),
+        scripts: scripts.list().sort(byGames),
         bestRole: roles.list(MIN_ROLE_GAMES).sort(byBest)[0] ?? null,
         bestTeammate: teammates.list(MIN_SHARED_GAMES).sort(byBest)[0] ?? null,
         toughestOpponent: opponents.list(MIN_SHARED_GAMES).sort(byWorst)[0] ?? null,

@@ -1,5 +1,5 @@
 /**
- * Rating history chart, used on the leaderboard and the player profile.
+ * Rating history chart, used on the player profile.
  */
 
 /**
@@ -20,9 +20,6 @@ export function renderRatingChart(player, container) {
 
     const ctx = container.getContext('2d');
 
-    // The rating axis follows the line color, which depends on colorblind mode
-    const ratingColor = context => context.chart.data.datasets[0].borderColor;
-
     container.chart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -31,34 +28,34 @@ export function renderRatingChart(player, container) {
                 {
                     label: 'Rating',
                     data: ratings,
-                    borderColor: '#60a5fa',
-                    backgroundColor: 'rgba(96, 165, 250, 0.1)',
+                    borderColor: '#eab54d',
+                    backgroundColor: 'rgba(234, 181, 77, 0.1)',
                     yAxisID: 'y',
                     tension: 0.1,
                     pointRadius: 3,
                 },
                 {
-                    label: 'Overall Win %',
+                    label: 'Won',
                     data: overallPcts,
-                    borderColor: '#a78bfa',
+                    borderColor: '#a08ce0',
                     borderDash: [5, 5],
                     yAxisID: 'y1',
                     tension: 0.1,
                     pointRadius: 2,
                 },
                 {
-                    label: 'Good Win %',
+                    label: 'Won as Good',
                     data: goodPcts,
-                    borderColor: '#4ade80',
+                    borderColor: '#72b7f5',
                     borderDash: [5, 5],
                     yAxisID: 'y1',
                     tension: 0.1,
                     pointRadius: 2,
                 },
                 {
-                    label: 'Evil Win %',
+                    label: 'Won as Evil',
                     data: evilPcts,
-                    borderColor: '#f87171',
+                    borderColor: '#f57c7a',
                     borderDash: [5, 5],
                     yAxisID: 'y1',
                     tension: 0.1,
@@ -76,14 +73,14 @@ export function renderRatingChart(player, container) {
             plugins: {
                 legend: {
                     labels: {
-                        color: '#eaeaea',
+                        color: '#f1eff9',
                     },
                 },
                 tooltip: {
-                    backgroundColor: '#1a1a2e',
-                    titleColor: '#eaeaea',
-                    bodyColor: '#a0a0a0',
-                    borderColor: '#2d3748',
+                    backgroundColor: '#20224a',
+                    titleColor: '#f1eff9',
+                    bodyColor: '#b0b2d3',
+                    borderColor: '#3d437c',
                     borderWidth: 1,
                 },
             },
@@ -91,14 +88,14 @@ export function renderRatingChart(player, container) {
                 x: {
                     title: {
                         display: true,
-                        text: 'Game Number',
-                        color: '#a0a0a0',
+                        text: 'Game',
+                        color: '#b0b2d3',
                     },
                     ticks: {
-                        color: '#a0a0a0',
+                        color: '#b0b2d3',
                     },
                     grid: {
-                        color: '#2d3748',
+                        color: '#3d437c',
                     },
                 },
                 y: {
@@ -108,13 +105,13 @@ export function renderRatingChart(player, container) {
                     title: {
                         display: true,
                         text: 'Rating',
-                        color: ratingColor,
+                        color: '#eab54d',
                     },
                     ticks: {
-                        color: ratingColor,
+                        color: '#eab54d',
                     },
                     grid: {
-                        color: '#2d3748',
+                        color: '#3d437c',
                     },
                 },
                 y1: {
@@ -123,11 +120,11 @@ export function renderRatingChart(player, container) {
                     position: 'right',
                     title: {
                         display: true,
-                        text: 'Win %',
-                        color: '#a78bfa',
+                        text: 'Won (%)',
+                        color: '#a08ce0',
                     },
                     ticks: {
-                        color: '#a78bfa',
+                        color: '#a08ce0',
                     },
                     grid: {
                         drawOnChartArea: false,

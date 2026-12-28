@@ -44,7 +44,8 @@ function suite(label) {
         "UPDATE games SET story_teller = 'x'", 'DELETE FROM games', 'TRUNCATE games',
         "INSERT INTO scripts (name) VALUES ('x')", 'DELETE FROM scripts',
         "SELECT check_access_code('x')", 'SELECT request_client()',
-        'SELECT * FROM games_history', 'DELETE FROM games_history', 'SELECT restore_game(1)'
+        'SELECT * FROM games_history', 'DELETE FROM games_history', 'SELECT restore_game(1)',
+        "SELECT game_date('{}', NOW())"
     ];
     for (const query of denied) {
         test(`${label}: visitor cannot: ${query}`, () => assert.rejects(visitor(query), /permission denied/));
@@ -94,8 +95,8 @@ function suite(label) {
 }
 
 suite('schema');
-test('migrations 002 and 003 can be applied again', async () => {
-    for (const file of ['002-limit-code-attempts.sql', '003-validation-and-history.sql']) {
+test('migrations can be applied again', async () => {
+    for (const file of ['002-limit-code-attempts.sql', '003-validation-and-history.sql', '004-game-date.sql']) {
         await db.exec(sql(`migrations/${file}`));
         await db.exec(sql(`migrations/${file}`));
     }
@@ -105,7 +106,7 @@ suite('after migration');
 test('schema.sql contains the same SQL as the migrations', () => {
     const normalize = text => text.replace(/\r\n/g, '\n');
     const schema = normalize(sql('schema.sql'));
-    for (const file of ['002-limit-code-attempts.sql', '003-validation-and-history.sql']) {
+    for (const file of ['002-limit-code-attempts.sql', '003-validation-and-history.sql', '004-game-date.sql']) {
         const body = normalize(sql(`migrations/${file}`)).split('\nBEGIN;\n')[1].split('\nCOMMIT;')[0].trim();
         assert.ok(schema.includes(body), `${file} differs from schema.sql`);
     }
@@ -173,4 +174,18 @@ test('changed and deleted games can be restored', async () => {
     await db.query('SELECT restore_game($1, $2)', [again, 900]);
     assert.equal((await current(900)).story_teller, 'S');
     assert.equal((await current(other.game_id)).story_teller, 'Other');
+});
+
+test('the date can be chosen and changed', async () => {
+    const day = game => new Date(game.date).toISOString().slice(0, 10);
+    const today = new Date().toISOString().slice(0, 10);
+    assert.equal(day(await call('submit_game', [SUBMIT, NEW_GAME])), today);
+
+    const game = await call('submit_game', [SUBMIT, { ...NEW_GAME, date: '2026-05-04' }]);
+    assert.equal(day(game), '2026-05-04');
+    assert.equal(day(await call('update_game', [EDIT, game.game_id, NEW_GAME])), '2026-05-04', 'kept when not sent');
+    assert.equal(day(await call('update_game', [EDIT, game.game_id, { ...NEW_GAME, date: '2026-05-05' }])), '2026-05-05');
+    for (const date of ['2999-01-01', '1999-12-31', '2026-02-31', 'yesterday', '']) {
+        await assert.rejects(call('submit_game', [SUBMIT, { ...NEW_GAME, date }]), /date/);
+    }
 });

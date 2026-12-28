@@ -108,28 +108,9 @@ export async function fetchGames() {
 }
 
 /**
- * Validate an access code using secure RPC function.
- * @param {string} code - The confirmation code to validate
- * @returns {Promise<boolean>} True if code is valid
- */
-export async function validateAccessCode(code) {
-    if (IS_DEMO) return false;
-
-    await initSupabase();
-    const { data, error } = await supabase
-        .rpc('validate_access_code', { input_code: code });
-
-    if (error) {
-        console.error('Error validating code:', error);
-        return false;
-    }
-
-    return data && data.length > 0 && data[0].is_valid === true;
-}
-
-/**
  * Submit a new game.
- * @param {Object} gameData - The game data to submit
+ * @param {Object} gameData - players, winning_team, game_mode, story_teller, modifiers,
+ *   episode_title and optionally date (YYYY-MM-DD)
  * @param {string} code - The confirmation code
  * @returns {Promise<Object>} The inserted game record
  */
@@ -140,14 +121,7 @@ export async function submitGame(gameData, code) {
     await initSupabase();
     const { data, error } = await supabase.rpc('submit_game', {
         p_code: code,
-        p_game: {
-            players: gameData.players,
-            winning_team: gameData.winning_team,
-            game_mode: gameData.game_mode,
-            story_teller: gameData.story_teller,
-            modifiers: gameData.modifiers,
-            episode_title: gameData.episode_title
-        }
+        p_game: gameData
     });
 
     if (error) {
@@ -234,68 +208,6 @@ export async function validateAccessCodeWithLevel(code) {
 }
 
 /**
- * Build a quoted "contains" pattern for a Supabase or() filter. Quoting keeps
- * commas and parentheses in the search text from breaking the filter.
- * Spaces and underscores match each other: "Sarah Lin" finds "Sarah_Lin".
- */
-function containsPattern(text) {
-    const like = text
-        .replace(/[\\%]/g, '\\$&')  // Special characters in LIKE
-        .replace(/[ _]/g, '_');       // LIKE wildcard for one character
-    return `"%${like.replace(/[\\"]/g, '\\$&')}%"`;
-}
-
-/**
- * Search games by game ID, title, storyteller, or script.
- * @param {string} query - Search query
- * @returns {Promise<Array>} Array of matching games (summary only)
- */
-export async function searchGames(query) {
-    if (IS_DEMO) {
-        const normalize = text => (text || '').toLowerCase().replace(/_/g, ' ');
-        const q = normalize(query.trim());
-        const gameIdNum = parseInt(q);
-        return DEMO_GAMES.filter(g => {
-            if (!isNaN(gameIdNum) && q === String(gameIdNum)) return g.game_id === gameIdNum;
-            return [g.story_teller, g.game_mode, g.episode_title].some(text => normalize(text).includes(q));
-        }).reverse().slice(0, 20).map(g => ({
-            game_id: g.game_id, date: g.date, game_mode: g.game_mode,
-            story_teller: g.story_teller, winning_team: g.winning_team,
-            episode_title: g.episode_title
-        }));
-    }
-
-    await initSupabase();
-
-    const trimmedQuery = query.trim();
-    const gameIdNum = parseInt(trimmedQuery);
-
-    // Build search - try game_id first if it's a number
-    let searchQuery = supabase
-        .from('games')
-        .select('game_id, date, game_mode, story_teller, winning_team, episode_title')        
-        .order('game_id', { ascending: false })
-        .limit(20);
-
-    if (!isNaN(gameIdNum) && trimmedQuery === String(gameIdNum) && gameIdNum <= 2147483647) {
-        searchQuery = searchQuery.eq('game_id', gameIdNum);
-    } else {
-        const pattern = containsPattern(trimmedQuery);
-        searchQuery = searchQuery.or(['story_teller', 'game_mode', 'episode_title']
-            .map(column => `${column}.ilike.${pattern}`).join(','));
-    }
-
-    const { data, error } = await searchQuery;
-
-    if (error) {
-        console.error('Error searching games:', error);
-        throw error;
-    }
-
-    return data || [];
-}
-
-/**
  * Get full game data by game_id.
  * @param {number} gameId - The game ID
  * @returns {Promise<Object>} Full game object
@@ -332,14 +244,7 @@ export async function updateGame(gameId, gameData, code) {
     const { data, error } = await supabase.rpc('update_game', {
         p_code: code,
         p_game_id: gameId,
-        p_game: {
-            players: gameData.players,
-            winning_team: gameData.winning_team,
-            game_mode: gameData.game_mode,
-            story_teller: gameData.story_teller,
-            modifiers: gameData.modifiers,
-            episode_title: gameData.episode_title
-        }
+        p_game: gameData
     });
 
     if (error) {

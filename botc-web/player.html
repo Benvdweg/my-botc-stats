@@ -3,88 +3,90 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Player Profile - BotC Stats</title>
-    <meta name="description" content="Player profile with rating history, best role and recent Blood on the Clocktower games">
-
-    <!-- Styles -->
+    <title>Players - BotC Stats</title>
+    <meta name="description" content="Player profiles with rating history, best role and recent games">
     <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/analytics.css">
-    <link rel="stylesheet" href="css/player.css">
-
     <!-- Chart.js for graphs (fixed version; when updating, also update the integrity hash) -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.js"
             integrity="sha384-ac/FBCWpqQnSQNO3ICjazR6NBQs8P4+znLyNxNa2UFJoN2iiUoodzYWT++JBbDfU"
             crossorigin="anonymous"></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Player Profile</h1>
-            <nav class="header-nav">
-                <a href="index.html">Leaderboard</a>
-                <a href="analytics.html">Analytics</a>
+    <header class="site-header">
+        <div>
+            <a href="index.html" class="site-name">BotC Stats</a>
+            <nav>
+                <a href="index.html">Ranking</a>
+                <a href="games.html">Games</a>
+                <a href="player.html" aria-current="page">Players</a>
+                <a href="analytics.html">Statistics</a>
             </nav>
-        </header>
-
-        <div id="loading" class="loading">
-            <div class="spinner"></div>
+            <button id="add-game" class="primary">Add game</button>
         </div>
+    </header>
 
-        <div id="error" class="error-message" style="display: none;">
-            <p class="error-text">Failed to load data</p>
-            <button onclick="location.reload()">Retry</button>
+    <main>
+        <p id="loading" class="loading">Loading...</p>
+        <div id="error" class="load-error" hidden>
+            <p>Could not load the games.</p>
+            <button onclick="location.reload()">Try again</button>
         </div>
-
-        <main id="content" style="display: none;">
-            <div class="profile-top">
-                <h2 id="profile-name"></h2>
-                <div class="profile-actions">
+        <div id="content" hidden>
+            <div class="page-top">
+                <h1 id="profile-name">Players</h1>
+                <div class="filters">
                     <select id="profile-select" aria-label="Choose a player">
-                        <option value="">-- Choose a player --</option>
+                        <option value="">Choose a player</option>
                     </select>
-                    <button id="profile-copy" class="secondary" style="display: none;">Copy link</button>
+                    <button id="profile-copy" hidden>Copy link</button>
                 </div>
             </div>
-            <p id="profile-empty" class="profile-note" style="display: none;"></p>
+            <div id="player-list" hidden>
+                <p id="not-found" class="table-note"></p>
+                <div id="player-links" class="chips"></div>
+            </div>
 
-            <div id="profile-body" style="display: none;">
-                <div id="profile-summary" class="player-summary"></div>
-
-                <section class="profile-section">
-                    <h3>Highlights</h3>
-                    <div id="profile-highlights" class="profile-highlights"></div>
+            <div id="profile" hidden>
+                <div id="profile-summary" class="stats"></div>
+                <div id="profile-highlights" class="stats"></div>
+                <section>
+                    <h3>Rating</h3>
+                    <div class="chart"><canvas id="profile-chart"></canvas></div>
                 </section>
-
-                <section class="profile-section">
-                    <h3>Rating history</h3>
-                    <div class="profile-chart"><canvas id="profile-chart"></canvas></div>
-                </section>
-
-                <section class="profile-section">
-                    <h3>Recent games</h3>
-                    <div class="profile-table">
-                        <table class="analytics-table">
-                            <thead><tr><th>Game</th><th>Script</th><th>Role</th><th title="Chance to win before the game">Win chance</th><th>Result</th><th>Rating</th></tr></thead>
+                <section>
+                    <h3>Games</h3>
+                    <div class="panel">
+                        <table>
+                            <thead><tr><th>Game</th><th class="wide-only">Script</th><th>Role</th><th class="wide-only num">Win chance</th><th>Result</th><th class="num">Rating</th></tr></thead>
                             <tbody id="profile-games"></tbody>
                         </table>
                     </div>
-                    <p class="profile-more"><button id="profile-show-all" class="secondary" style="display: none;"></button></p>
+                    <p class="show-more"><button id="profile-show-all" hidden></button></p>
                 </section>
-
-                <section class="profile-section">
-                    <h3>Roles</h3>
-                    <div class="profile-table">
-                        <table class="analytics-table">
-                            <thead><tr><th>Role</th><th>Type</th><th>Games</th><th>Win %</th></tr></thead>
-                            <tbody id="profile-roles"></tbody>
-                        </table>
-                    </div>
-                </section>
+                <div class="two-columns">
+                    <section>
+                        <h3>Roles</h3>
+                        <div class="panel">
+                            <table>
+                                <thead><tr><th>Role</th><th class="num">Games</th><th class="num">Won</th></tr></thead>
+                                <tbody id="profile-roles"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section>
+                        <h3>Scripts</h3>
+                        <div class="panel">
+                            <table>
+                                <thead><tr><th>Script</th><th class="num">Games</th><th class="num">Won</th></tr></thead>
+                                <tbody id="profile-scripts"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
             </div>
-        </main>
-    </div>
+        </div>
+    </main>
 
     <script type="module" src="js/playerApp.js"></script>
-    <script src="js/settings.js"></script>
 </body>
 </html>

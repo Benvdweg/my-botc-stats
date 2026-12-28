@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { escapeHtml, mergeNameVariants, parseGameRange, compareCells, plural, winPctText } from '../botc-web/js/utils.js';
+import { escapeHtml, mergeNameVariants, parseGameRange, plural, winPctText } from '../botc-web/js/utils.js';
 import { game, player } from './helpers.js';
 
 test('escapeHtml makes HTML harmless', () => {
@@ -25,13 +25,6 @@ const ranges = { '67-69': [67, 69], '69-67': [67, 69], '5': [5, 5], '5-': [5, nu
 for (const [text, [start, end]] of Object.entries(ranges)) {
     test(`game range "${text}"`, () => assert.deepEqual(parseGameRange(text), { start, end }));
 }
-
-test('table cells sort by value, without a value last', () => {
-    const cells = ['9.5%', '-', '100.0%', '0.0%'];
-    assert.deepEqual([...cells].sort((a, b) => compareCells(a, b, true)), ['0.0%', '9.5%', '100.0%', '-']);
-    assert.deepEqual([...cells].sort((a, b) => compareCells(a, b, false)), ['100.0%', '9.5%', '0.0%', '-']);
-    assert.deepEqual(['b', 'A', 'c'].sort((a, b) => compareCells(a, b, true)), ['A', 'b', 'c']);
-});
 
 test('plural and win percentage texts', () => {
     assert.deepEqual([plural(0, 'game'), plural(1, 'game'), plural(2, 'loss', 'losses')], ['0 games', '1 game', '2 losses']);

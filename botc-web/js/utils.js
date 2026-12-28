@@ -96,19 +96,6 @@ export function winPctText(wins, games) {
 }
 
 /**
- * Compare two table cells for sorting: numbers and percentages by value, other
- * text alphabetically. Cells without a value ("-") always come last.
- */
-export function compareCells(a, b, ascending) {
-    if (a === '-' || b === '-') return (a === '-') - (b === '-');
-    const x = parseFloat(a);
-    const y = parseFloat(b);
-    const isNumber = text => /^-?[\d.]+%?$/.test(text);
-    const order = isNumber(a) && isNumber(b) ? x - y : a.localeCompare(b);
-    return ascending ? order : -order;
-}
-
-/**
  * Let a table row, header or card be used with the mouse and the keyboard.
  */
 export function onActivate(element, handler) {
@@ -118,7 +105,5 @@ export function onActivate(element, handler) {
         if (e.target !== element || (e.key !== 'Enter' && e.key !== ' ')) return;
         e.preventDefault(); // Space would scroll the page
         handler(e);
-        // Continue in the window that was opened, if any
-        [...document.querySelectorAll('.modal-overlay.active')].at(-1)?.querySelector('.modal-close')?.focus();
     };
 }

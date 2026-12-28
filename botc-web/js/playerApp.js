@@ -1,145 +1,130 @@
 /**
- * Player profile page: player.html?name=Sarah_Lin
+ * Players page. player.html shows all players, player.html?name=Sarah_Lin a profile.
  */
 
 import { fetchGames } from './supabase.js';
 import { getCharacterRoleType } from './config.js';
-import { pctToStr } from './elo.js';
+import { gameTitle, showGameDetail } from './gameDetail.js';
+import { initGameForm } from './gameForm.js';
+import { showPage } from './page.js';
 import { buildPlayerProfile, findPlayerName, MIN_ROLE_GAMES, MIN_SHARED_GAMES } from './playerProfile.js';
 import { renderRatingChart } from './ratingChart.js';
-import { escapeHtml, plural, profileUrl } from './utils.js';
-import SITE_CONFIG from './site-config.js';
+import { escapeHtml, onActivate, plural, profileUrl } from './utils.js';
 
 const RECENT_GAMES = 10;
 
 const byId = id => document.getElementById(id);
 const display = text => escapeHtml(String(text || '').replace(/_/g, ' '));
-const percent = value => value === null ? '-' : `${pctToStr(value)}%`;
-const record = entry => `${percent(entry.winPct)} won in ${plural(entry.games, 'game')} (expected ${percent(entry.expectedPct)})`;
+const percent = value => value === null ? '-' : `${value.toFixed(0)}%`;
+const roleClass = role => `role-${getCharacterRoleType(role).toLowerCase()}`;
 
-async function init() {
-    try {
-        const games = await fetchGames();
-        const requested = new URLSearchParams(location.search).get('name') || '';
-        const name = findPlayerName(games, requested);
+showPage(async () => {
+    const games = await fetchGames();
+    initGameForm(games);
 
-        fillPlayerSelect(games, name);
-        byId('loading').style.display = 'none';
-        byId('content').style.display = 'block';
-
-        if (name) {
-            showProfile(buildPlayerProfile(games, name));
-        } else {
-            byId('profile-name').textContent = requested ? 'Player not found' : 'Choose a player';
-            byId('profile-empty').textContent = requested
-                ? `There is no player called "${requested}". Choose someone from the list.`
-                : 'Choose someone from the list to see their profile.';
-            byId('profile-empty').style.display = 'block';
-        }
-    } catch (error) {
-        console.error('Failed to load profile:', error);
-        byId('loading').style.display = 'none';
-        byId('error').style.display = 'block';
+    const requested = new URLSearchParams(location.search).get('name') || '';
+    const name = findPlayerName(games, requested);
+    listPlayers(games, name);
+    if (name) {
+        showProfile(buildPlayerProfile(games, name));
+    } else {
+        byId('player-list').hidden = false;
+        byId('not-found').textContent = requested ? `There is no player called "${requested}".` : '';
     }
-}
+});
 
-function fillPlayerSelect(games, current) {
-    const select = byId('profile-select');
+function listPlayers(games, current) {
     const names = [...new Set(games.flatMap(game => game.players.map(player => player.name)))]
         .sort((a, b) => a.localeCompare(b));
-    for (const name of names) {
-        select.add(new Option(name.replace(/_/g, ' '), name, false, name === current));
-    }
+    const select = byId('profile-select');
+    select.hidden = !current;
+    for (const name of names) select.add(new Option(name.replace(/_/g, ' '), name, false, name === current));
     select.addEventListener('change', () => {
         if (select.value) location.href = profileUrl(select.value);
     });
+    byId('player-links').innerHTML = names
+        .map(name => `<a href="${escapeHtml(profileUrl(name))}">${display(name)}</a>`).join('');
 }
+
+const stat = (label, value, detail, className = '', valueClass = '') => `
+    <div class="stat ${className}">
+        <div class="label">${label}</div>
+        <div class="value ${valueClass}">${value}</div>
+        <div class="detail">${detail}</div>
+    </div>`;
 
 function showProfile(profile) {
     const title = profile.name.replace(/_/g, ' ');
-    document.title = `${title} - ${SITE_CONFIG.communityName || 'BotC Stats'}`;
+    document.title = `${title} - BotC Stats`;
     byId('profile-name').textContent = title;
-    byId('profile-body').style.display = 'block';
+    byId('profile').hidden = false;
 
-    const card = (value, label, detail, type = '') => `
-        <div class="player-stat-card ${type}">
-            <div class="stat-value">${value}</div>
-            <div class="stat-label">${label}</div>
-            <div class="stat-detail">${detail}</div>
-        </div>`;
     byId('profile-summary').innerHTML = [
-        card(`${profile.rating.toFixed(0)} <small class="rating-margin">±${profile.margin.toFixed(0)}</small>`, 'Rating', profile.rank
+        stat('Rating', `${profile.rating.toFixed(0)} <small>±${profile.margin.toFixed(0)}</small>`, profile.rank
             ? `Rank ${profile.rank} of ${profile.rankedPlayers}`
-            : `${plural(profile.gamesUntilRank, 'more game')} needed for a rank`),
-        card(percent(profile.winPct), 'Overall Win %', `${profile.wins} of ${plural(profile.games, 'game')}`),
-        card(percent(profile.good.winPct), 'Good Win %', plural(profile.good.games, 'game'), 'good'),
-        card(percent(profile.evil.winPct), 'Evil Win %', plural(profile.evil.games, 'game'), 'evil')
+            : `${plural(profile.gamesUntilRank, 'more game')} until a rank`),
+        stat('Won', percent(profile.winPct), `${profile.wins} of ${plural(profile.games, 'game')}`),
+        stat('Won as Good', percent(profile.good.winPct), plural(profile.good.games, 'game'), 'good'),
+        stat('Won as Evil', percent(profile.evil.winPct), plural(profile.evil.games, 'game'), 'evil')
     ].join('');
 
     showHighlights(profile);
     renderRatingChart(profile, byId('profile-chart'));
-    showRoles(profile.roles);
+    byId('profile-roles').innerHTML = tallyRows(profile.roles, roleClass);
+    byId('profile-scripts').innerHTML = tallyRows(profile.scripts);
     showGames(profile.history);
     setUpCopyButton(profile.name);
 }
 
 function showHighlights(profile) {
-    const highlight = (label, value, detail) => `
-        <div class="profile-highlight">
-            <div class="label">${label}</div>
-            <div class="value">${value}</div>
-            <div class="detail">${detail}</div>
-        </div>`;
+    const result = entry => `${percent(entry.winPct)} of ${plural(entry.games, 'game')}, expected ${percent(entry.expectedPct)}`;
     const player = (label, entry) => entry
-        ? highlight(label, `<a class="profile-link" href="${escapeHtml(profileUrl(entry.name))}">${display(entry.name)}</a>`, record(entry))
-        : highlight(label, '-', `Needs ${MIN_SHARED_GAMES} games with the same person`);
+        ? stat(label, `<a href="${escapeHtml(profileUrl(entry.name))}">${display(entry.name)}</a>`, result(entry), '', 'name')
+        : stat(label, '-', `After ${MIN_SHARED_GAMES} games together`, '', 'name');
+    const { bestRole, currentStreak: streak } = profile;
 
-    const streak = profile.currentStreak;
     byId('profile-highlights').innerHTML = [
-        profile.bestRole
-            ? highlight('Best role', display(profile.bestRole.name), record(profile.bestRole))
-            : highlight('Best role', '-', `Needs ${MIN_ROLE_GAMES} games with the same role`),
+        bestRole
+            ? stat('Best role', display(bestRole.name), result(bestRole), '', `name ${roleClass(bestRole.name)}`)
+            : stat('Best role', '-', `After ${MIN_ROLE_GAMES} games with one role`, '', 'name'),
         player('Best teammate', profile.bestTeammate),
         player('Toughest opponent', profile.toughestOpponent),
-        highlight('Current streak', streak > 0 ? plural(streak, 'win') : plural(-streak, 'loss', 'losses'),
-            `Longest: ${plural(profile.longestWinStreak, 'win')} in a row`)
+        stat('Current streak', streak > 0 ? plural(streak, 'win') : plural(-streak, 'loss', 'losses'),
+            `Longest: ${plural(profile.longestWinStreak, 'win')}`, '', 'name')
     ].join('');
 }
 
-function showRoles(roles) {
-    byId('profile-roles').innerHTML = roles.map(role => {
-        const type = getCharacterRoleType(role.name);
-        return `<tr>
-            <td>${display(role.name)}</td>
-            <td><span class="role-type-badge ${type.toLowerCase()}">${type}</span></td>
-            <td>${role.games}</td>
-            <td>${percent(role.winPct)}</td>
-        </tr>`;
-    }).join('');
-}
+const tallyRows = (entries, className = () => '') => entries.map(entry => `<tr>
+    <td class="${className(entry.name)}">${display(entry.name)}</td>
+    <td class="num">${entry.games}</td>
+    <td class="num">${percent(entry.winPct)}</td>
+</tr>`).join('');
 
 function showGames(history) {
-    const render = items => {
-        byId('profile-games').innerHTML = items.map(({ game, win, team, roles, delta, expected, rated }) => `<tr>
-            <td>${escapeHtml(game.episode_title || `#${game.game_id}`)}</td>
-            <td>${display(game.game_mode) || '-'}</td>
+    const render = items => byId('profile-games').replaceChildren(...items.map(({ game, win, team, roles, delta, expected, rated }) => {
+        const row = document.createElement('tr');
+        row.className = 'clickable';
+        row.innerHTML = `
+            <td>${escapeHtml(gameTitle(game))}</td>
+            <td class="wide-only">${escapeHtml(game.game_mode || '-')}</td>
             <td class="${team === 'Good' ? 'good-text' : 'evil-text'}">${roles.filter(Boolean).map(display).join(' → ') || team}</td>
-            <td>${(expected * 100).toFixed(0)}%</td>
+            <td class="wide-only num">${percent(expected * 100)}</td>
             <td>${win ? 'Won' : 'Lost'}</td>
             ${rated
-                ? `<td class="${delta >= 0 ? 'delta-positive-text' : 'delta-negative-text'}">${delta >= 0 ? '+' : ''}${delta.toFixed(1)}</td>`
-                : '<td title="Travellers are not rated">-</td>'}
-        </tr>`).join('');
-    };
+                ? `<td class="num ${delta >= 0 ? 'up' : 'down'}">${delta >= 0 ? '+' : ''}${delta.toFixed(1)}</td>`
+                : '<td class="num" title="Travellers are not rated">-</td>'}`;
+        onActivate(row, () => showGameDetail(game));
+        return row;
+    }));
     render(history.slice(0, RECENT_GAMES));
 
     if (history.length > RECENT_GAMES) {
         const button = byId('profile-show-all');
         button.textContent = `Show all ${history.length} games`;
-        button.style.display = 'inline-block';
+        button.hidden = false;
         button.addEventListener('click', () => {
             render(history);
-            button.style.display = 'none';
+            button.hidden = true;
         });
     }
 }
@@ -147,16 +132,14 @@ function showGames(history) {
 function setUpCopyButton(name) {
     const button = byId('profile-copy');
     const url = new URL(profileUrl(name), location.href).href;
-    button.style.display = 'inline-block';
+    button.hidden = false;
     button.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(url);
-            button.textContent = 'Link copied!';
+            button.textContent = 'Copied';
             setTimeout(() => { button.textContent = 'Copy link'; }, 2000);
         } catch {
             window.prompt('Copy this link:', url); // No clipboard access
         }
     });
 }
-
-init();

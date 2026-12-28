@@ -7,10 +7,10 @@ A free, open-source leaderboard and analytics dashboard for [Blood on the Clockt
 **Features:**
 - ELO-based leaderboard with player rankings; unexpected wins are worth more, based on earlier games on the same script
 - Player profiles with their own link: rating history, best role, best teammate, recent games
-- Analytics dashboard: scripts, characters, players, storytellers, head-to-head matchups
+- All games with search by player, role, script or title
+- Statistics: scripts, characters, storytellers, game sizes, head-to-head matchups
 - Works on GitHub Pages (free website/hosting) to share with friends
-- Quick game logging with autocomplete for player names and characters
-- Colorblind-friendly mode
+- Quick game logging: click the players, type the roles, the teams are filled in for you
 
 ## Quick Start (~20 minutes)
 
@@ -102,18 +102,17 @@ https://yourusername.github.io/your-repo-name/botc-web/
 
 ## How to log games
 
-1. Click **"Add Game"** on the leaderboard page
-2. Enter the access code your group admin set up
-3. Enter players in each team (one per line): `Name Role`
-4. Select which team is Evil, who won, and the script
-5. Optionally add any Fabled or Lorics that were in play
-6. Submit
+1. Click **Add game** and enter the access code your group admin set up (only the first time)
+2. Click the players, or use **Same players as last game**. New players go in the empty field at the bottom
+3. Type a role and press Enter to continue with the next player. The team follows from the role; change it if needed, for example to "Good to Evil"
+4. Choose the winner, script, storyteller and date, and save
 
-**Input format:** `Name Role` — one player per line. Names can be anything (`Sarah`, `Sarah_Lin`, `SarahL`). Use underscores for spaces in names.
-- Basic: `Sarah Imp`
-- Full name: `Sarah_Lin Imp`
-- Multiple roles: `Tom Snake_Charmer+Witch` — use `+` to indicate a role change during the game (first role listed first)
-- Team change: `Mike Chef Good->Evil` — Mike started Good but ended Evil. Put Mike in the Evil team's textarea since that's where he ended up
+An unsaved game is kept in your browser. To change or delete a game, open it and click **Edit game** (requires the edit code). Scripts can be added in the script list; with the edit code you can delete them there too.
+
+**Type as text** lets you enter or paste all players at once, one per line:
+- Basic: `Sarah_Lin Fortune_Teller` (underscores for spaces) or `Sarah Lin, Fortune Teller`
+- Multiple roles: `Tom Snake_Charmer+Witch` (first role first)
+- Team change: `Mike Chef Good->Evil`
 
 ## Configuration options
 
@@ -132,24 +131,25 @@ All settings are in `botc-web/js/site-config.js` (edit via the pencil icon on Gi
 
 ```
 botc-web/
-  index.html          # Leaderboard page
-  analytics.html      # Analytics dashboard
-  player.html         # Player profile (player.html?name=Sarah_Lin)
-  css/                # Stylesheets
+  index.html          # Ranking
+  games.html          # All games
+  player.html         # Players (player.html?name=Sarah_Lin for a profile)
+  analytics.html      # Statistics
+  css/styles.css      # Styles (colors at the top)
   js/
     site-config.js    # YOUR SETTINGS (edit this!)
     supabase.js       # Database connection
     demo-data.js      # Sample data for demo mode
-    app.js            # Leaderboard logic
-    elo.js            # ELO rating engine
-    gameEntry.js      # Game submission form
-    analytics.js      # Stats computation
-    analyticsApp.js   # Analytics page controller
-    autocomplete.js   # Smart input suggestions
+    app.js, gamesApp.js, playerApp.js, analyticsApp.js  # One for each page
+    page.js, dialog.js, utils.js  # Shared by the pages
+    gameForm.js       # Add and edit games
+    gameDetail.js     # Details of one game
+    gameSearch.js     # Search on the Games page
+    playerRows.js     # Checks and converts the players in the form
+    suggest.js        # Suggestions while typing
     config.js         # Character & script definitions
-    playerInput.js    # Reads and checks the player lines
-    utils.js          # Shared helpers
-    settings.js       # Colorblind mode
+    elo.js            # ELO rating engine
+    analytics.js, playerProfile.js, ratingChart.js  # Calculations and chart
 setup/
   schema.sql          # Database setup (run first)
   migrations/         # Updates for existing databases
@@ -195,7 +195,7 @@ Your game data is safe in Supabase — it's not stored in the repo, so you won't
 
 If you created your database before `setup/migrations/001-secure-access.sql` existed, anyone could change your games and read your access codes. To fix this:
 
-1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**. Then do the same with [`002-limit-code-attempts.sql`](setup/migrations/002-limit-code-attempts.sql), which limits guessing of access codes, and with [`003-validation-and-history.sql`](setup/migrations/003-validation-and-history.sql), which refuses broken games and keeps old versions
+1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**. Then do the same with [`002-limit-code-attempts.sql`](setup/migrations/002-limit-code-attempts.sql), which limits guessing of access codes, and with [`003-validation-and-history.sql`](setup/migrations/003-validation-and-history.sql), which refuses broken games and keeps old versions, and with [`004-game-date.sql`](setup/migrations/004-game-date.sql), which lets you choose the date of a game
 2. Publish the updated website files
 3. Change **both** codes in the `access_codes` table
 

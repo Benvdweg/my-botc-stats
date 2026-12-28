@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games - BotC Stats</title>
+    <meta name="description" content="All Blood on the Clocktower games">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div>
+            <a href="index.html" class="site-name">BotC Stats</a>
+            <nav>
+                <a href="index.html">Ranking</a>
+                <a href="games.html" aria-current="page">Games</a>
+                <a href="player.html">Players</a>
+                <a href="analytics.html">Statistics</a>
+            </nav>
+            <button id="add-game" class="primary">Add game</button>
+        </div>
+    </header>
+
+    <main>
+        <p id="loading" class="loading">Loading...</p>
+        <div id="error" class="load-error" hidden>
+            <p>Could not load the games.</p>
+            <button onclick="location.reload()">Try again</button>
+        </div>
+        <div id="content" hidden>
+            <div class="page-top">
+                <h1>Games</h1>
+                <div class="filters">
+                    <span id="count" class="muted" role="status"></span>
+                    <input type="search" id="search" placeholder="Player, role, script or title" aria-label="Search" size="30">
+                    <select id="type" aria-label="Game type">
+                        <option value="all">All games</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Teensyville">Teensyville</option>
+                    </select>
+                    <select id="winner" aria-label="Winner">
+                        <option value="all">Any winner</option>
+                        <option value="Good">Good won</option>
+                        <option value="Evil">Evil won</option>
+                    </select>
+                </div>
+            </div>
+            <div class="panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Title</th>
+                            <th>Script</th>
+                            <th class="wide-only">Storyteller</th>
+                            <th class="wide-only num">Players</th>
+                            <th>Winner</th>
+                            <th class="wide-only num">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="games"></tbody>
+                </table>
+            </div>
+            <p class="show-more"><button id="more" hidden>Show more</button></p>
+        </div>
+    </main>
+
+    <script type="module" src="js/gamesApp.js"></script>
+</body>
+</html>
