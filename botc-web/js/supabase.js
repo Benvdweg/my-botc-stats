@@ -99,38 +99,19 @@ export async function validateAccessCode(code) {
 export async function submitGame(gameData, code) {
     if (IS_DEMO) throw new Error('Demo mode: Configure Supabase in site-config.js to add games.');
 
-    // Validate code first
-    const isValid = await validateAccessCode(code);
-    if (!isValid) {
-        throw new Error('Invalid confirmation code');
-    }
-
+    // The database function checks the code and assigns the game number
     await initSupabase();
-
-    // Get the next game_id
-    const { data: maxGame } = await supabase
-        .from('games')
-        .select('game_id')
-        .order('game_id', { ascending: false })
-        .limit(1);
-
-    const nextId = (maxGame && maxGame.length > 0) ? maxGame[0].game_id + 1 : 1;
-
-    // Insert the new game
-    const { data, error } = await supabase
-        .from('games')
-        .insert({
-            game_id: nextId,
-            date: new Date().toISOString(),
+    const { data, error } = await supabase.rpc('submit_game', {
+        p_code: code,
+        p_game: {
             players: gameData.players,
             winning_team: gameData.winning_team,
             game_mode: gameData.game_mode,
             story_teller: gameData.story_teller,
             modifiers: gameData.modifiers,
             episode_title: gameData.episode_title
-        })
-        .select()
-        .single();
+        }
+    });
 
     if (error) {
         console.error('Error submitting game:', error);
@@ -154,6 +135,14 @@ export function getStoredCode() {
  */
 export function storeCode(code) {
     localStorage.setItem('botc_access_code', code);
+}
+
+/**
+ * Check whether an error means the access code is not (or no longer) valid.
+ * The message comes from require_access_code() in the database.
+ */
+export function isInvalidCodeError(error) {
+    return (error?.message || '').includes('Invalid confirmation code');
 }
 
 /**
@@ -287,25 +276,19 @@ export async function getGameById(gameId) {
 export async function updateGame(gameId, gameData, code) {
     if (IS_DEMO) throw new Error('Demo mode: Configure Supabase in site-config.js to edit games.');
 
-    const level = await validateAccessCodeWithLevel(code);
-    if (level !== 'edit') {
-        throw new Error('Edit access required. Use the edit code.');
-    }
-
     await initSupabase();
-    const { data, error } = await supabase
-        .from('games')
-        .update({
+    const { data, error } = await supabase.rpc('update_game', {
+        p_code: code,
+        p_game_id: gameId,
+        p_game: {
             players: gameData.players,
             winning_team: gameData.winning_team,
             game_mode: gameData.game_mode,
             story_teller: gameData.story_teller,
             modifiers: gameData.modifiers,
             episode_title: gameData.episode_title
-        })
-        .eq('game_id', gameId)
-        .select()
-        .single();
+        }
+    });
 
     if (error) {
         console.error('Error updating game:', error);
@@ -323,16 +306,8 @@ export async function updateGame(gameId, gameData, code) {
 export async function deleteGame(gameId, code) {
     if (IS_DEMO) throw new Error('Demo mode: Configure Supabase in site-config.js to delete games.');
 
-    const level = await validateAccessCodeWithLevel(code);
-    if (level !== 'edit') {
-        throw new Error('Edit access required to delete games.');
-    }
-
     await initSupabase();
-    const { error } = await supabase
-        .from('games')
-        .delete()
-        .eq('game_id', gameId);
+    const { error } = await supabase.rpc('delete_game', { p_code: code, p_game_id: gameId });
 
     if (error) {
         console.error('Error deleting game:', error);
@@ -374,20 +349,12 @@ export async function fetchScripts() {
 export async function addScript(scriptData, code) {
     if (IS_DEMO) throw new Error('Demo mode: Configure Supabase in site-config.js to add scripts.');
 
-    const level = await validateAccessCodeWithLevel(code);
-    if (level !== 'edit' && level !== 'submit') {
-        throw new Error('Access code required to add scripts');
-    }
-
     await initSupabase();
-    const { data, error } = await supabase
-        .from('scripts')
-        .insert({
-            name: scriptData.name,
-            category: scriptData.category
-        })
-        .select()
-        .single();
+    const { data, error } = await supabase.rpc('add_script', {
+        p_code: code,
+        p_name: scriptData.name,
+        p_category: scriptData.category
+    });
 
     if (error) {
         console.error('Error adding script:', error);
@@ -405,16 +372,8 @@ export async function addScript(scriptData, code) {
 export async function deleteScript(scriptName, code) {
     if (IS_DEMO) throw new Error('Demo mode: Configure Supabase in site-config.js to delete scripts.');
 
-    const level = await validateAccessCodeWithLevel(code);
-    if (level !== 'edit') {
-        throw new Error('Edit access required to delete scripts.');
-    }
-
     await initSupabase();
-    const { error } = await supabase
-        .from('scripts')
-        .delete()
-        .eq('name', scriptName);
+    const { error } = await supabase.rpc('delete_script', { p_code: code, p_name: scriptName });
 
     if (error) {
         console.error('Error deleting script:', error);

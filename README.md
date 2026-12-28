@@ -148,6 +148,7 @@ botc-web/
     settings.js       # Colorblind mode
 setup/
   schema.sql          # Database setup (run first)
+  migrations/         # Updates for existing databases
   seed-data.sql       # Sample data for Supabase (optional)
 ```
 
@@ -161,6 +162,14 @@ Template repositories don't automatically sync when the original is updated. To 
 4. Update your GitHub Pages to point to the new repo
 
 Your game data is safe in Supabase — it's not stored in the repo, so you won't lose anything.
+
+### Security update for existing databases
+
+If you created your database before `setup/migrations/001-secure-access.sql` existed, anyone could change your games and read your access codes. To fix this:
+
+1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**
+2. Publish the updated website files
+3. Change **both** codes in the `access_codes` table
 
 ## License
 

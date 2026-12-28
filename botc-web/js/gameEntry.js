@@ -11,6 +11,8 @@ import {
     deleteGame,
     getStoredCode,
     storeCode,
+    clearStoredCode,
+    isInvalidCodeError,
     getStoredPermissionLevel,
     storePermissionLevel,
     searchGames as searchGamesApi,
@@ -368,6 +370,19 @@ function showFormStep() {
 }
 
 /**
+ * If the stored code was rejected (e.g. the admin changed it), forget it and
+ * ask for a new one. The filled-in form is kept.
+ * @returns {boolean} True if the error was handled
+ */
+function handleInvalidCode(error) {
+    if (!isInvalidCodeError(error)) return false;
+    clearStoredCode();
+    showCodeStep();
+    showError(codeError, 'Your access code is no longer valid. Enter the new code; your input is kept.');
+    return true;
+}
+
+/**
  * Verify the confirmation code
  */
 async function verifyCode() {
@@ -382,10 +397,11 @@ async function verifyCode() {
     verifyBtn.textContent = 'Verifying...';
 
     try {
-        const isValid = await validateAccessCode(code);
+        const level = await validateAccessCodeWithLevel(code);
 
-        if (isValid) {
+        if (level) {
             storeCode(code);
+            storePermissionLevel(level);
             hideError(codeError);
             showFormStep();
         } else {
@@ -583,7 +599,9 @@ async function submitGameForm() {
         }, 1500);
 
     } catch (error) {
-        showError(submitError, error.message || 'Failed to submit game. Please try again.');
+        if (!handleInvalidCode(error)) {
+            showError(submitError, error.message || 'Failed to submit game. Please try again.');
+        }
         console.error('Submit error:', error);
     } finally {
         submitBtn.disabled = false;
@@ -1013,7 +1031,11 @@ async function saveNewScript() {
 
     } catch (error) {
         console.error('Error adding script:', error);
-        showError(newScriptError, error.message || 'Failed to add script. Please try again.');
+        if (handleInvalidCode(error)) {
+            closeNewScriptModal();
+        } else {
+            showError(newScriptError, error.message || 'Failed to add script. Please try again.');
+        }
     } finally {
         saveNewScriptBtn.disabled = false;
         saveNewScriptBtn.textContent = 'Save Script';
@@ -1054,7 +1076,9 @@ async function confirmDeleteGame() {
         }, 1500);
 
     } catch (error) {
-        showError(submitError, error.message || 'Failed to delete game.');
+        if (!handleInvalidCode(error)) {
+            showError(submitError, error.message || 'Failed to delete game.');
+        }
         console.error('Delete error:', error);
     }
 }
@@ -1115,6 +1139,10 @@ async function confirmDeleteScript(scriptName) {
 
     } catch (error) {
         console.error('Error deleting script:', error);
-        alert(error.message || 'Failed to delete script.');
+        if (handleInvalidCode(error)) {
+            closeNewScriptModal();
+        } else {
+            alert(error.message || 'Failed to delete script.');
+        }
     }
 }
