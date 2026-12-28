@@ -61,7 +61,7 @@ function hasStoryteller(game, storytellerName) {
     const parts = stVal.split('+').map(p => normalizeName(p.trim())).filter(p => p);
     const target = normalizeName(storytellerName);
 
-    return parts.some(part => target.includes(part) || part.includes(target));
+    return parts.includes(target);
 }
 
 // ==========================================
@@ -156,7 +156,7 @@ export class StorytellerAnalytics {
 
         this._computeScriptStats();
         this._computePlayerStats();
-        this._computeModifierStats(allGames, storytellerName);
+        this._computeModifierStats();
     }
 
     /**
@@ -288,18 +288,10 @@ export class StorytellerAnalytics {
     }
 
     /**
-     * Compute per-modifier statistics (always from full storyteller-filtered set, ignoring modifier filter).
+     * Compute per-modifier statistics for the filtered games.
      */
-    _computeModifierStats(allGames, storytellerName) {
-        // Use storyteller-filtered but NOT modifier-filtered games
-        let games;
-        if (storytellerName === 'All') {
-            games = allGames;
-        } else {
-            games = allGames.filter(g => hasStoryteller(g, storytellerName));
-        }
-
-        for (const game of games) {
+    _computeModifierStats() {
+        for (const game of this.games) {
             if (!game.modifiers) continue;
 
             const fabled = game.modifiers.fabled || [];
@@ -329,16 +321,9 @@ export class StorytellerAnalytics {
     /**
      * Get modifier stats summary (total counts).
      */
-    getModifierSummary(allGames, storytellerName) {
-        let games;
-        if (storytellerName === 'All') {
-            games = allGames;
-        } else {
-            games = allGames.filter(g => hasStoryteller(g, storytellerName));
-        }
-
+    getModifierSummary() {
         let totalMod = 0, fabledCount = 0, loricsCount = 0;
-        for (const g of games) {
+        for (const g of this.games) {
             if (gameHasModifiers(g)) totalMod++;
             if (gameHasFabled(g)) fabledCount++;
             if (gameHasLorics(g)) loricsCount++;

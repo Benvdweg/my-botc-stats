@@ -25,6 +25,7 @@ let currentAnalytics = null;
 let characterEloRatings = {};  // Global character ELO ratings
 let currentSortColumn = {};
 let currentSortAscending = {};
+let shownH2H = null;  // [player1, player2] of the visible head-to-head results
 
 // ==========================================
 // INITIALIZATION
@@ -292,9 +293,9 @@ function onFilterChange() {
     updateScriptsTab();
     updateCharactersTab();
     updateModifiersTab();
+    populateGameSizePlayerFilter();
     updateGameSizeTab();
     updateStorytellersTab();
-    populateGameSizePlayerFilter();
 
     // Reset player tab
     document.getElementById('player-select').value = '';
@@ -302,6 +303,7 @@ function onFilterChange() {
 
     // Repopulate player dropdowns for filtered analytics
     repopulatePlayerDropdowns();
+    refreshH2H();
 }
 
 /**
@@ -323,6 +325,8 @@ function repopulatePlayerDropdowns() {
     // Clear and repopulate H2H dropdowns
     const h2hPlayer1 = document.getElementById('h2h-player1');
     const h2hPlayer2 = document.getElementById('h2h-player2');
+    const selected1 = h2hPlayer1.value;
+    const selected2 = h2hPlayer2.value;
 
     h2hPlayer1.innerHTML = '<option value="">-- Select player --</option>';
     h2hPlayer2.innerHTML = '<option value="">-- Select player --</option>';
@@ -338,6 +342,10 @@ function repopulatePlayerDropdowns() {
         opt2.textContent = name.replace(/_/g, ' ');
         h2hPlayer2.appendChild(opt2);
     });
+
+    // Keep the chosen players if they are still in the list
+    if (playerNames.includes(selected1)) h2hPlayer1.value = selected1;
+    if (playerNames.includes(selected2)) h2hPlayer2.value = selected2;
 }
 
 // ==========================================
@@ -366,8 +374,8 @@ function updateScriptsTab() {
     const tbody = document.getElementById('scripts-body');
     tbody.innerHTML = '';
 
-    const sortCol = currentSortColumn['scripts'] || 'good_pct';
-    const sortAsc = currentSortAscending['scripts'] || false;
+    const sortCol = currentSortColumn['scripts-table'] || 'good_pct';
+    const sortAsc = currentSortAscending['scripts-table'] || false;
 
     const entries = currentAnalytics.getScriptStatsArray(sortCol, sortAsc);
 
@@ -452,13 +460,6 @@ function updateCharactersTab() {
         };
     });
 
-    // Sort by ELO by default if current sort is elo
-    const sortCol = currentSortColumn['characters-table'];
-    if (sortCol === 'elo') {
-        const ascending = currentSortAscending['characters-table'];
-        charactersWithElo.sort((a, b) => ascending ? a.elo - b.elo : b.elo - a.elo);
-    }
-
     for (const char of charactersWithElo) {
         const row = document.createElement('tr');
         row.dataset.character = char.character;
@@ -484,6 +485,10 @@ function updateCharactersTab() {
 
         tbody.appendChild(row);
     }
+
+    // Keep the chosen sort order after a filter change
+    const sortCol = currentSortColumn['characters-table'];
+    if (sortCol) sortCharactersTable(sortCol, currentSortAscending['characters-table']);
 }
 
 // ==========================================
@@ -527,6 +532,13 @@ function updatePlayerTab() {
 
     // Update role history
     updatePlayerRolesTable(stats);
+
+    // Keep the chosen sort order when switching players
+    for (const id of ['player-scripts-table', 'player-roles-table']) {
+        if (currentSortColumn[id]) {
+            sortGenericTable(document.getElementById(id), currentSortColumn[id], currentSortAscending[id]);
+        }
+    }
 }
 
 /**
@@ -636,6 +648,25 @@ function updatePlayerRolesTable(stats) {
 // ==========================================
 
 /**
+ * Recalculate visible head-to-head results after a filter change,
+ * or hide them if one of the players has no games left.
+ */
+function refreshH2H() {
+    if (!shownH2H) return;
+
+    const playerNames = currentAnalytics.getPlayerNames();
+    if (shownH2H.every(name => playerNames.includes(name))) {
+        document.getElementById('h2h-player1').value = shownH2H[0];
+        document.getElementById('h2h-player2').value = shownH2H[1];
+        analyzeH2H();
+    } else {
+        shownH2H = null;
+        document.getElementById('h2h-results').style.display = 'none';
+        document.getElementById('h2h-no-results').style.display = 'block';
+    }
+}
+
+/**
  * Analyze head-to-head matchup between two players.
  */
 function analyzeH2H() {
@@ -654,6 +685,8 @@ function analyzeH2H() {
         alert('Please select two different players.');
         return;
     }
+
+    shownH2H = [player1, player2];
 
     // Use filtered games from current analytics
     const results = analyzeHeadToHead(currentAnalytics.games, player1, player2);
@@ -947,8 +980,7 @@ function closeScriptDetail() {
  * Update the modifiers tab.
  */
 function updateModifiersTab() {
-    const storyteller = document.getElementById('storyteller-filter').value;
-    const summary = currentAnalytics.getModifierSummary(allGames, storyteller);
+    const summary = currentAnalytics.getModifierSummary();
     const noData = document.getElementById('modifiers-no-data');
     const content = document.getElementById('modifiers-content');
 
@@ -980,7 +1012,19 @@ function renderModifierTable(tbodyId, stats, modType) {
     const tbody = document.getElementById(tbodyId);
     tbody.innerHTML = '';
 
-    const entries = Object.entries(stats).sort((a, b) => b[1].games - a[1].games);
+    const tableId = `${modType}-table`;
+    const sortCol = currentSortColumn[tableId] || 'games';
+    const direction = currentSortAscending[tableId] ? 1 : -1;
+    const sortValue = ([name, data]) => {
+        if (sortCol === 'name') return name.toLowerCase();
+        if (sortCol === 'good_pct') return data.good_wins / data.games;
+        if (sortCol === 'evil_pct') return data.evil_wins / data.games;
+        return data[sortCol];
+    };
+    const entries = Object.entries(stats).sort((a, b) => {
+        const aVal = sortValue(a), bVal = sortValue(b);
+        return aVal < bVal ? -direction : aVal > bVal ? direction : 0;
+    });
 
     if (entries.length === 0) {
         const row = document.createElement('tr');
@@ -1115,6 +1159,7 @@ function populateGameSizePlayerFilter() {
     if (!select) return;
 
     const playerNames = currentAnalytics.getPlayerNames();
+    const selected = select.value;
     // Keep "All Players" option, clear the rest
     select.innerHTML = '<option value="All">All Players</option>';
     playerNames.forEach(name => {
@@ -1123,6 +1168,7 @@ function populateGameSizePlayerFilter() {
         option.textContent = name.replace(/_/g, ' ');
         select.appendChild(option);
     });
+    if (playerNames.includes(selected)) select.value = selected;
 }
 
 // ==========================================
@@ -1322,6 +1368,10 @@ function handleSort(th) {
         updateScriptsTab();
     } else if (tableId === 'characters-table') {
         sortCharactersTable(sortKey, currentSortAscending[tableId]);
+    } else if (tableId === 'storytellers-table') {
+        updateStorytellersTab();
+    } else if (tableId === 'fabled-table' || tableId === 'lorics-table') {
+        updateModifiersTab();
     } else if (tableId === 'player-scripts-table' || tableId === 'player-roles-table') {
         sortGenericTable(table, sortKey, currentSortAscending[tableId]);
     }
