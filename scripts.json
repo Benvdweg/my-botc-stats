@@ -1,0 +1,80 @@
+[
+  {
+    "id": 1,
+    "name": "Trouble Brewing",
+    "category": "Normal",
+    "created_at": "2026-05-05T10:54:21.738939+00:00"
+  },
+  {
+    "id": 2,
+    "name": "Bad Moon Rising",
+    "category": "Normal",
+    "created_at": "2026-05-05T10:54:21.738939+00:00"
+  },
+  {
+    "id": 3,
+    "name": "Sects & Violets",
+    "category": "Normal",
+    "created_at": "2026-05-05T10:54:21.738939+00:00"
+  },
+  {
+    "id": 4,
+    "name": "No Greater Joy",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:17:59.289527+00:00"
+  },
+  {
+    "id": 5,
+    "name": "Laissey un Faire",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:23:53.417337+00:00"
+  },
+  {
+    "id": 6,
+    "name": "A Lleech of Distrust",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:29:33.268917+00:00"
+  },
+  {
+    "id": 7,
+    "name": "Uncertain Death",
+    "category": "Normal",
+    "created_at": "2026-05-05T11:32:10.463229+00:00"
+  },
+  {
+    "id": 8,
+    "name": "Spooky Tea",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:33:11.090093+00:00"
+  },
+  {
+    "id": 9,
+    "name": "On Thin Ice",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:34:51.418517+00:00"
+  },
+  {
+    "id": 10,
+    "name": "Frankenstein's Mayor",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:35:28.884483+00:00"
+  },
+  {
+    "id": 12,
+    "name": "Spooky Tea 2: Very Spooky",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:37:42.619078+00:00"
+  },
+  {
+    "id": 13,
+    "name": "Vigormortis High School",
+    "category": "Teensyville",
+    "created_at": "2026-05-05T11:40:48.960051+00:00"
+  },
+  {
+    "id": 14,
+    "name": "Onion Pies",
+    "category": "Normal",
+    "created_at": "2026-12-27T23:28:28.574836+00:00"
+  }
+]

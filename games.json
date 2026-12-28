@@ -1,0 +1,3694 @@
+[
+  {
+    "id": 1,
+    "game_id": 1,
+    "date": "2026-05-05T11:11:57.259+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Virgin",
+        "team": "Good",
+        "roles": [
+          "Virgin"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Chris",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:11:57.3164+00:00",
+    "episode_title": "First Blood"
+  },
+  {
+    "id": 2,
+    "game_id": 2,
+    "date": "2026-05-05T11:12:44.467+00:00",
+    "players": [
+      {
+        "name": "Finn",
+        "role": "Mayor",
+        "team": "Good",
+        "roles": [
+          "Mayor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Saint",
+        "team": "Good",
+        "roles": [
+          "Saint"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Chris",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:12:44.498022+00:00",
+    "episode_title": "Technical Difficulties"
+  },
+  {
+    "id": 3,
+    "game_id": 3,
+    "date": "2026-05-05T11:15:11.305+00:00",
+    "players": [
+      {
+        "name": "Chris",
+        "role": "Virgin",
+        "team": "Good",
+        "roles": [
+          "Virgin"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Bureaucrat",
+        "team": "Good",
+        "roles": [
+          "Bureaucrat"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Recluse",
+        "team": "Good",
+        "roles": [
+          "Recluse"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Mayor",
+        "team": "Good",
+        "roles": [
+          "Mayor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Sander",
+        "role": "Washerwoman",
+        "team": "Good",
+        "roles": [
+          "Washerwoman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Arda",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Baron",
+        "team": "Evil",
+        "roles": [
+          "Baron"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:15:11.335329+00:00",
+    "episode_title": "The Rise of Gru"
+  },
+  {
+    "id": 4,
+    "game_id": 4,
+    "date": "2026-05-05T11:15:54.27+00:00",
+    "players": [
+      {
+        "name": "Sander",
+        "role": "Washerwoman",
+        "team": "Good",
+        "roles": [
+          "Washerwoman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Chris",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Saint",
+        "team": "Good",
+        "roles": [
+          "Saint"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Dylan",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:15:54.298294+00:00",
+    "episode_title": "Con-Spy-Ering"
+  },
+  {
+    "id": 5,
+    "game_id": 5,
+    "date": "2026-05-05T11:16:41.028+00:00",
+    "players": [
+      {
+        "name": "Casper",
+        "role": "Soldier",
+        "team": "Good",
+        "roles": [
+          "Soldier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Butler",
+        "team": "Good",
+        "roles": [
+          "Butler"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Librarian",
+        "team": "Good",
+        "roles": [
+          "Librarian"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Maikel",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:16:41.057455+00:00",
+    "episode_title": "Fish in a Barrel"
+  },
+  {
+    "id": 6,
+    "game_id": 6,
+    "date": "2026-05-05T11:17:21.306+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Soldier",
+        "team": "Good",
+        "roles": [
+          "Soldier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Wessel",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Maikel",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Librarian",
+        "team": "Good",
+        "roles": [
+          "Librarian"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:17:21.335503+00:00",
+    "episode_title": "Hell Freezes Over"
+  },
+  {
+    "id": 7,
+    "game_id": 7,
+    "date": "2026-05-05T11:18:04.054+00:00",
+    "players": [
+      {
+        "name": "Daan",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Klutz",
+        "team": "Good",
+        "roles": [
+          "Klutz"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Baron",
+        "team": "Evil",
+        "roles": [
+          "Baron"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "No Greater Joy",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:18:04.077727+00:00",
+    "episode_title": "Clocking in"
+  },
+  {
+    "id": 8,
+    "game_id": 8,
+    "date": "2026-05-05T11:18:47.291+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Klutz",
+        "team": "Good",
+        "roles": [
+          "Klutz"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Baron",
+        "team": "Evil",
+        "roles": [
+          "Baron"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "No Greater Joy",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:18:47.315493+00:00",
+    "episode_title": "Divert Your Attention"
+  },
+  {
+    "id": 9,
+    "game_id": 9,
+    "date": "2026-05-05T11:19:24.295+00:00",
+    "players": [
+      {
+        "name": "Daan",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Chambermaid",
+        "team": "Good",
+        "roles": [
+          "Chambermaid"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "No Greater Joy",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:19:24.324006+00:00",
+    "episode_title": "Organized Crime"
+  },
+  {
+    "id": 10,
+    "game_id": 10,
+    "date": "2026-05-05T11:20:05.281+00:00",
+    "players": [
+      {
+        "name": "Tamer",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Sander",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Chris",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Dylan",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Ben",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:20:05.307462+00:00",
+    "episode_title": "Democracy At Work"
+  },
+  {
+    "id": 11,
+    "game_id": 11,
+    "date": "2026-05-05T11:20:42.077+00:00",
+    "players": [
+      {
+        "name": "Tamer",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Sander",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Soldier",
+        "team": "Good",
+        "roles": [
+          "Soldier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Chris",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Ben",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:20:42.104011+00:00",
+    "episode_title": "Lucky Paranoia"
+  },
+  {
+    "id": 12,
+    "game_id": 12,
+    "date": "2026-05-05T11:21:44.88+00:00",
+    "players": [
+      {
+        "name": "Thomas",
+        "role": "Bureaucrat",
+        "team": "Evil",
+        "roles": [
+          "Bureaucrat"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yigit",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Roan",
+        "role": "Recluse",
+        "team": "Good",
+        "roles": [
+          "Recluse"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Soldier",
+        "team": "Good",
+        "roles": [
+          "Soldier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Maikel",
+        "role": "Gunslinger",
+        "team": "Good",
+        "roles": [
+          "Gunslinger"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Roy",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:21:44.9094+00:00",
+    "episode_title": "Fool me once..."
+  },
+  {
+    "id": 13,
+    "game_id": 13,
+    "date": "2026-05-05T11:23:35.289+00:00",
+    "players": [
+      {
+        "name": "Yigit",
+        "role": "Soldier",
+        "team": "Good",
+        "roles": [
+          "Soldier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Investigator",
+        "team": "Good",
+        "roles": [
+          "Investigator"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Maikel",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Washerwoman",
+        "team": "Good",
+        "roles": [
+          "Washerwoman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Thomas",
+        "role": "Butler",
+        "team": "Good",
+        "roles": [
+          "Butler"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Roy",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Roan",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:23:35.319822+00:00",
+    "episode_title": "Man vs Machine"
+  },
+  {
+    "id": 14,
+    "game_id": 14,
+    "date": "2026-05-05T11:24:20.741+00:00",
+    "players": [
+      {
+        "name": "Yigit",
+        "role": "Amnesiac",
+        "team": "Good",
+        "roles": [
+          "Amnesiac"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Roy",
+        "role": "Savant",
+        "team": "Good",
+        "roles": [
+          "Savant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Fisherman",
+        "team": "Good",
+        "roles": [
+          "Fisherman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Widow",
+        "team": "Evil",
+        "roles": [
+          "Widow"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Laissey un Faire",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:24:20.763772+00:00",
+    "episode_title": "Retards at War"
+  },
+  {
+    "id": 15,
+    "game_id": 15,
+    "date": "2026-05-05T11:25:06.162+00:00",
+    "players": [
+      {
+        "name": "Ben",
+        "role": "Mutant",
+        "team": "Good",
+        "roles": [
+          "Mutant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Balloonist",
+        "team": "Good",
+        "roles": [
+          "Balloonist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Roy",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Goblin",
+        "team": "Evil",
+        "roles": [
+          "Goblin"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Laissey un Faire",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:25:06.188586+00:00",
+    "episode_title": "Blown out of Proportion"
+  },
+  {
+    "id": 16,
+    "game_id": 16,
+    "date": "2026-05-05T11:25:40.218+00:00",
+    "players": [
+      {
+        "name": "Ben",
+        "role": "Balloonist",
+        "team": "Good",
+        "roles": [
+          "Balloonist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Fisherman",
+        "team": "Good",
+        "roles": [
+          "Fisherman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Amnesiac",
+        "team": "Good",
+        "roles": [
+          "Amnesiac"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Goblin",
+        "team": "Evil",
+        "roles": [
+          "Goblin"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Laissey un Faire",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:25:40.244655+00:00",
+    "episode_title": "Clouded Mind"
+  },
+  {
+    "id": 17,
+    "game_id": 17,
+    "date": "2026-05-05T11:26:34.263+00:00",
+    "players": [
+      {
+        "name": "Kaan",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Oracle",
+        "team": "Good",
+        "roles": [
+          "Oracle"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "No_Dashii",
+        "team": "Evil",
+        "roles": [
+          "No_Dashii"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Witch",
+        "team": "Evil",
+        "roles": [
+          "Witch"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Sects & Violets",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:26:34.289475+00:00",
+    "episode_title": "No Mercy, No Dashii"
+  },
+  {
+    "id": 18,
+    "game_id": 18,
+    "date": "2026-05-05T11:27:10.497+00:00",
+    "players": [
+      {
+        "name": "Casper",
+        "role": "Klutz",
+        "team": "Good",
+        "roles": [
+          "Klutz"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Dreamer",
+        "team": "Good",
+        "roles": [
+          "Dreamer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Wessel",
+        "role": "Barber",
+        "team": "Good",
+        "roles": [
+          "Barber"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Mutant",
+        "team": "Good",
+        "roles": [
+          "Mutant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Snake_Charmer",
+        "team": "Good",
+        "roles": [
+          "Snake_Charmer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Flowergirl",
+        "team": "Good",
+        "roles": [
+          "Flowergirl"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Savant",
+        "team": "Good",
+        "roles": [
+          "Savant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Vortox",
+        "team": "Evil",
+        "roles": [
+          "Vortox"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yigit",
+        "role": "Pit-hag",
+        "team": "Evil",
+        "roles": [
+          "Pit-hag"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Sects & Violets",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:27:10.523391+00:00",
+    "episode_title": "Saw it coming!"
+  },
+  {
+    "id": 19,
+    "game_id": 19,
+    "date": "2026-05-05T11:27:55.834+00:00",
+    "players": [
+      {
+        "name": "Ben",
+        "role": "Vigormortis",
+        "team": "Evil",
+        "roles": [
+          "Vigormortis"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Evil_Twin",
+        "team": "Evil",
+        "roles": [
+          "Evil_Twin"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Butler",
+        "team": "Evil",
+        "roles": [
+          "Butler"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Wessel",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Town_Crier",
+        "team": "Good",
+        "roles": [
+          "Town_Crier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Mutant",
+        "team": "Good",
+        "roles": [
+          "Mutant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Juggler",
+        "team": "Good",
+        "roles": [
+          "Juggler"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Sects & Violets",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:27:55.854436+00:00",
+    "episode_title": "Butchered Democracy"
+  },
+  {
+    "id": 20,
+    "game_id": 20,
+    "date": "2026-05-05T11:28:43.898+00:00",
+    "players": [
+      {
+        "name": "Dylan",
+        "role": "Mathematician",
+        "team": "Good",
+        "roles": [
+          "Mathematician"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Flowergirl",
+        "team": "Good",
+        "roles": [
+          "Flowergirl"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Wessel",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Town_Crier",
+        "team": "Good",
+        "roles": [
+          "Town_Crier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Olaf",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Vortox",
+        "team": "Evil",
+        "roles": [
+          "Vortox"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yigit",
+        "role": "Cerenovus",
+        "team": "Evil",
+        "roles": [
+          "Cerenovus"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Witch",
+        "team": "Evil",
+        "roles": [
+          "Witch"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Sects & Violets",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:28:43.921332+00:00",
+    "episode_title": "Piece of Mind"
+  },
+  {
+    "id": 21,
+    "game_id": 21,
+    "date": "2026-05-05T11:29:38.969+00:00",
+    "players": [
+      {
+        "name": "Kaan",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Exorcist",
+        "team": "Good",
+        "roles": [
+          "Exorcist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:29:38.991594+00:00",
+    "episode_title": "That Sucks!"
+  },
+  {
+    "id": 22,
+    "game_id": 22,
+    "date": "2026-05-05T11:30:12.006+00:00",
+    "players": [
+      {
+        "name": "Yigit",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Exorcist",
+        "team": "Good",
+        "roles": [
+          "Exorcist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Devil's_Advocate",
+        "team": "Evil",
+        "roles": [
+          "Devil's_Advocate"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:30:12.085995+00:00",
+    "episode_title": "All Hands On Deck"
+  },
+  {
+    "id": 23,
+    "game_id": 23,
+    "date": "2026-05-05T11:31:01.281+00:00",
+    "players": [
+      {
+        "name": "Finn",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Widow",
+        "team": "Evil",
+        "roles": [
+          "Widow"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Savant",
+        "team": "Good",
+        "roles": [
+          "Savant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Balloonist",
+        "team": "Good",
+        "roles": [
+          "Balloonist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Mutant",
+        "team": "Good",
+        "roles": [
+          "Mutant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:31:01.320251+00:00",
+    "episode_title": "Full House"
+  },
+  {
+    "id": 24,
+    "game_id": 24,
+    "date": "2026-05-05T11:31:36.852+00:00",
+    "players": [
+      {
+        "name": "Koray",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yigit",
+        "role": "Baron",
+        "team": "Evil",
+        "roles": [
+          "Baron"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Saint",
+        "team": "Good",
+        "roles": [
+          "Saint"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Virgin",
+        "team": "Good",
+        "roles": [
+          "Virgin"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:31:36.877816+00:00",
+    "episode_title": "Return of the King"
+  },
+  {
+    "id": 25,
+    "game_id": 25,
+    "date": "2026-05-05T11:32:15.452+00:00",
+    "players": [
+      {
+        "name": "Koray",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Librarian",
+        "team": "Good",
+        "roles": [
+          "Librarian"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Exorcist",
+        "team": "Good",
+        "roles": [
+          "Exorcist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Uncertain Death",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:32:15.476493+00:00",
+    "episode_title": "No Strings Attached"
+  },
+  {
+    "id": 26,
+    "game_id": 26,
+    "date": "2026-05-05T11:32:43.19+00:00",
+    "players": [
+      {
+        "name": "Tamer",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Widow",
+        "team": "Evil",
+        "roles": [
+          "Widow"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Amnesiac",
+        "team": "Good",
+        "roles": [
+          "Amnesiac"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Balloonist",
+        "team": "Good",
+        "roles": [
+          "Balloonist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Hessel",
+        "role": "Savant",
+        "team": "Good",
+        "roles": [
+          "Savant"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Laissey un Faire",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:32:43.21353+00:00",
+    "episode_title": "Bacon and Beans"
+  },
+  {
+    "id": 27,
+    "game_id": 27,
+    "date": "2026-05-05T11:33:16.526+00:00",
+    "players": [
+      {
+        "name": "Olaf",
+        "role": "Cannibal",
+        "team": "Good",
+        "roles": [
+          "Cannibal"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Mike",
+        "role": "Gangster",
+        "team": "Good",
+        "roles": [
+          "Gangster"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Pixie",
+        "team": "Good",
+        "roles": [
+          "Pixie"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Hessel",
+        "role": "Widow",
+        "team": "Evil",
+        "roles": [
+          "Widow"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Vortox",
+        "team": "Evil",
+        "roles": [
+          "Vortox"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Spooky Tea",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:33:16.550581+00:00",
+    "episode_title": "Leave The Gun"
+  },
+  {
+    "id": 28,
+    "game_id": 28,
+    "date": "2026-05-05T11:33:54.271+00:00",
+    "players": [
+      {
+        "name": "Joe",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Olaf",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Mike",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Hessel",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Roan",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:33:54.297719+00:00",
+    "episode_title": "Fresh Meat"
+  },
+  {
+    "id": 29,
+    "game_id": 29,
+    "date": "2026-05-05T11:34:17.704+00:00",
+    "players": [
+      {
+        "name": "Ben",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Hessel",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Pixie",
+        "team": "Good",
+        "roles": [
+          "Pixie"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Roan",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:34:17.728264+00:00",
+    "episode_title": "The Martyr Approach"
+  },
+  {
+    "id": 30,
+    "game_id": 30,
+    "date": "2026-05-05T11:34:56.634+00:00",
+    "players": [
+      {
+        "name": "Dylan",
+        "role": "Mastermind",
+        "team": "Evil",
+        "roles": [
+          "Mastermind"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Tamer",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yigit",
+        "role": "Philosopher",
+        "team": "Good",
+        "roles": [
+          "Philosopher"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Professor",
+        "team": "Good",
+        "roles": [
+          "Professor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "On Thin Ice",
+    "story_teller": "Finn",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:34:56.657261+00:00",
+    "episode_title": "On Thin Ice"
+  },
+  {
+    "id": 31,
+    "game_id": 31,
+    "date": "2026-05-05T11:35:30.152+00:00",
+    "players": [
+      {
+        "name": "Yigit",
+        "role": "Zombuul",
+        "team": "Evil",
+        "roles": [
+          "Zombuul"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Tamer",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Dylan",
+        "role": "Oracle",
+        "team": "Good",
+        "roles": [
+          "Oracle"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Frankenstein's Mayor",
+    "story_teller": "Finn",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:35:30.178049+00:00",
+    "episode_title": "No Way Out"
+  },
+  {
+    "id": 32,
+    "game_id": 32,
+    "date": "2026-05-05T11:36:05.858+00:00",
+    "players": [
+      {
+        "name": "Dylan",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Zombuul",
+        "team": "Evil",
+        "roles": [
+          "Zombuul"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Mayor",
+        "team": "Good",
+        "roles": [
+          "Mayor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Oracle",
+        "team": "Good",
+        "roles": [
+          "Oracle"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Frankenstein's Mayor",
+    "story_teller": "Finn",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:36:05.882523+00:00",
+    "episode_title": "Unforeseen Consequences"
+  },
+  {
+    "id": 33,
+    "game_id": 33,
+    "date": "2026-05-05T11:36:33.452+00:00",
+    "players": [
+      {
+        "name": "Finn",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Iwan",
+        "role": "Cannibal",
+        "team": "Good",
+        "roles": [
+          "Cannibal"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Savant",
+        "team": "Good",
+        "roles": [
+          "Savant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Mehmet",
+        "role": "Goblin",
+        "team": "Evil",
+        "roles": [
+          "Goblin"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Tamer",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Laissey un Faire",
+    "story_teller": "Ben",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:36:33.47296+00:00",
+    "episode_title": "From Ear to Ear"
+  },
+  {
+    "id": 34,
+    "game_id": 34,
+    "date": "2026-05-05T11:36:56.273+00:00",
+    "players": [
+      {
+        "name": "Iwan",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Tamer",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Pixie",
+        "team": "Good",
+        "roles": [
+          "Pixie"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Exorcist",
+        "team": "Good",
+        "roles": [
+          "Exorcist"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Ben",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:36:56.294693+00:00",
+    "episode_title": "An Excellent Day..."
+  },
+  {
+    "id": 35,
+    "game_id": 35,
+    "date": "2026-05-05T11:37:47.687+00:00",
+    "players": [
+      {
+        "name": "Tamer",
+        "role": "Widow",
+        "team": "Evil",
+        "roles": [
+          "Widow"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Dylan",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Chambermaid",
+        "team": "Good",
+        "roles": [
+          "Chambermaid"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Spooky Tea 2: Very Spooky",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:37:47.710244+00:00",
+    "episode_title": "Lights, Camera, Action!"
+  },
+  {
+    "id": 36,
+    "game_id": 36,
+    "date": "2026-05-05T11:38:25.612+00:00",
+    "players": [
+      {
+        "name": "Finn",
+        "role": "Cannibal",
+        "team": "Good",
+        "roles": [
+          "Cannibal"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Klutz",
+        "team": "Good",
+        "roles": [
+          "Klutz"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Widow",
+        "team": "Evil",
+        "roles": [
+          "Widow"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Dylan",
+        "role": "Fearmonger",
+        "team": "Evil",
+        "roles": [
+          "Fearmonger"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Spooky Tea 2: Very Spooky",
+    "story_teller": "Hessel",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:38:25.634633+00:00",
+    "episode_title": "Loose Lips"
+  },
+  {
+    "id": 37,
+    "game_id": 37,
+    "date": "2026-05-05T11:39:05.139+00:00",
+    "players": [
+      {
+        "name": "Casper",
+        "role": "Recluse",
+        "team": "Good",
+        "roles": [
+          "Recluse"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Flowergirl",
+        "team": "Good",
+        "roles": [
+          "Flowergirl"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Gijs",
+        "role": "Oracle",
+        "team": "Good",
+        "roles": [
+          "Oracle"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Mutant",
+        "team": "Good",
+        "roles": [
+          "Mutant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Mehmet",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Assassin",
+        "team": "Evil",
+        "roles": [
+          "Assassin"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Daan",
+        "role": "No_Dashii",
+        "team": "Evil",
+        "roles": [
+          "No_Dashii"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Uncertain Death",
+    "story_teller": "Finn",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:39:05.163666+00:00",
+    "episode_title": "A Broken Clock"
+  },
+  {
+    "id": 38,
+    "game_id": 38,
+    "date": "2026-05-05T11:39:42.307+00:00",
+    "players": [
+      {
+        "name": "Koray",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Casper",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Flowergirl",
+        "team": "Good",
+        "roles": [
+          "Flowergirl"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Oracle",
+        "team": "Good",
+        "roles": [
+          "Oracle"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Uncertain Death",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:39:42.330139+00:00",
+    "episode_title": "Heads I Win, Tails You Lose"
+  },
+  {
+    "id": 39,
+    "game_id": 39,
+    "date": "2026-05-05T11:40:15.147+00:00",
+    "players": [
+      {
+        "name": "Tamer",
+        "role": "Oracle",
+        "team": "Good",
+        "roles": [
+          "Oracle"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Lunatic",
+        "team": "Good",
+        "roles": [
+          "Lunatic"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Zombuul",
+        "team": "Evil",
+        "roles": [
+          "Zombuul"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Daan",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Frankenstein's Mayor",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:40:15.168856+00:00",
+    "episode_title": "Playing Along"
+  },
+  {
+    "id": 40,
+    "game_id": 40,
+    "date": "2026-05-05T11:40:52.413+00:00",
+    "players": [
+      {
+        "name": "Ben",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Daan",
+        "role": "Vigormortis",
+        "team": "Evil",
+        "roles": [
+          "Vigormortis"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Chambermaid",
+        "team": "Good",
+        "roles": [
+          "Chambermaid"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Goon",
+        "team": "Good",
+        "roles": [
+          "Goon"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Vigormortis High School",
+    "story_teller": "Finn",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:40:52.43891+00:00",
+    "episode_title": "The Perfect Town"
+  },
+  {
+    "id": 41,
+    "game_id": 41,
+    "date": "2026-05-05T11:49:18.723+00:00",
+    "players": [
+      {
+        "name": "Daan",
+        "role": "Juggler",
+        "team": "Good",
+        "roles": [
+          "Juggler"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Fisherman",
+        "team": "Good",
+        "roles": [
+          "Fisherman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:49:18.747306+00:00",
+    "episode_title": "Tangled Strings"
+  },
+  {
+    "id": 42,
+    "game_id": 42,
+    "date": "2026-05-05T11:49:40.838+00:00",
+    "players": [
+      {
+        "name": "Tamer",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Fisherman",
+        "team": "Good",
+        "roles": [
+          "Fisherman"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-05T11:49:40.863054+00:00",
+    "episode_title": "The Fastest Gun In The West"
+  },
+  {
+    "id": 43,
+    "game_id": 43,
+    "date": "2026-05-10T20:53:31.04+00:00",
+    "players": [
+      {
+        "name": "Gijs",
+        "role": "Saint",
+        "team": "Good",
+        "roles": [
+          "Saint"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Recluse",
+        "team": "Good",
+        "roles": [
+          "Recluse"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Peter",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Baron",
+        "team": "Evil",
+        "roles": [
+          "Baron"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Bureaucrat",
+        "team": "Evil",
+        "roles": [
+          "Bureaucrat"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Trouble Brewing",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-10T20:53:32.181603+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 44,
+    "game_id": 44,
+    "date": "2026-05-10T20:54:10.956+00:00",
+    "players": [
+      {
+        "name": "Ben",
+        "role": "Sweetheart",
+        "team": "Good",
+        "roles": [
+          "Sweetheart"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Peter",
+        "role": "Mathematician",
+        "team": "Good",
+        "roles": [
+          "Mathematician"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Juggler",
+        "team": "Good",
+        "roles": [
+          "Juggler"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Sage",
+        "team": "Good",
+        "roles": [
+          "Sage"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Daan",
+        "role": "Klutz",
+        "team": "Good",
+        "roles": [
+          "Klutz"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Gijs",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Witch",
+        "team": "Evil",
+        "roles": [
+          "Witch"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Fang_Gu",
+        "team": "Evil",
+        "roles": [
+          "Fang_Gu"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Sects & Violets",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-05-10T20:54:12.074352+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 45,
+    "game_id": 45,
+    "date": "2026-05-14T20:26:14.075+00:00",
+    "players": [
+      {
+        "name": "Peter",
+        "role": "Mutant",
+        "team": "Good",
+        "roles": [
+          "Mutant"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Cannibal",
+        "team": "Good",
+        "roles": [
+          "Cannibal"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Amnesiac",
+        "team": "Good",
+        "roles": [
+          "Amnesiac"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ynte",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Gijs",
+        "role": "Leviathan",
+        "team": "Evil",
+        "roles": [
+          "Leviathan"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Bram",
+        "role": "Goblin",
+        "team": "Evil",
+        "roles": [
+          "Goblin"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Laissey un Faire",
+    "story_teller": "Ben",
+    "modifiers": null,
+    "created_at": "2026-05-14T20:26:15.030705+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 46,
+    "game_id": 46,
+    "date": "2026-05-14T20:50:59.26+00:00",
+    "players": [
+      {
+        "name": "Yigit",
+        "role": "Lleech",
+        "team": "Evil",
+        "roles": [
+          "Lleech"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Bram",
+        "role": "Exorcist",
+        "team": "Good",
+        "roles": [
+          "Exorcist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Peter",
+        "role": "Pixie",
+        "team": "Good",
+        "roles": [
+          "Pixie"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ynte",
+        "role": "Undertaker",
+        "team": "Good",
+        "roles": [
+          "Undertaker"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "A Lleech of Distrust",
+    "story_teller": "Gijs",
+    "modifiers": null,
+    "created_at": "2026-05-14T20:51:00.233641+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 47,
+    "game_id": 47,
+    "date": "2026-12-27T23:27:52.103+00:00",
+    "players": [
+      {
+        "name": "Finn",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Gijs",
+        "role": "Saint",
+        "team": "Good",
+        "roles": [
+          "Saint"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Cannibal",
+        "team": "Good",
+        "roles": [
+          "Cannibal"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Librarian",
+        "team": "Good",
+        "roles": [
+          "Librarian"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Monk",
+        "team": "Good",
+        "roles": [
+          "Monk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Drunk",
+        "team": "Good",
+        "roles": [
+          "Drunk"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Arda",
+        "role": "Poisoner",
+        "team": "Evil",
+        "roles": [
+          "Poisoner"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Kaan",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Onion Pies",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-27T23:27:52.154229+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 48,
+    "game_id": 48,
+    "date": "2026-12-27T23:36:29.762+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Ravenkeeper",
+        "team": "Good",
+        "roles": [
+          "Ravenkeeper"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Librarian",
+        "team": "Good",
+        "roles": [
+          "Librarian"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Gijs",
+        "role": "Virgin",
+        "team": "Good",
+        "roles": [
+          "Virgin"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Marionette",
+        "team": "Evil",
+        "roles": [
+          "Marionette"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Tamer",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Onion Pies",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-27T23:36:29.832445+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 49,
+    "game_id": 49,
+    "date": "2026-12-27T23:43:23.797+00:00",
+    "players": [
+      {
+        "name": "Kaan",
+        "role": "Cannibal",
+        "team": "Good",
+        "roles": [
+          "Cannibal"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Pixie",
+        "team": "Good",
+        "roles": [
+          "Pixie"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Washerwoman",
+        "team": "Good",
+        "roles": [
+          "Washerwoman"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Chef",
+        "team": "Good",
+        "roles": [
+          "Chef"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yasar",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Koray",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Onion Pies",
+    "story_teller": "Gijs",
+    "modifiers": null,
+    "created_at": "2026-12-27T23:43:23.795706+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 50,
+    "game_id": 50,
+    "date": "2026-12-27T23:48:31.545+00:00",
+    "players": [
+      {
+        "name": "Kaan",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Koray",
+        "role": "Pixie",
+        "team": "Good",
+        "roles": [
+          "Pixie"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Tamer",
+        "role": "Soldier",
+        "team": "Good",
+        "roles": [
+          "Soldier"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Yigit",
+        "role": "Mayor",
+        "team": "Good",
+        "roles": [
+          "Mayor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Fortune_Teller",
+        "team": "Good",
+        "roles": [
+          "Fortune_Teller"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Imp",
+        "team": "Evil",
+        "roles": [
+          "Imp"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Spy",
+        "team": "Evil",
+        "roles": [
+          "Spy"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "Onion Pies",
+    "story_teller": "Gijs",
+    "modifiers": null,
+    "created_at": "2026-12-27T23:48:31.566694+00:00",
+    "episode_title": null
+  }
+]
