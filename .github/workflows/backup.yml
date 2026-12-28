@@ -1,0 +1,27 @@
+name: Backup
+
+# Daily copy of all games to the "backups" branch. Older versions stay
+# available in the history of that branch.
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: backup
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Download games
+        run: node scripts/backup.js "$RUNNER_TEMP/data"
+      - name: Save to the backups branch
+        run: bash scripts/save-backup.sh "$RUNNER_TEMP/data"

@@ -43,7 +43,8 @@ function suite(label) {
         "INSERT INTO games (game_id, players, winning_team) VALUES (999, '[]', 'Good')",
         "UPDATE games SET story_teller = 'x'", 'DELETE FROM games', 'TRUNCATE games',
         "INSERT INTO scripts (name) VALUES ('x')", 'DELETE FROM scripts',
-        "SELECT check_access_code('x')", 'SELECT request_client()'
+        "SELECT check_access_code('x')", 'SELECT request_client()',
+        'SELECT * FROM games_history', 'DELETE FROM games_history', 'SELECT restore_game(1)'
     ];
     for (const query of denied) {
         test(`${label}: visitor cannot: ${query}`, () => assert.rejects(visitor(query), /permission denied/));
@@ -93,9 +94,83 @@ function suite(label) {
 }
 
 suite('schema');
-test('migration 002 can be applied again', async () => {
-    const migration = sql('migrations/002-limit-code-attempts.sql');
-    await db.exec(migration);
-    await db.exec(migration);
+test('migrations 002 and 003 can be applied again', async () => {
+    for (const file of ['002-limit-code-attempts.sql', '003-validation-and-history.sql']) {
+        await db.exec(sql(`migrations/${file}`));
+        await db.exec(sql(`migrations/${file}`));
+    }
 });
 suite('after migration');
+
+test('schema.sql contains the same SQL as the migrations', () => {
+    const normalize = text => text.replace(/\r\n/g, '\n');
+    const schema = normalize(sql('schema.sql'));
+    for (const file of ['002-limit-code-attempts.sql', '003-validation-and-history.sql']) {
+        const body = normalize(sql(`migrations/${file}`)).split('\nBEGIN;\n')[1].split('\nCOMMIT;')[0].trim();
+        assert.ok(schema.includes(body), `${file} differs from schema.sql`);
+    }
+});
+
+const A = { name: 'A', role: 'Imp', roles: ['Imp'], team: 'Evil', initial_team: 'Evil' };
+const broken = {
+    'players missing': { players: undefined },
+    'players null': { players: null },
+    'players not a list': { players: {} },
+    'no players': { players: [] },
+    'player not an object': { players: ['A'] },
+    'player without name': { players: [{ ...A, name: undefined }] },
+    'blank name': { players: [{ ...A, name: ' ' }] },
+    'name not text': { players: [{ ...A, name: 5 }] },
+    'unknown team': { players: [{ ...A, team: 'X' }] },
+    'no team': { players: [{ ...A, team: undefined }] },
+    'unknown first team': { players: [{ ...A, initial_team: 'X' }] },
+    'role not text': { players: [{ ...A, role: 5 }] },
+    'roles not a list': { players: [{ ...A, roles: 'Imp' }] },
+    'role in list not text': { players: [{ ...A, roles: [null] }] },
+    'modifiers not an object': { modifiers: [] },
+    'fabled not a list': { modifiers: { fabled: 5 } },
+    'title too long': { episode_title: 'x'.repeat(201) },
+    'unknown winner': { winning_team: 'X' }
+};
+for (const [name, change] of Object.entries(broken)) {
+    test(`refuses a broken game: ${name}`, () =>
+        assert.rejects(call('submit_game', [SUBMIT, { ...NEW_GAME, ...change }]), /violates/));
+}
+
+test('accepts optional fields being empty', async () => {
+    const game = await call('submit_game', [SUBMIT, {
+        ...NEW_GAME, players: [{ name: 'A', team: 'Good', role: '', roles: [''] }, { name: 'B', team: 'Evil' }],
+        modifiers: { fabled: ['Djinn'] }, episode_title: null
+    }]);
+    await call('delete_game', [EDIT, game.game_id]);
+});
+
+test('changed and deleted games can be restored', async () => {
+    const history = async () => (await db.query('SELECT * FROM games_history ORDER BY history_id DESC')).rows;
+    const current = async id => (await db.query('SELECT * FROM games WHERE game_id = $1', [id])).rows[0];
+    const added = await call('submit_game', [SUBMIT, NEW_GAME]);
+    const original = await current(added.game_id);
+
+    await call('update_game', [EDIT, added.game_id, { ...NEW_GAME, story_teller: 'Wrong' }]);
+    const count = (await history()).length;
+    await call('update_game', [EDIT, added.game_id, { ...NEW_GAME, story_teller: 'Wrong' }]);
+    assert.equal((await history()).length, count, 'saving without changes adds nothing');
+    await db.query('SELECT restore_game($1)', [(await history())[0].history_id]);
+    assert.deepEqual(await current(added.game_id), original);
+
+    await call('delete_game', [EDIT, added.game_id]);
+    const deleted = (await history())[0];
+    assert.equal(deleted.action, 'DELETE');
+    await db.query('SELECT restore_game($1)', [deleted.history_id]);
+    assert.deepEqual(await current(added.game_id), original);
+
+    // Number reused by another game: refuse to overwrite it
+    await call('delete_game', [EDIT, added.game_id]);
+    const again = (await history())[0].history_id;
+    const other = await call('submit_game', [SUBMIT, { ...NEW_GAME, story_teller: 'Other' }]);
+    assert.equal(other.game_id, added.game_id);
+    await assert.rejects(db.query('SELECT restore_game($1)', [again]), /in use by another game/);
+    await db.query('SELECT restore_game($1, $2)', [again, 900]);
+    assert.equal((await current(900)).story_teller, 'S');
+    assert.equal((await current(other.game_id)).story_teller, 'Other');
+});

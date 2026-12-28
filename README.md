@@ -153,8 +153,20 @@ setup/
   schema.sql          # Database setup (run first)
   migrations/         # Updates for existing databases
   seed-data.sql       # Sample data for Supabase (optional)
+scripts/              # Daily backup (used by GitHub Actions)
 tests/                # Automated tests (only needed for development)
 ```
+
+## Restoring a game or backup
+
+**Changed or deleted by accident?** The database keeps every old version. In the Supabase SQL Editor:
+
+```sql
+SELECT * FROM games_history ORDER BY history_id DESC;  -- find the version
+SELECT restore_game(12);                               -- 12 = history_id
+```
+
+**Database lost?** GitHub saves all games every day to `games.json` in the `backups` branch of your repo (run it now via **Actions > Backup > Run workflow**). Older versions are in the history of that branch. The files contain the same data as your public website; access codes are not included.
 
 ## Tests
 
@@ -182,7 +194,7 @@ Your game data is safe in Supabase — it's not stored in the repo, so you won't
 
 If you created your database before `setup/migrations/001-secure-access.sql` existed, anyone could change your games and read your access codes. To fix this:
 
-1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**. Then do the same with [`002-limit-code-attempts.sql`](setup/migrations/002-limit-code-attempts.sql), which limits guessing of access codes
+1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**. Then do the same with [`002-limit-code-attempts.sql`](setup/migrations/002-limit-code-attempts.sql), which limits guessing of access codes, and with [`003-validation-and-history.sql`](setup/migrations/003-validation-and-history.sql), which refuses broken games and keeps old versions
 2. Publish the updated website files
 3. Change **both** codes in the `access_codes` table
 
