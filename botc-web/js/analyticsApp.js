@@ -4,6 +4,7 @@
 
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { setScriptCategories } from './config.js';
+import { DEFAULT_RATING } from './elo.js';
 import { escapeHtml, updateScrollLock } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 import {
@@ -456,7 +457,7 @@ function updateCharactersTab() {
         const eloData = characterEloRatings[char.character];
         return {
             ...char,
-            elo: eloData ? Math.round(eloData.rating) : 1500
+            elo: eloData ? Math.round(eloData.rating) : DEFAULT_RATING
         };
     });
 
@@ -466,8 +467,8 @@ function updateCharactersTab() {
         row.dataset.roleType = char.role_type;
         row.dataset.elo = char.elo;
 
-        // Color-code ELO: green if above 1500, red if below
-        const eloClass = char.elo >= 1500 ? 'elo-positive' : 'elo-negative';
+        // Color-code ELO: green if at or above the starting rating, red if below
+        const eloClass = char.elo >= DEFAULT_RATING ? 'elo-positive' : 'elo-negative';
 
         row.innerHTML = `
             <td>${escapeHtml(char.character)}</td>

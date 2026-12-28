@@ -11,6 +11,12 @@ test('ELO: equal teams exchange half the K-factor', () => {
     assert.equal(players.Bob.currentRating, DEFAULT_RATING - ELO_K_FACTOR / 2);
 });
 
+test('character ELO uses the same settings as player ELO', () => {
+    const ratings = calculateCharacterElo([game(1)]);
+    assert.equal(ratings.Chef.rating, DEFAULT_RATING + ELO_K_FACTOR / 2);
+    assert.equal(ratings.Imp.rating, DEFAULT_RATING - ELO_K_FACTOR / 2);
+});
+
 test('ELO: games are processed by number; delta covers the range', () => {
     const games = [game(2, { winning_team: 'Evil' }), game(1)];
     const ann = getLeaderboard(recalcAll(games), 1).find(p => p.name === 'Ann');

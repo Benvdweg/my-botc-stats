@@ -260,7 +260,9 @@ class AutocompleteInstance {
 
         this.suggestions = filtered;
         this.currentContext = ctx;
-        this.selectedIndex = 0;
+        // Names can be new, so Enter must not replace what was typed ("Al" with
+        // "Alex"). Only preselect for roles and modifiers, which are fixed lists.
+        this.selectedIndex = ctx.type === 'player' ? -1 : 0;
         this.render();
         this.show();
     }
@@ -296,8 +298,10 @@ class AutocompleteInstance {
                 if (this.selectedIndex >= 0) {
                     e.preventDefault();
                     this.accept(this.selectedIndex);
+                } else {
+                    // Nothing selected: keep the typed text and let Enter work normally
+                    this.hide();
                 }
-                // If nothing selected, let Enter create a newline normally
                 break;
         }
     }
@@ -372,7 +376,9 @@ class AutocompleteInstance {
                 this.element.focus();
             });
 
-            item.addEventListener('mouseenter', () => {
+            // Only on real movement: a list opening under a still mouse selects nothing
+            item.addEventListener('mousemove', (e) => {
+                if (e.movementX === 0 && e.movementY === 0) return;
                 this.selectedIndex = i;
                 this.updateSelection();
             });

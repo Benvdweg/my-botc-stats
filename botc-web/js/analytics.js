@@ -16,6 +16,7 @@ import {
     getCharacterRoleType
 } from './config.js';
 export { categorizeScript, normalizeScriptName, normalizeCharacterName, getCharacterRoleType };
+import { DEFAULT_RATING, ELO_K_FACTOR } from './elo.js';
 
 // ==========================================
 // UTILITY FUNCTIONS
@@ -657,9 +658,9 @@ export function analyzeHeadToHead(games, playerA, playerB) {
 // CHARACTER ELO CALCULATION
 // ==========================================
 
-// K-factor for ELO calculation (same as player ELO)
-const CHARACTER_K_FACTOR = 32;
-const CHARACTER_INITIAL_RATING = 1500;
+// Same settings as player ELO (from site-config.js)
+const CHARACTER_K_FACTOR = ELO_K_FACTOR;
+const CHARACTER_INITIAL_RATING = DEFAULT_RATING;
 
 /**
  * Calculate ELO ratings for all characters based on game outcomes.
