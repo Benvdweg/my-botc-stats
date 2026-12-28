@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { StorytellerAnalytics, analyzeHeadToHead, calculateCharacterElo } from '../botc-web/js/analytics.js';
 import { recalcAll, getLeaderboard, getRatingDelta, DEFAULT_RATING, ELO_K_FACTOR } from '../botc-web/js/elo.js';
-import { getCharacterRoleType } from '../botc-web/js/config.js';
+import { categorizeScript, getCharacterRoleType, learnScriptSizes } from '../botc-web/js/config.js';
 import { game, player } from './helpers.js';
 
 test('ELO: equal teams exchange half the K-factor', () => {
@@ -42,8 +42,8 @@ test('head-to-head separates same and opposite teams', () => {
     const result = analyzeHeadToHead([game(1), together], 'Ann', 'Bob');
     assert.equal(result.total_together, 2);
     assert.equal(result.same_team.wins, 1);
-    assert.equal(result.opposite_teams.Ann.wins, 1);
-    assert.equal(result.opposite_teams.Bob.wins, 0);
+    assert.equal(result.opposite_teams.players.Ann.wins, 1);
+    assert.equal(result.opposite_teams.players.Bob.wins, 0);
 });
 
 for (const name of ['constructor', '__proto__']) {
@@ -60,3 +60,22 @@ for (const name of ['constructor', '__proto__']) {
         assert.equal(getCharacterRoleType(name), 'Unknown');
     });
 }
+
+test('head-to-head: a player may be called "games"', () => {
+    const list = [game(1, { players: [player('games', 'Good'), player('Bob', 'Evil', 'Imp')] })];
+    const result = analyzeHeadToHead(list, 'games', 'Bob').opposite_teams;
+    assert.equal(result.games, 1);
+    assert.equal(result.players.games.wins, 1);
+    assert.equal(result.players.games.when_evil.win_pct, '-', 'no games is not 0%');
+});
+
+test('games of a deleted script keep their category', () => {
+    const team = size => Array.from({ length: size }, (_, i) => player(`P${i}`, 'Good'));
+    learnScriptSizes([
+        game(1, { game_mode: 'Gone Big', players: team(9) }),
+        game(2, { game_mode: 'Gone Small', players: team(5) })
+    ]);
+    assert.equal(categorizeScript('gone big'), 'Normal');
+    assert.equal(categorizeScript('Gone Small'), 'Teensyville');
+    learnScriptSizes([]);
+});

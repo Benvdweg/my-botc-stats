@@ -17,6 +17,7 @@ import {
 } from './config.js';
 export { categorizeScript, normalizeScriptName, normalizeCharacterName, getCharacterRoleType };
 import { DEFAULT_RATING, ELO_K_FACTOR, GameBalance } from './elo.js';
+import { winPctText } from './utils.js';
 
 // ==========================================
 // UTILITY FUNCTIONS
@@ -421,7 +422,7 @@ export class StorytellerAnalytics {
      * @param {boolean} ascending - Sort direction
      * @returns {Array} Array of [scriptName, stats] entries
      */
-    getScriptStatsArray(sortBy = 'good_pct', ascending = false) {
+    getScriptStatsArray(sortBy = 'games', ascending = false) {
         const entries = Object.entries(this.scriptStats).map(([script, stats]) => {
             const goodPct = stats.games > 0 ? (stats.good_wins / stats.games * 100) : 0;
             const evilPct = stats.games > 0 ? (stats.evil_wins / stats.games * 100) : 0;
@@ -600,7 +601,7 @@ export function analyzeHeadToHead(games, playerA, playerB) {
     const aWinsOpp = aWinsWhenGood + aWinsWhenEvil;
     const bWinsOpp = bWinsWhenGood + bWinsWhenEvil;
 
-    const pct = (num, denom) => denom > 0 ? (num / denom * 100).toFixed(1) : '0.0';
+    const pct = winPctText;
 
     return {
         total_together: togetherGames.length,
@@ -621,32 +622,34 @@ export function analyzeHeadToHead(games, playerA, playerB) {
         },
         opposite_teams: {
             games: oppositeTeamGames.length,
-            [playerA]: {
-                wins: aWinsOpp,
-                win_pct: pct(aWinsOpp, oppositeTeamGames.length),
-                when_good: {
-                    games: oppAGood.length,
-                    wins: aWinsWhenGood,
-                    win_pct: pct(aWinsWhenGood, oppAGood.length)
+            players: {
+                [playerA]: {
+                    wins: aWinsOpp,
+                    win_pct: pct(aWinsOpp, oppositeTeamGames.length),
+                    when_good: {
+                        games: oppAGood.length,
+                        wins: aWinsWhenGood,
+                        win_pct: pct(aWinsWhenGood, oppAGood.length)
+                    },
+                    when_evil: {
+                        games: oppAEvil.length,
+                        wins: aWinsWhenEvil,
+                        win_pct: pct(aWinsWhenEvil, oppAEvil.length)
+                    }
                 },
-                when_evil: {
-                    games: oppAEvil.length,
-                    wins: aWinsWhenEvil,
-                    win_pct: pct(aWinsWhenEvil, oppAEvil.length)
-                }
-            },
-            [playerB]: {
-                wins: bWinsOpp,
-                win_pct: pct(bWinsOpp, oppositeTeamGames.length),
-                when_good: {
-                    games: oppAEvil.length, // B is Good when A is Evil
-                    wins: bWinsWhenGood,
-                    win_pct: pct(bWinsWhenGood, oppAEvil.length)
-                },
-                when_evil: {
-                    games: oppAGood.length, // B is Evil when A is Good
-                    wins: bWinsWhenEvil,
-                    win_pct: pct(bWinsWhenEvil, oppAGood.length)
+                [playerB]: {
+                    wins: bWinsOpp,
+                    win_pct: pct(bWinsOpp, oppositeTeamGames.length),
+                    when_good: {
+                        games: oppAEvil.length, // B is Good when A is Evil
+                        wins: bWinsWhenGood,
+                        win_pct: pct(bWinsWhenGood, oppAEvil.length)
+                    },
+                    when_evil: {
+                        games: oppAGood.length, // B is Evil when A is Good
+                        wins: bWinsWhenEvil,
+                        win_pct: pct(bWinsWhenEvil, oppAGood.length)
+                    }
                 }
             }
         },

@@ -557,20 +557,6 @@
     border-bottom: 1px solid var(--border);
 }
 
-.h2h-game-ids {
-    background: var(--bg-secondary);
-    padding: 1rem;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.game-ids-label {
-    color: var(--text-secondary);
-    font-weight: 500;
-    margin-right: 0.5rem;
-}
-
 .h2h-no-results {
     text-align: center;
     color: var(--text-muted);
@@ -595,6 +581,7 @@
 
     .analytics-tabs {
         overflow-x: auto;
+        overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
     }
 

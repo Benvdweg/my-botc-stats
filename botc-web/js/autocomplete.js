@@ -125,12 +125,14 @@ class AutocompleteInstance {
         }
 
         if (!this.multiline) {
-            // Single-line input: always autocomplete player names
-            const word = text.substring(0, cursor);
+            // Single-line input: player names, separated by +
+            const start = text.lastIndexOf('+', cursor - 1) + 1;
+            const word = text.substring(cursor > 0 ? start : 0, cursor);
+            const query = word.trimStart();
             return {
                 type: 'player',
-                query: word,
-                replaceStart: 0,
+                query,
+                replaceStart: cursor - query.length,
                 replaceEnd: cursor
             };
         }

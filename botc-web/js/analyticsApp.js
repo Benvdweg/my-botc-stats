@@ -3,9 +3,9 @@
  */
 
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
-import { setScriptCategories } from './config.js';
+import { learnScriptSizes, setScriptCategories } from './config.js';
 import { DEFAULT_RATING } from './elo.js';
-import { escapeHtml, profileUrl, updateScrollLock } from './utils.js';
+import { compareCells, escapeHtml, onActivate, plural, profileUrl, updateScrollLock, winPctText } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 import {
     StorytellerAnalytics,
@@ -70,6 +70,7 @@ async function loadData() {
     }
 
     allGames = await fetchGames();
+    learnScriptSizes(allGames);
 
     // Initialize analytics with all games
     currentAnalytics = new StorytellerAnalytics(allGames, 'All');
@@ -130,16 +131,21 @@ function setupEventListeners() {
 
     // Table sorting
     document.querySelectorAll('.analytics-table th[data-sort]').forEach(th => {
-        th.addEventListener('click', () => handleSort(th));
+        onActivate(th, () => handleSort(th));
     });
 
     // ESC key to close modals
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-            closeGameDetail();
-            closeScriptDetail();
-            closeCharacterDetail();
-            closeStorytellerDetail();
+            // Only the window on top, which is the last one in the page
+            const close = {
+                'script-detail-modal': closeScriptDetail,
+                'game-detail-modal': closeGameDetail,
+                'character-detail-modal': closeCharacterDetail,
+                'storyteller-detail-modal': closeStorytellerDetail
+            };
+            const top = [...document.querySelectorAll('.modal-overlay.active')].at(-1);
+            if (top) close[top.id]();
         }
     });
 
@@ -359,7 +365,7 @@ function repopulatePlayerDropdowns() {
 function updateSummary() {
     const summary = currentAnalytics.getSummary();
 
-    document.getElementById('summary-games').textContent = `${summary.totalGames} games`;
+    document.getElementById('summary-games').textContent = plural(summary.totalGames, 'game');
     document.getElementById('summary-good').textContent = `Good: ${summary.goodPct}%`;
     document.getElementById('summary-evil').textContent = `Evil: ${summary.evilPct}%`;
 }
@@ -375,7 +381,7 @@ function updateScriptsTab() {
     const tbody = document.getElementById('scripts-body');
     tbody.innerHTML = '';
 
-    const sortCol = currentSortColumn['scripts-table'] || 'good_pct';
+    const sortCol = currentSortColumn['scripts-table'] || 'games';
     const sortAsc = currentSortAscending['scripts-table'] || false;
 
     const entries = currentAnalytics.getScriptStatsArray(sortCol, sortAsc);
@@ -395,7 +401,7 @@ function updateScriptsTab() {
             <td>${stats.games}</td>
             <td class="mod-count">${modLabel}</td>
         `;
-        row.addEventListener('click', () => showScriptDetail(script));
+        onActivate(row, () => showScriptDetail(script));
         tbody.appendChild(row);
     }
 
@@ -409,8 +415,8 @@ function updateScriptsTab() {
     for (const [cat, totals] of Object.entries(currentAnalytics.categoryTotals)) {
         if (totals.games === 0) continue;
 
-        const goodPct = (totals.good_wins / totals.games * 100).toFixed(1);
-        const evilPct = (totals.evil_wins / totals.games * 100).toFixed(1);
+        const goodPct = winPctText(totals.good_wins, totals.games);
+        const evilPct = winPctText(totals.evil_wins, totals.games);
 
         const row = document.createElement('tr');
         row.className = 'total-row';
@@ -418,19 +424,19 @@ function updateScriptsTab() {
         row.innerHTML = `
             <td><strong>${cat} Total</strong></td>
             <td><span class="category-badge ${cat.toLowerCase()}">${cat}</span></td>
-            <td class="good-text"><strong>${goodPct}%</strong></td>
-            <td class="evil-text"><strong>${evilPct}%</strong></td>
+            <td class="good-text"><strong>${goodPct}</strong></td>
+            <td class="evil-text"><strong>${evilPct}</strong></td>
             <td><strong>${totals.good_wins}</strong></td>
             <td><strong>${totals.evil_wins}</strong></td>
             <td><strong>${totals.games}</strong></td>
             <td></td>
         `;
-        row.addEventListener('click', () => {
+        onActivate(row, () => {
             const games = currentAnalytics.games.filter(g => {
-                const scriptStats = currentAnalytics.scriptStats[g.game_mode];
+                const scriptStats = currentAnalytics.scriptStats[g.game_mode || ''];
                 return scriptStats && scriptStats.category === cat;
             });
-            showGameHistory(`${cat} Total`, `${games.length} games`, games);
+            showGameHistory(`${cat} Total`, plural(games.length, 'game'), games);
         });
         tbody.appendChild(row);
     }
@@ -476,7 +482,7 @@ function updateCharactersTab() {
         const eloClass = char.elo >= DEFAULT_RATING ? 'elo-positive' : 'elo-negative';
 
         row.innerHTML = `
-            <td>${escapeHtml(char.character)}</td>
+            <td>${escapeHtml(char.character.replace(/_/g, ' '))}</td>
             <td><span class="role-type-badge ${escapeHtml(char.role_type.toLowerCase())}">${escapeHtml(char.role_type)}</span></td>
             <td class="${eloClass}">${char.elo}</td>
             <td>${char.win_pct.toFixed(1)}%</td>
@@ -485,7 +491,7 @@ function updateCharactersTab() {
         `;
 
         // Add click handler to show character detail
-        row.addEventListener('click', () => {
+        onActivate(row, () => {
             showCharacterDetail(char.character, char.role_type, char.elo);
         });
 
@@ -523,15 +529,15 @@ function updatePlayerTab() {
     document.getElementById('player-profile-link').href = profileUrl(playerName);
 
     // Update summary cards
-    const winPct = stats.games > 0 ? (stats.wins / stats.games * 100).toFixed(1) : '0.0';
-    const goodPct = stats.good_games > 0 ? (stats.good_wins / stats.good_games * 100).toFixed(1) : '0.0';
-    const evilPct = stats.evil_games > 0 ? (stats.evil_wins / stats.evil_games * 100).toFixed(1) : '0.0';
+    const winPct = winPctText(stats.wins, stats.games);
+    const goodPct = winPctText(stats.good_wins, stats.good_games);
+    const evilPct = winPctText(stats.evil_wins, stats.evil_games);
 
-    document.getElementById('player-win-pct').textContent = `${winPct}%`;
-    document.getElementById('player-good-pct').textContent = `${goodPct}%`;
-    document.getElementById('player-good-games').textContent = `${stats.good_games} games`;
-    document.getElementById('player-evil-pct').textContent = `${evilPct}%`;
-    document.getElementById('player-evil-games').textContent = `${stats.evil_games} games`;
+    document.getElementById('player-win-pct').textContent = winPct;
+    document.getElementById('player-good-pct').textContent = goodPct;
+    document.getElementById('player-good-games').textContent = plural(stats.good_games, 'game');
+    document.getElementById('player-evil-pct').textContent = evilPct;
+    document.getElementById('player-evil-games').textContent = plural(stats.evil_games, 'game');
     document.getElementById('player-total-games').textContent = stats.games;
 
     // Update per-script breakdown
@@ -557,9 +563,9 @@ function updatePlayerScriptsTable(stats) {
     tbody.innerHTML = '';
 
     // Add "All" row first
-    const allWinPct = stats.games > 0 ? (stats.wins / stats.games * 100).toFixed(1) : '0.0';
-    const allGoodPct = stats.good_games > 0 ? (stats.good_wins / stats.good_games * 100).toFixed(1) : '0.0';
-    const allEvilPct = stats.evil_games > 0 ? (stats.evil_wins / stats.evil_games * 100).toFixed(1) : '0.0';
+    const allWinPct = winPctText(stats.wins, stats.games);
+    const allGoodPct = winPctText(stats.good_wins, stats.good_games);
+    const allEvilPct = winPctText(stats.evil_wins, stats.evil_games);
 
     const playerName = document.getElementById('player-select').value;
 
@@ -568,47 +574,43 @@ function updatePlayerScriptsTable(stats) {
     allRow.style.cursor = 'pointer';
     allRow.innerHTML = `
         <td><strong>All</strong></td>
-        <td><strong>${allWinPct}%</strong></td>
+        <td><strong>${allWinPct}</strong></td>
         <td><strong>${stats.games}</strong></td>
-        <td class="good-text"><strong>${allGoodPct}%</strong></td>
+        <td class="good-text"><strong>${allGoodPct}</strong></td>
         <td><strong>${stats.good_games}</strong></td>
-        <td class="evil-text"><strong>${allEvilPct}%</strong></td>
+        <td class="evil-text"><strong>${allEvilPct}</strong></td>
         <td><strong>${stats.evil_games}</strong></td>
     `;
-    allRow.addEventListener('click', () => {
+    onActivate(allRow, () => {
         const games = currentAnalytics.games.filter(g =>
             g.players.some(p => p.name === playerName));
-        showGameHistory(`${playerName.replace(/_/g, ' ')} — All Games`, `${games.length} games`, games);
+        showGameHistory(`${playerName.replace(/_/g, ' ')} — All Games`, plural(games.length, 'game'), games);
     });
     tbody.appendChild(allRow);
 
-    // Sort scripts by win percentage
-    const scriptEntries = Object.entries(stats.scripts).sort((a, b) => {
-        const aPct = a[1].games > 0 ? a[1].wins / a[1].games : 0;
-        const bPct = b[1].games > 0 ? b[1].wins / b[1].games : 0;
-        return bPct - aPct;
-    });
+    // Most played scripts first
+    const scriptEntries = Object.entries(stats.scripts).sort((a, b) => b[1].games - a[1].games);
 
     for (const [script, s] of scriptEntries) {
-        const winPct = s.games > 0 ? (s.wins / s.games * 100).toFixed(1) : '0.0';
-        const goodPct = s.good_games > 0 ? (s.good_wins / s.good_games * 100).toFixed(1) : '0.0';
-        const evilPct = s.evil_games > 0 ? (s.evil_wins / s.evil_games * 100).toFixed(1) : '0.0';
+        const winPct = winPctText(s.wins, s.games);
+        const goodPct = winPctText(s.good_wins, s.good_games);
+        const evilPct = winPctText(s.evil_wins, s.evil_games);
 
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
             <td>${escapeHtml(script || '(Unknown)')}</td>
-            <td>${winPct}%</td>
+            <td>${winPct}</td>
             <td>${s.games}</td>
-            <td class="good-text">${goodPct}%</td>
+            <td class="good-text">${goodPct}</td>
             <td>${s.good_games}</td>
-            <td class="evil-text">${evilPct}%</td>
+            <td class="evil-text">${evilPct}</td>
             <td>${s.evil_games}</td>
         `;
-        row.addEventListener('click', () => {
+        onActivate(row, () => {
             const games = currentAnalytics.games.filter(g =>
-                g.game_mode === script && g.players.some(p => p.name === playerName));
-            showGameHistory(`${playerName.replace(/_/g, ' ')} — ${script}`, `${games.length} games`, games);
+                (g.game_mode || '') === script && g.players.some(p => p.name === playerName));
+            showGameHistory(`${playerName.replace(/_/g, ' ')} — ${script || '(Unknown)'}`, plural(games.length, 'game'), games);
         });
         tbody.appendChild(row);
     }
@@ -628,19 +630,19 @@ function updatePlayerRolesTable(stats) {
     const playerName = document.getElementById('player-select').value;
 
     for (const [role, r] of roleEntries) {
-        const winPct = r.games > 0 ? (r.wins / r.games * 100).toFixed(1) : '0.0';
+        const winPct = winPctText(r.wins, r.games);
         const roleType = getCharacterRoleType(role);
 
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
-            <td>${escapeHtml(role)}</td>
+            <td>${escapeHtml(role.replace(/_/g, ' '))}</td>
             <td><span class="role-type-badge ${escapeHtml(roleType.toLowerCase())}">${escapeHtml(roleType)}</span></td>
-            <td>${winPct}%</td>
+            <td>${winPct}</td>
             <td>${r.wins}</td>
             <td>${r.games}</td>
         `;
-        row.addEventListener('click', () => {
+        onActivate(row, () => {
             const games = currentAnalytics.games.filter(g =>
                 g.players.some(p => p.name === playerName &&
                     (p.role === role || (p.roles && p.roles.includes(role)))));
@@ -720,26 +722,24 @@ function analyzeH2H() {
     document.getElementById('opp-total-games').textContent = results.opposite_teams.games;
 
     document.getElementById('opp-p1-name').textContent = player1.replace(/_/g, ' ');
-    document.getElementById('p1-opp-wins').textContent = results.opposite_teams[player1].wins;
-    document.getElementById('p1-opp-pct').textContent = results.opposite_teams[player1].win_pct;
-    document.getElementById('p1-good-games').textContent = results.opposite_teams[player1].when_good.games;
-    document.getElementById('p1-good-wins').textContent = results.opposite_teams[player1].when_good.wins;
-    document.getElementById('p1-good-pct').textContent = results.opposite_teams[player1].when_good.win_pct;
-    document.getElementById('p1-evil-games').textContent = results.opposite_teams[player1].when_evil.games;
-    document.getElementById('p1-evil-wins').textContent = results.opposite_teams[player1].when_evil.wins;
-    document.getElementById('p1-evil-pct').textContent = results.opposite_teams[player1].when_evil.win_pct;
+    document.getElementById('p1-opp-wins').textContent = results.opposite_teams.players[player1].wins;
+    document.getElementById('p1-opp-pct').textContent = results.opposite_teams.players[player1].win_pct;
+    document.getElementById('p1-good-games').textContent = results.opposite_teams.players[player1].when_good.games;
+    document.getElementById('p1-good-wins').textContent = results.opposite_teams.players[player1].when_good.wins;
+    document.getElementById('p1-good-pct').textContent = results.opposite_teams.players[player1].when_good.win_pct;
+    document.getElementById('p1-evil-games').textContent = results.opposite_teams.players[player1].when_evil.games;
+    document.getElementById('p1-evil-wins').textContent = results.opposite_teams.players[player1].when_evil.wins;
+    document.getElementById('p1-evil-pct').textContent = results.opposite_teams.players[player1].when_evil.win_pct;
 
     document.getElementById('opp-p2-name').textContent = player2.replace(/_/g, ' ');
-    document.getElementById('p2-opp-wins').textContent = results.opposite_teams[player2].wins;
-    document.getElementById('p2-opp-pct').textContent = results.opposite_teams[player2].win_pct;
-    document.getElementById('p2-good-games').textContent = results.opposite_teams[player2].when_good.games;
-    document.getElementById('p2-good-wins').textContent = results.opposite_teams[player2].when_good.wins;
-    document.getElementById('p2-good-pct').textContent = results.opposite_teams[player2].when_good.win_pct;
-    document.getElementById('p2-evil-games').textContent = results.opposite_teams[player2].when_evil.games;
-    document.getElementById('p2-evil-wins').textContent = results.opposite_teams[player2].when_evil.wins;
-    document.getElementById('p2-evil-pct').textContent = results.opposite_teams[player2].when_evil.win_pct;
-
-    // Game IDs
+    document.getElementById('p2-opp-wins').textContent = results.opposite_teams.players[player2].wins;
+    document.getElementById('p2-opp-pct').textContent = results.opposite_teams.players[player2].win_pct;
+    document.getElementById('p2-good-games').textContent = results.opposite_teams.players[player2].when_good.games;
+    document.getElementById('p2-good-wins').textContent = results.opposite_teams.players[player2].when_good.wins;
+    document.getElementById('p2-good-pct').textContent = results.opposite_teams.players[player2].when_good.win_pct;
+    document.getElementById('p2-evil-games').textContent = results.opposite_teams.players[player2].when_evil.games;
+    document.getElementById('p2-evil-wins').textContent = results.opposite_teams.players[player2].when_evil.wins;
+    document.getElementById('p2-evil-pct').textContent = results.opposite_teams.players[player2].when_evil.win_pct;
 
     // Make H2H stat cards clickable
     const bothIn = g => g.players && g.players.some(p => p.name === player1) && g.players.some(p => p.name === player2);
@@ -750,10 +750,10 @@ function analyzeH2H() {
     function makeClickable(el, label, filterFn) {
         if (!el) return;
         el.style.cursor = 'pointer';
-        el.onclick = () => {
+        onActivate(el, () => {
             const games = currentAnalytics.games.filter(g => bothIn(g) && filterFn(g));
-            showGameHistory(label, `${games.length} games`, games);
-        };
+            showGameHistory(label, plural(games.length, 'game'), games);
+        });
     }
 
     // Same team cards
@@ -852,7 +852,7 @@ function showGameHistory(title, badge, games) {
                 <td>${escapeHtml((g.story_teller || '-').replace(/_/g, ' ').replace(/\+/g, ', '))}</td>
                 <td>${modTags.length > 0 ? escapeHtml(modTags.join(', ')) : '-'}</td>
             `;
-            row.addEventListener('click', () => showGameDetail(g));
+            onActivate(row, () => showGameDetail(g));
             gamesBody.appendChild(row);
         }
     }
@@ -866,8 +866,8 @@ function showGameHistory(title, badge, games) {
  */
 function showScriptDetail(scriptName) {
     const stats = currentAnalytics.scriptStats[scriptName];
-    const games = currentAnalytics.games.filter(g => g.game_mode === scriptName);
-    showGameHistory(scriptName, stats ? stats.category : 'Unknown', games);
+    const games = currentAnalytics.games.filter(g => (g.game_mode || '') === scriptName);
+    showGameHistory(scriptName || '(Unknown)', stats ? stats.category : 'Unknown', games);
 }
 
 /**
@@ -895,7 +895,7 @@ function showGameDetail(game) {
             span.className = 'clickable-st';
             span.style.cursor = 'pointer';
             span.style.textDecoration = 'underline';
-            span.addEventListener('click', () => {
+            onActivate(span, () => {
                 closeGameDetail();
                 showStorytellerDetail(name);
             });
@@ -1041,20 +1041,20 @@ function renderModifierTable(tbodyId, stats, modType) {
     }
 
     for (const [name, data] of entries) {
-        const goodPct = data.games > 0 ? (data.good_wins / data.games * 100).toFixed(1) : '0.0';
-        const evilPct = data.games > 0 ? (data.evil_wins / data.games * 100).toFixed(1) : '0.0';
+        const goodPct = winPctText(data.good_wins, data.games);
+        const evilPct = winPctText(data.evil_wins, data.games);
 
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
             <td>${escapeHtml(name.replace(/_/g, ' '))}</td>
-            <td class="good-text">${goodPct}%</td>
-            <td class="evil-text">${evilPct}%</td>
+            <td class="good-text">${goodPct}</td>
+            <td class="evil-text">${evilPct}</td>
             <td>${data.good_wins}</td>
             <td>${data.evil_wins}</td>
             <td>${data.games}</td>
         `;
-        row.addEventListener('click', () => {
+        onActivate(row, () => {
             const games = currentAnalytics.games.filter(g => {
                 if (!g.modifiers) return false;
                 const list = modType === 'fabled' ? (g.modifiers.fabled || []) : (g.modifiers.lorics || []);
@@ -1072,15 +1072,15 @@ function renderModifierTable(tbodyId, stats, modType) {
 // ==========================================
 
 // Expected Good win % from DP toy model (random executions, no abilities)
-// Source: https://github.com/RossFW/BotC_Probability
+// Source: https://github.com/RossFW/BotC_Probability (5 and 6 players calculated with the same model)
 const EXPECTED_GOOD_WIN_PCT = {
-    7: 54, 8: 51, 9: 59, 10: 49, 11: 59, 12: 54, 13: 59, 14: 53, 15: 62
+    5: 47, 6: 44, 7: 54, 8: 51, 9: 59, 10: 49, 11: 59, 12: 54, 13: 59, 14: 53, 15: 62
 };
 
 // Evil team composition by player count (standard BotC rules)
 const EVIL_TEAM_BY_SIZE = {
     5: '1 Demon, 1 Minion', 6: '1 Demon, 1 Minion', 7: '1 Demon, 1 Minion', 8: '1 Demon, 1 Minion',
-    9: '1 Demon, 2 Minions', 10: '1 Demon, 2 Minions', 11: '1 Demon, 2 Minions', 12: '1 Demon, 2 Minions',
+    9: '1 Demon, 1 Minion', 10: '1 Demon, 2 Minions', 11: '1 Demon, 2 Minions', 12: '1 Demon, 2 Minions',
     13: '1 Demon, 3 Minions', 14: '1 Demon, 3 Minions', 15: '1 Demon, 3 Minions'
 };
 
@@ -1119,8 +1119,8 @@ function updateGameSizeTab() {
 
     for (const size of sizes) {
         const data = bySize[size];
-        const goodPct = data.games > 0 ? (data.good_wins / data.games * 100).toFixed(1) : '0.0';
-        const evilPct = data.games > 0 ? (data.evil_wins / data.games * 100).toFixed(1) : '0.0';
+        const goodPct = winPctText(data.good_wins, data.games);
+        const evilPct = winPctText(data.evil_wins, data.games);
         const expectedGood = EXPECTED_GOOD_WIN_PCT[size];
         const expectedEvil = expectedGood ? (100 - expectedGood) : null;
         const evilTeam = EVIL_TEAM_BY_SIZE[size] || (size >= 15 ? '1 Demon, 3 Minions' : '?');
@@ -1136,13 +1136,13 @@ function updateGameSizeTab() {
             <td><strong>${size}</strong></td>
             <td>${evilTeam}</td>
             <td>${data.games}</td>
-            <td class="${goodClass}">${goodPct}%</td>
-            <td class="${evilClass}">${evilPct}%</td>
+            <td class="${goodClass}">${goodPct}</td>
+            <td class="${evilClass}">${evilPct}</td>
             <td style="opacity:0.6">${expectedGood != null ? expectedGood + '%' : '-'}</td>
             <td style="opacity:0.6">${expectedEvil != null ? expectedEvil + '%' : '-'}</td>
         `;
 
-        row.addEventListener('click', () => {
+        onActivate(row, () => {
             const games = currentAnalytics.games.filter(g => {
                 if (!g.players || g.players.length !== size) return false;
                 if (playerFilter !== 'All' && !g.players.some(p => p.name === playerFilter)) return false;
@@ -1151,7 +1151,7 @@ function updateGameSizeTab() {
             const label = playerFilter !== 'All'
                 ? `${playerFilter.replace(/_/g, ' ')} — ${size}-player games`
                 : `${size}-player games`;
-            showGameHistory(label, `${games.length} games`, games);
+            showGameHistory(label, plural(games.length, 'game'), games);
         });
 
         tbody.appendChild(row);
@@ -1225,7 +1225,7 @@ function updateStorytellersTab() {
             <td class="evil-text">${s.evil_pct.toFixed(1)}%</td>
             <td>${s.balance.toFixed(1)}</td>
         `;
-        row.addEventListener('click', () => showStorytellerDetail(s.name));
+        onActivate(row, () => showStorytellerDetail(s.name));
         tbody.appendChild(row);
     }
 }
@@ -1406,24 +1406,7 @@ function sortCharactersTable(sortKey, ascending) {
         const fewGames = a.classList.contains('few-games') - b.classList.contains('few-games');
         if (fewGames !== 0) return fewGames;
 
-        let aVal = a.cells[colIndex].textContent.trim();
-        let bVal = b.cells[colIndex].textContent.trim();
-
-        // Handle percentage values
-        if (aVal.endsWith('%')) aVal = parseFloat(aVal);
-        if (bVal.endsWith('%')) bVal = parseFloat(bVal);
-
-        // Handle numeric values
-        if (!isNaN(aVal) && !isNaN(bVal)) {
-            aVal = parseFloat(aVal);
-            bVal = parseFloat(bVal);
-        }
-
-        if (ascending) {
-            return aVal < bVal ? -1 : aVal > bVal ? 1 : 0;
-        } else {
-            return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
-        }
+        return compareCells(a.cells[colIndex].textContent.trim(), b.cells[colIndex].textContent.trim(), ascending);
     });
 
     // Re-append sorted rows
@@ -1447,24 +1430,7 @@ function sortGenericTable(table, sortKey, ascending) {
     if (colIndex === -1) return;
 
     rows.sort((a, b) => {
-        let aVal = a.cells[colIndex].textContent.trim();
-        let bVal = b.cells[colIndex].textContent.trim();
-
-        // Handle percentage values
-        if (aVal.endsWith('%')) aVal = parseFloat(aVal);
-        if (bVal.endsWith('%')) bVal = parseFloat(bVal);
-
-        // Handle numeric values
-        if (!isNaN(aVal) && !isNaN(bVal)) {
-            aVal = parseFloat(aVal);
-            bVal = parseFloat(bVal);
-        }
-
-        if (ascending) {
-            return aVal < bVal ? -1 : aVal > bVal ? 1 : 0;
-        } else {
-            return aVal > bVal ? -1 : aVal < bVal ? 1 : 0;
-        }
+        return compareCells(a.cells[colIndex].textContent.trim(), b.cells[colIndex].textContent.trim(), ascending);
     });
 
     // Clear and re-append: total rows first, then sorted rows

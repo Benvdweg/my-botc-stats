@@ -7,14 +7,13 @@ import { getCharacterRoleType } from './config.js';
 import { pctToStr } from './elo.js';
 import { buildPlayerProfile, findPlayerName, MIN_ROLE_GAMES, MIN_SHARED_GAMES } from './playerProfile.js';
 import { renderRatingChart } from './ratingChart.js';
-import { escapeHtml, profileUrl } from './utils.js';
+import { escapeHtml, plural, profileUrl } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 
 const RECENT_GAMES = 10;
 
 const byId = id => document.getElementById(id);
 const display = text => escapeHtml(String(text || '').replace(/_/g, ' '));
-const plural = (count, word, many = `${word}s`) => `${count} ${count === 1 ? word : many}`;
 const percent = value => value === null ? '-' : `${pctToStr(value)}%`;
 const record = entry => `${percent(entry.winPct)} won in ${plural(entry.games, 'game')} (expected ${percent(entry.expectedPct)})`;
 

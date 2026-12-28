@@ -5,7 +5,7 @@
 
 // Scripts considered part of the normal rotation
 // All other scripts are considered Teensyville (small-player scripts)
-export const NORMAL_SCRIPTS = new Set([
+const NORMAL_SCRIPTS = new Set([
     "trouble brewing",
     "bad moon rising",
     "sects & violets",
@@ -36,25 +36,6 @@ export function setScriptCategories(scripts) {
         }
     }
 }
-
-// List of commonly used game modes/scripts for dropdown menus
-export const COMMON_SCRIPTS = [
-    "Trouble Brewing",
-    "Bad Moon Rising",
-    "Sects & Violets",
-    "Trouble in Violets",
-    "No Greater Joy",
-    "Over the River",
-    "Laissez un Faire",
-    "Trouble in Legion",
-    "Hide & Seek",
-    "Trouble Brewing on Expert Mode",
-    "Trained Killer",
-    "Irrational Behavior",
-    "Binary Supernovae",
-    "A Leech of Distrust",
-    "Everybody Can Play",
-];
 
 // Mapping of normalized character names to their role types
 export const CHARACTER_ROLE_TYPES = {
@@ -261,16 +242,37 @@ export function normalizeScriptName(name) {
     return (name || "").trim().toLowerCase();
 }
 
+// Scripts that were mostly played with 7 or more players
+const largeScripts = new Set();
+
+/**
+ * Learn from the games which scripts are played with 7 or more players. Used
+ * for scripts that were deleted, so their games keep the right category.
+ */
+export function learnScriptSizes(games) {
+    const counts = new Map();
+    for (const game of games) {
+        const key = normalizeScriptName(game.game_mode);
+        const difference = (game.players || []).length >= 7 ? 1 : -1;
+        counts.set(key, (counts.get(key) || 0) + difference);
+    }
+    largeScripts.clear();
+    for (const [key, difference] of counts) {
+        if (difference > 0) largeScripts.add(key);
+    }
+}
+
 /**
  * Categorize a script as 'Normal' or 'Teensyville'.
- * Checks dynamically loaded scripts (from Supabase) first, then falls back to hardcoded list.
+ * Checks the scripts from Supabase first, then the hardcoded list, then the
+ * number of players in its games.
  */
 export function categorizeScript(name) {
     const normalized = normalizeScriptName(name);
     if (dynamicScriptCategories.has(normalized)) {
         return dynamicScriptCategories.get(normalized);
     }
-    return NORMAL_SCRIPTS.has(normalized) ? "Normal" : "Teensyville";
+    return NORMAL_SCRIPTS.has(normalized) || largeScripts.has(normalized) ? "Normal" : "Teensyville";
 }
 
 /**

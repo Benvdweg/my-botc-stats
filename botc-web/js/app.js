@@ -5,9 +5,9 @@
 import { recalcAll, getLeaderboard, pctToStr, getRatingDelta, sortLeaderboard } from './elo.js';
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { initGameEntry, updatePlayerNames } from './gameEntry.js';
-import { categorizeScript, setScriptCategories } from './config.js';
+import { categorizeScript, learnScriptSizes, setScriptCategories } from './config.js';
 import { renderRatingChart } from './ratingChart.js';
-import { escapeHtml, parseGameRange, profileUrl, updateScrollLock } from './utils.js';
+import { escapeHtml, onActivate, parseGameRange, profileUrl, updateScrollLock } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 
 // Global state
@@ -67,6 +67,7 @@ async function init() {
 
         // Fetch game data
         gameLog = await fetchGames();
+        learnScriptSizes(gameLog);
 
         // Calculate ELO ratings based on current filter
         recalcForFilter();
@@ -134,6 +135,7 @@ async function refreshData() {
 
         // Refetch games
         gameLog = await fetchGames();
+        learnScriptSizes(gameLog);
 
         // Recalculate ELO ratings based on current filter
         recalcForFilter();
@@ -280,7 +282,7 @@ function renderLeaderboard() {
             <td class="games">${player.gamesPlayed}</td>
         `;
 
-        row.addEventListener('click', () => showPlayerModal(player));
+        onActivate(row, () => showPlayerModal(player));
         tableBodyEl.appendChild(row);
     });
 
@@ -339,7 +341,7 @@ function setupEventListeners() {
 
     // Column sorting
     document.querySelectorAll('.leaderboard-table th[data-sort]').forEach(th => {
-        th.addEventListener('click', () => {
+        onActivate(th, () => {
             const column = th.dataset.sort;
             if (currentSort.column === column) {
                 currentSort.ascending = !currentSort.ascending;

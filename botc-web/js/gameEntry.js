@@ -468,7 +468,9 @@ async function verifyCode() {
     try {
         const level = await validateAccessCodeWithLevel(code);
 
-        if (level) {
+        if (level && editMode && level !== 'edit') {
+            showError(codeError, 'This code can only add games. Enter the edit code to save your changes.');
+        } else if (level) {
             storeCode(code);
             storePermissionLevel(level);
             hideError(codeError);

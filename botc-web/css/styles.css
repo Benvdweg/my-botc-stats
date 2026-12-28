@@ -78,20 +78,7 @@ html[data-colorblind="true"] .player-stat-card.good { background: rgba(96, 165, 
 html[data-colorblind="true"] .player-stat-card.evil { background: rgba(249, 115, 22, 0.1); }
 html[data-colorblind="true"] .h2h-stat-card.good { background: rgba(96, 165, 250, 0.1); border-color: rgba(96, 165, 250, 0.3); }
 html[data-colorblind="true"] .h2h-stat-card.evil { background: rgba(249, 115, 22, 0.1); border-color: rgba(249, 115, 22, 0.3); }
-html[data-colorblind="true"] .toggle-btn.active[data-alignment="good"] { background: rgba(96, 165, 250, 0.2); box-shadow: 0 0 15px rgba(96, 165, 250, 0.15); }
-html[data-colorblind="true"] .toggle-btn.active[data-alignment="evil"] { background: rgba(249, 115, 22, 0.2); box-shadow: 0 0 15px rgba(249, 115, 22, 0.15); }
-html[data-colorblind="true"] .alignment-good .alignment-summary { background: rgba(96, 165, 250, 0.08); }
-html[data-colorblind="true"] .alignment-evil .alignment-summary { background: rgba(249, 115, 22, 0.08); }
-html[data-colorblind="true"] .alignment-good .example-list li { border-left-color: rgba(96, 165, 250, 0.3); }
-html[data-colorblind="true"] .alignment-evil .example-list li { border-left-color: rgba(249, 115, 22, 0.3); }
-html[data-colorblind="true"] .filter-btn.active[data-align="good"] { background: rgba(96, 165, 250, 0.15); }
-html[data-colorblind="true"] .filter-btn.active[data-align="evil"] { background: rgba(249, 115, 22, 0.15); }
-html[data-colorblind="true"] .align-good { background: rgba(96, 165, 250, 0.1); }
-html[data-colorblind="true"] .align-evil { background: rgba(249, 115, 22, 0.1); }
-html[data-colorblind="true"] .odd-card { border-color: rgba(96, 165, 250, 0.3); }
 html[data-colorblind="true"] .pct-bar .bar-fill.overall { background: var(--accent-purple); }
-html[data-colorblind="true"] .strategy-dropdown[data-alignment="good"] { border-left-color: var(--accent-good); }
-html[data-colorblind="true"] .strategy-dropdown[data-alignment="evil"] { border-left-color: var(--accent-evil); }
 
 /* Settings gear */
 .settings-toggle {
@@ -739,10 +726,6 @@ footer a:hover {
 
     header {
         padding: 20px 15px;
-    }
-
-    .stats-summary {
-        grid-template-columns: repeat(2, 1fr);
     }
 
     .leaderboard-table th:nth-child(4),
@@ -1394,5 +1377,21 @@ footer a:hover {
     .leaderboard-table td {
         padding-left: 5px;
         padding-right: 5px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Wide tables scroll inside their own box, not the whole page */
+    .table-container {
+        overflow-x: auto;
+    }
+
+    /* Keep text clear of the settings button */
+    header h1 {
+        padding: 0 36px;
+    }
+
+    .demo-banner {
+        padding-right: 60px;
     }
 }
