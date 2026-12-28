@@ -986,6 +986,7 @@ footer a:hover {
 
 /* Success/Error Text */
 .error-text {
+    white-space: pre-line;
     color: var(--accent-evil);
     font-size: 0.9rem;
     margin-top: 10px;

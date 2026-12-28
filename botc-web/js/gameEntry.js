@@ -23,7 +23,7 @@ import {
 } from './supabase.js';
 
 import { initAutocomplete } from './autocomplete.js';
-import { FABLED, LORICS } from './config.js';
+import { FABLED, LORICS, getCharacterRoleType } from './config.js';
 
 // Cache for scripts
 let scriptsCache = null;
@@ -483,48 +483,81 @@ async function verifyCode() {
     }
 }
 
-/**
- * Parse team input text into player objects
- */
-function parseTeamInput(text) {
-    const lines = text.trim().split('\n');
-    const players = [];
+// Optional third word on a player line: "Evil" or "Good->Evil"
+const TEAM_HINT = /^(good|evil)(?:->(good|evil))?$/i;
 
-    for (const line of lines) {
+/**
+ * Parse team input text into player objects.
+ * @param {string} text - One player per line: Name Role [TeamHint]
+ * @param {string} team - Final team of these players ('Good' or 'Evil')
+ * @returns {{players: Array, errors: string[], warnings: string[]}}
+ *   errors block saving; warnings can be confirmed by the user
+ */
+function parseTeamInput(text, team) {
+    const players = [];
+    const errors = [];
+    const warnings = [];
+
+    for (const line of text.split('\n')) {
         const trimmed = line.trim();
         if (!trimmed) continue;
 
-        const parts = trimmed.split(/\s+/);
-        if (parts.length < 1) continue;
+        // Allow spaces around + and ->
+        const parts = trimmed.replace(/\s*(\+|->)\s*/g, '$1').split(/\s+/);
+        const name = parts.shift();
 
-        const name = parts[0];
-        const roleStr = parts[1] || '';
-        const teamHint = parts[2] || null;
+        // The team hint is always last; the role may be missing
+        const hint = parts.length > 0 ? parts[parts.length - 1].match(TEAM_HINT) : null;
+        if (hint) parts.pop();
+
+        if (parts.length > 1) {
+            errors.push(`"${trimmed}": use "Name Role", with underscores instead of spaces (e.g. Sarah_Lin Fortune_Teller).`);
+            continue;
+        }
+        if (parts.length === 1 && parts[0].includes('->')) {
+            errors.push(`"${trimmed}": a team change must be Good->Evil or Evil->Good.`);
+            continue;
+        }
+        if (hint && hint[2] && capitalize(hint[2]) !== team) {
+            errors.push(`"${trimmed}": this player ends as ${capitalize(hint[2])}, but is listed in the ${team} team.`);
+            continue;
+        }
 
         // Process roles (split on +)
-        const rawRoles = roleStr ? roleStr.split('+') : [''];
-        const roles = rawRoles.map(r => standardizeRole(r));
-        const finalRole = roles[roles.length - 1] || '';
-
-        // Process team hint for initial team
-        let initialTeam = null;
-        if (teamHint) {
-            if (teamHint.includes('->')) {
-                initialTeam = capitalize(teamHint.split('->')[0]);
-            } else {
-                initialTeam = capitalize(teamHint);
+        const roles = (parts[0] || '').split('+').filter(r => r).map(r => standardizeRole(r));
+        if (roles.length === 0) {
+            warnings.push(`${name} has no role`);
+        }
+        for (const role of roles) {
+            if (getCharacterRoleType(role) === 'Unknown') {
+                warnings.push(`${name}: unknown role "${role}"`);
             }
         }
 
         players.push({
             name,
-            role: finalRole,
-            roles,
-            initial_team: initialTeam
+            role: roles[roles.length - 1] || '',
+            roles: roles.length > 0 ? roles : [''],
+            team,
+            initial_team: hint ? capitalize(hint[1]) : team
         });
     }
 
-    return players;
+    return { players, errors, warnings };
+}
+
+/**
+ * Find player names that occur more than once in a game (ignoring case).
+ */
+function findDuplicateNames(players) {
+    const seen = new Set();
+    const duplicates = new Set();
+    for (const p of players) {
+        const key = p.name.toLowerCase();
+        if (seen.has(key)) duplicates.add(p.name);
+        seen.add(key);
+    }
+    return [...duplicates];
 }
 
 /**
@@ -586,28 +619,28 @@ async function submitGameForm() {
         return;
     }
 
-    // Parse teams
-    const team1Players = parseTeamInput(team1Text);
-    const team2Players = parseTeamInput(team2Text);
-
-    if (team1Players.length === 0 || team2Players.length === 0) {
-        showError(submitError, 'Please enter at least one player per team');
-        return;
-    }
-
     // Assign teams based on evil selection
     const evilTeamNum = parseInt(evilTeam.value);
     const team1Team = evilTeamNum === 1 ? 'Evil' : 'Good';
     const team2Team = evilTeamNum === 2 ? 'Evil' : 'Good';
 
-    // Assign team and initial_team to players
-    for (const p of team1Players) {
-        p.team = team1Team;
-        if (!p.initial_team) p.initial_team = team1Team;
+    // Parse and check the players
+    const team1 = parseTeamInput(team1Text, team1Team);
+    const team2 = parseTeamInput(team2Text, team2Team);
+    const players = [...team1.players, ...team2.players];
+
+    const errors = [...team1.errors, ...team2.errors];
+    for (const name of findDuplicateNames(players)) {
+        errors.push(`${name} is listed more than once.`);
     }
-    for (const p of team2Players) {
-        p.team = team2Team;
-        if (!p.initial_team) p.initial_team = team2Team;
+    if (errors.length > 0) {
+        showError(submitError, errors.join('\n'));
+        return;
+    }
+
+    const warnings = [...team1.warnings, ...team2.warnings];
+    if (warnings.length > 0 && !window.confirm(`Please check:\n\n${warnings.join('\n')}\n\nSave anyway?`)) {
+        return;
     }
 
     // Determine winning team
@@ -625,7 +658,7 @@ async function submitGameForm() {
 
     // Build game data
     const gameData = {
-        players: [...team1Players, ...team2Players],
+        players,
         winning_team: winningTeam,
         game_mode: scriptSelect.value,
         story_teller: storyteller,
@@ -1018,8 +1051,9 @@ function formatPlayersForTextarea(players) {
         let line = p.name;
 
         // Add roles
-        if (p.roles && p.roles.length > 0) {
-            line += ' ' + p.roles.join('+');
+        const roles = (p.roles || []).filter(r => r);
+        if (roles.length > 0) {
+            line += ' ' + roles.join('+');
         } else if (p.role) {
             line += ' ' + p.role;
         }
