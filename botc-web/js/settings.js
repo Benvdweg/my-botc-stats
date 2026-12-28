@@ -33,37 +33,37 @@
     });
     panel.addEventListener('click', (e) => e.stopPropagation());
 
+    // Line colors per chart dataset label. In colorblind mode Good becomes blue,
+    // so the Rating line becomes white. Labels not listed keep their own color.
+    const CHART_COLORS = {
+        'Rating':     { normal: ['#60a5fa', 'rgba(96, 165, 250, 0.1)'], colorblind: ['#ffffff', 'rgba(255, 255, 255, 0.1)'] },
+        'Good Win %': { normal: ['#4ade80', 'rgba(74, 222, 128, 0.1)'], colorblind: ['#60a5fa', 'rgba(96, 165, 250, 0.1)'] },
+        'Evil Win %': { normal: ['#f87171', 'rgba(248, 113, 113, 0.1)'], colorblind: ['#f97316', 'rgba(249, 115, 22, 0.1)'] },
+    };
+
+    // Runs for every chart when it is created and whenever it is updated
+    if (window.Chart) {
+        Chart.register({
+            id: 'colorblindColors',
+            beforeUpdate(chart) {
+                const mode = checkbox.checked ? 'colorblind' : 'normal';
+                chart.data.datasets.forEach(ds => {
+                    const colors = CHART_COLORS[ds.label];
+                    if (colors) [ds.borderColor, ds.backgroundColor] = colors[mode];
+                });
+            }
+        });
+    }
+
     // Apply colorblind mode
     function applyColorblind(enabled) {
         document.documentElement.setAttribute('data-colorblind', enabled);
         localStorage.setItem('botc-colorblind', enabled);
         checkbox.checked = enabled;
 
-        // Update any Chart.js instances (e.g., Rating line goes white when Good goes blue)
+        // Recolor charts that are already open
         if (window.Chart) {
-            Chart.helpers.each(Chart.instances, (chart) => {
-                chart.data.datasets.forEach(ds => {
-                    // Rating line: blue (#60a5fa) in normal → white in colorblind (since Good becomes blue)
-                    if (ds.label === 'Rating') {
-                        ds.borderColor = enabled ? '#ffffff' : '#60a5fa';
-                        ds.backgroundColor = enabled ? 'rgba(255,255,255,0.1)' : 'rgba(96,165,250,0.1)';
-                    }
-                    // Good Win % line
-                    if (ds.label === 'Good Win %') {
-                        ds.borderColor = enabled ? '#60a5fa' : '#4ade80';
-                    }
-                    // Evil Win % line
-                    if (ds.label === 'Evil Win %') {
-                        ds.borderColor = enabled ? '#f97316' : '#f87171';
-                    }
-                    // Overall Win % line: keep purple in both modes (already #a78bfa)
-                    // but ensure it's not blue
-                    if (ds.label === 'Overall Win %') {
-                        ds.borderColor = '#a78bfa';
-                    }
-                });
-                chart.update('none');
-            });
+            Object.values(Chart.instances).forEach(chart => chart.update('none'));
         }
     }
 

@@ -471,6 +471,9 @@ function renderRatingChart(player, container) {
 
     const ctx = container.getContext('2d');
 
+    // The rating axis follows the line color, which depends on colorblind mode
+    const ratingColor = context => context.chart.data.datasets[0].borderColor;
+
     container.chart = new Chart(ctx, {
         type: 'line',
         data: {
@@ -556,10 +559,10 @@ function renderRatingChart(player, container) {
                     title: {
                         display: true,
                         text: 'Rating',
-                        color: '#60a5fa',
+                        color: ratingColor,
                     },
                     ticks: {
-                        color: '#60a5fa',
+                        color: ratingColor,
                     },
                     grid: {
                         color: '#2d3748',
