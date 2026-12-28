@@ -4,6 +4,7 @@
 
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { setScriptCategories } from './config.js';
+import { escapeHtml } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 import {
     StorytellerAnalytics,
@@ -376,8 +377,8 @@ function updateScriptsTab() {
         row.style.cursor = 'pointer';
         const modLabel = stats.mod_games > 0 ? stats.mod_games : '-';
         row.innerHTML = `
-            <td>${script || '(Unknown)'}</td>
-            <td><span class="category-badge ${stats.category.toLowerCase()}">${stats.category}</span></td>
+            <td>${escapeHtml(script || '(Unknown)')}</td>
+            <td><span class="category-badge ${escapeHtml(stats.category.toLowerCase())}">${escapeHtml(stats.category)}</span></td>
             <td class="good-text">${stats.good_pct.toFixed(1)}%</td>
             <td class="evil-text">${stats.evil_pct.toFixed(1)}%</td>
             <td>${stats.good_wins}</td>
@@ -468,8 +469,8 @@ function updateCharactersTab() {
         const eloClass = char.elo >= 1500 ? 'elo-positive' : 'elo-negative';
 
         row.innerHTML = `
-            <td>${char.character}</td>
-            <td><span class="role-type-badge ${char.role_type.toLowerCase()}">${char.role_type}</span></td>
+            <td>${escapeHtml(char.character)}</td>
+            <td><span class="role-type-badge ${escapeHtml(char.role_type.toLowerCase())}">${escapeHtml(char.role_type)}</span></td>
             <td class="${eloClass}">${char.elo}</td>
             <td>${char.win_pct.toFixed(1)}%</td>
             <td>${char.wins}</td>
@@ -577,7 +578,7 @@ function updatePlayerScriptsTable(stats) {
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
-            <td>${script || '(Unknown)'}</td>
+            <td>${escapeHtml(script || '(Unknown)')}</td>
             <td>${winPct}%</td>
             <td>${s.games}</td>
             <td class="good-text">${goodPct}%</td>
@@ -614,8 +615,8 @@ function updatePlayerRolesTable(stats) {
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
-            <td>${role}</td>
-            <td><span class="role-type-badge ${roleType.toLowerCase()}">${roleType}</span></td>
+            <td>${escapeHtml(role)}</td>
+            <td><span class="role-type-badge ${escapeHtml(roleType.toLowerCase())}">${escapeHtml(roleType)}</span></td>
             <td>${winPct}%</td>
             <td>${r.wins}</td>
             <td>${r.games}</td>
@@ -805,11 +806,11 @@ function showGameHistory(title, badge, games) {
             }
             const episodeDisplay = g.episode_title || `#${g.game_id}`;
             row.innerHTML = `
-                <td>${episodeDisplay}</td>
+                <td>${escapeHtml(episodeDisplay)}</td>
                 <td>${g.date ? new Date(g.date).toLocaleDateString() : '-'}</td>
-                <td class="${g.winning_team === 'Good' ? 'good-text' : 'evil-text'}">${g.winning_team}</td>
-                <td>${(g.story_teller || '-').replace(/_/g, ' ').replace(/\+/g, ', ')}</td>
-                <td>${modTags.length > 0 ? modTags.join(', ') : '-'}</td>
+                <td class="${g.winning_team === 'Good' ? 'good-text' : 'evil-text'}">${escapeHtml(g.winning_team)}</td>
+                <td>${escapeHtml((g.story_teller || '-').replace(/_/g, ' ').replace(/\+/g, ', '))}</td>
+                <td>${modTags.length > 0 ? escapeHtml(modTags.join(', ')) : '-'}</td>
             `;
             row.addEventListener('click', () => showGameDetail(g));
             gamesBody.appendChild(row);
@@ -880,8 +881,8 @@ function showGameDetail(game) {
     } else {
         modSection.style.display = 'block';
         const tags = [];
-        for (const f of fabled) tags.push(`<span class="char-player-chip"><small class="mod-type-label">Fabled:</small> ${f.replace(/_/g, ' ')}</span>`);
-        for (const l of lorics) tags.push(`<span class="char-player-chip"><small class="mod-type-label">Loric:</small> ${l.replace(/_/g, ' ')}</span>`);
+        for (const f of fabled) tags.push(`<span class="char-player-chip"><small class="mod-type-label">Fabled:</small> ${escapeHtml(f.replace(/_/g, ' '))}</span>`);
+        for (const l of lorics) tags.push(`<span class="char-player-chip"><small class="mod-type-label">Loric:</small> ${escapeHtml(l.replace(/_/g, ' '))}</span>`);
         modList.innerHTML = tags.join('');
     }
 
@@ -891,17 +892,17 @@ function showGameDetail(game) {
         for (const p of players) {
             const row = document.createElement('tr');
             const roles = (p.roles && p.roles.length > 0) ? p.roles.join(' → ') : (p.role || '-');
-            let nameHtml = (p.name || '-').replace(/_/g, ' ');
+            let nameHtml = escapeHtml((p.name || '-').replace(/_/g, ' '));
 
             // Flag team change
             if (p.initial_team && p.initial_team !== p.team) {
-                nameHtml += ` <span class="team-change-badge">${p.initial_team} → ${p.team}</span>`;
+                nameHtml += ` <span class="team-change-badge">${escapeHtml(p.initial_team)} → ${escapeHtml(p.team)}</span>`;
             }
 
             // Show role progression if multiple roles
-            let rolesHtml = roles.replace(/_/g, ' ');
+            let rolesHtml = escapeHtml(roles.replace(/_/g, ' '));
             if (p.roles && p.roles.length > 1) {
-                rolesHtml = p.roles.map(r => r.replace(/_/g, ' ')).join(' <span class="role-arrow">→</span> ');
+                rolesHtml = p.roles.map(r => escapeHtml(r.replace(/_/g, ' '))).join(' <span class="role-arrow">→</span> ');
             }
 
             row.innerHTML = `<td>${nameHtml}</td><td>${rolesHtml}</td>`;
@@ -995,7 +996,7 @@ function renderModifierTable(tbodyId, stats, modType) {
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
-            <td>${name.replace(/_/g, ' ')}</td>
+            <td>${escapeHtml(name.replace(/_/g, ' '))}</td>
             <td class="good-text">${goodPct}%</td>
             <td class="evil-text">${evilPct}%</td>
             <td>${data.good_wins}</td>
@@ -1165,7 +1166,7 @@ function updateStorytellersTab() {
         const row = document.createElement('tr');
         row.style.cursor = 'pointer';
         row.innerHTML = `
-            <td>${s.name.replace(/_/g, ' ')}</td>
+            <td>${escapeHtml(s.name.replace(/_/g, ' '))}</td>
             <td>${s.games}</td>
             <td class="good-text">${s.good_pct.toFixed(1)}%</td>
             <td class="evil-text">${s.evil_pct.toFixed(1)}%</td>
@@ -1497,7 +1498,7 @@ function showCharacterDetail(characterName, roleType, elo) {
         for (const [player, count] of breakdown.players) {
             const tag = document.createElement('span');
             tag.className = 'char-player-tag';
-            tag.innerHTML = `${player.replace(/_/g, ' ')}<span class="play-count">(${count})</span>`;
+            tag.innerHTML = `${escapeHtml(player.replace(/_/g, ' '))}<span class="play-count">(${count})</span>`;
             playersDiv.appendChild(tag);
         }
     }

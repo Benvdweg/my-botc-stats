@@ -6,6 +6,7 @@ import { recalcAll, getLeaderboard, pctToStr, getRatingDelta } from './elo.js';
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { initGameEntry, updatePlayerNames } from './gameEntry.js';
 import { categorizeScript, setScriptCategories } from './config.js';
+import { escapeHtml } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 
 // Global state
@@ -311,7 +312,7 @@ function renderLeaderboard() {
 
         row.innerHTML = `
             <td class="rank ${rankClass}">${player.rank}</td>
-            <td class="player-name">${formatPlayerName(player.name)}</td>
+            <td class="player-name">${escapeHtml(formatPlayerName(player.name))}</td>
             <td class="rating">${player.rating.toFixed(1)}</td>
             <td class="delta ${deltaTextClass}">${deltaStr}</td>
             <td class="pct">

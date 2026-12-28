@@ -725,16 +725,6 @@ async function verifyEditCode() {
 }
 
 /**
- * Escape HTML to prevent XSS attacks
- */
-function escapeHtml(text) {
-    if (!text) return '';
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-}
-
-/**
  * Perform game search (XSS-safe)
  */
 async function performGameSearch() {
