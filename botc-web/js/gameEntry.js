@@ -50,6 +50,12 @@ let newScriptError, newScriptSuccess;
 let editMode = false;
 let currentEditGameId = null;
 
+// Unsaved input protection
+let addDraft = null;        // New-game input set aside while another game is edited
+let editSnapshot = null;    // Form state right after loading a game, to detect changes
+let isSaving = false;       // A save/delete request is running
+let autoCloseTimer = null;  // Closes the modal shortly after a successful save
+
 /**
  * Initialize the game entry module
  */
@@ -225,6 +231,9 @@ function setupEventListeners() {
         }
     });
 
+    // Using the form again after a save cancels the automatic close
+    ['input', 'change', 'focusin'].forEach(type => formStep.addEventListener(type, cancelAutoClose));
+
     // Submit game button
     submitBtn.addEventListener('click', submitGameForm);
 
@@ -349,8 +358,10 @@ async function checkStoredCode() {
  * Open the game entry modal (for adding new games)
  */
 function openModal() {
-    // Reset to add mode
-    resetToAddMode();
+    cancelAutoClose();
+
+    // Reset to add mode; a new game that was not submitted yet is kept
+    if (editMode) resetToAddMode();
 
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
@@ -373,6 +384,15 @@ function openModal() {
  * Close the game entry modal
  */
 function closeModal() {
+    // Wait for a running save, so its result can't end up in another game's form
+    if (isSaving) return;
+
+    if (editMode && JSON.stringify(getFormState()) !== editSnapshot
+        && !window.confirm('Discard your changes to this game?')) {
+        return;
+    }
+
+    cancelAutoClose();
     modal.classList.remove('active');
     document.body.style.overflow = '';
 
@@ -380,6 +400,22 @@ function closeModal() {
     if (editMode) {
         resetToAddMode();
     }
+}
+
+/**
+ * Close the modal shortly after a successful save, unless the form is used again
+ */
+function scheduleAutoClose() {
+    cancelAutoClose();
+    autoCloseTimer = setTimeout(() => {
+        closeModal();
+        hideSuccess(submitSuccess);
+    }, 1500);
+}
+
+function cancelAutoClose() {
+    clearTimeout(autoCloseTimer);
+    autoCloseTimer = null;
 }
 
 /**
@@ -598,6 +634,7 @@ async function submitGameForm() {
     };
 
     // Submit or Update
+    isSaving = true;
     submitBtn.disabled = true;
     submitBtn.textContent = editMode ? 'Updating...' : 'Submitting...';
 
@@ -618,16 +655,13 @@ async function submitGameForm() {
         clearForm();
         resetToAddMode();
 
+        isSaving = false;
+        scheduleAutoClose();
+
         // Refresh the leaderboard
         if (window._onGameAdded) {
             await window._onGameAdded();
         }
-
-        // Close modal after a delay
-        setTimeout(() => {
-            closeModal();
-            hideSuccess(submitSuccess);
-        }, 1500);
 
     } catch (error) {
         if (!handleInvalidCode(error)) {
@@ -635,6 +669,7 @@ async function submitGameForm() {
         }
         console.error('Submit error:', error);
     } finally {
+        isSaving = false;
         submitBtn.disabled = false;
         submitBtn.textContent = editMode ? 'Update Game' : 'Submit Game';
     }
@@ -655,6 +690,36 @@ function clearForm() {
     fabledInput.value = '';
     loricsInput.value = '';
     episodeTitleInput.value = '';
+}
+
+/**
+ * Read all form fields, to compare or restore them later
+ */
+function getFormState() {
+    const checked = radios => Array.from(radios).find(r => r.checked)?.value ?? null;
+    return {
+        team1: team1Input.value,
+        team2: team2Input.value,
+        evilTeam: checked(evilTeamRadios),
+        winner: checked(winnerRadios),
+        script: scriptSelect.value,
+        storyteller: storytellerInput.value,
+        fabled: fabledInput.value,
+        lorics: loricsInput.value,
+        episodeTitle: episodeTitleInput.value
+    };
+}
+
+function setFormState(state) {
+    team1Input.value = state.team1;
+    team2Input.value = state.team2;
+    evilTeamRadios.forEach(r => r.checked = r.value === state.evilTeam);
+    winnerRadios.forEach(r => r.checked = r.value === state.winner);
+    selectScript(state.script);
+    storytellerInput.value = state.storyteller;
+    fabledInput.value = state.fabled;
+    loricsInput.value = state.lorics;
+    episodeTitleInput.value = state.episodeTitle;
 }
 
 /**
@@ -861,6 +926,12 @@ async function loadGameForEdit(gameId) {
     try {
         const game = await getGameById(gameId);
 
+        // Set aside a new game that was not submitted yet
+        cancelAutoClose();
+        if (!editMode) addDraft = getFormState();
+        hideError(submitError);
+        hideSuccess(submitSuccess);
+
         // Set edit mode
         editMode = true;
         currentEditGameId = gameId;
@@ -870,6 +941,7 @@ async function loadGameForEdit(gameId) {
 
         // Populate the form
         populateFormWithGame(game);
+        editSnapshot = JSON.stringify(getFormState());
 
         // Update form title
         formTitle.innerHTML = `Edit Game #${gameId} <span class="edit-mode-badge">EDITING</span>`;
@@ -973,6 +1045,11 @@ function resetToAddMode() {
     submitBtn.textContent = 'Submit Game';
     if (deleteGameBtn) deleteGameBtn.style.display = 'none';
     clearForm();
+    editSnapshot = null;
+    if (addDraft) {
+        setFormState(addDraft);
+        addDraft = null;
+    }
 }
 
 // ==========================================
@@ -1090,6 +1167,7 @@ async function confirmDeleteGame() {
 
     hideError(submitError);
     hideSuccess(submitSuccess);
+    isSaving = true;
 
     try {
         const code = getStoredCode();
@@ -1099,20 +1177,20 @@ async function confirmDeleteGame() {
         clearForm();
         resetToAddMode();
 
+        isSaving = false;
+        scheduleAutoClose();
+
         if (window._onGameAdded) {
             await window._onGameAdded();
         }
-
-        setTimeout(() => {
-            closeModal();
-            hideSuccess(submitSuccess);
-        }, 1500);
 
     } catch (error) {
         if (!handleInvalidCode(error)) {
             showError(submitError, error.message || 'Failed to delete game.');
         }
         console.error('Delete error:', error);
+    } finally {
+        isSaving = false;
     }
 }
 
