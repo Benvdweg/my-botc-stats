@@ -9,8 +9,10 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/styles.css">
 
-    <!-- Chart.js for graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chart.js for graphs (fixed version; when updating, also update the integrity hash) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.js"
+            integrity="sha384-ac/FBCWpqQnSQNO3ICjazR6NBQs8P4+znLyNxNa2UFJoN2iiUoodzYWT++JBbDfU"
+            crossorigin="anonymous"></script>
 </head>
 <body>
     <div class="container">
@@ -294,7 +296,7 @@
             <!-- Step 2: Game Search -->
             <div id="search-step" class="modal-step" style="display: none;">
                 <h3>Search for Game to Edit</h3>
-                <p class="modal-subtitle">Search by game number, storyteller, or script</p>
+                <p class="modal-subtitle">Search by game number, title, storyteller, or script</p>
 
                 <div class="search-container">
                     <input type="text" id="game-search-input" placeholder="e.g., 42 or Trouble Brewing">

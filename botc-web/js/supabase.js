@@ -24,13 +24,37 @@ export function isDemoMode() {
 // ==========================================
 // SUPABASE CLIENT
 // ==========================================
+// Fixed version: the browser refuses the file if it does not match the hash.
+// When updating the version, also update the integrity hash.
+const SUPABASE_JS = {
+    src: 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js',
+    integrity: 'sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p'
+};
+
 let supabase = null;
+let libraryPromise = null;
+
+function loadSupabaseLibrary() {
+    libraryPromise ??= new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = SUPABASE_JS.src;
+        script.integrity = SUPABASE_JS.integrity;
+        script.crossOrigin = 'anonymous';
+        script.onload = () => resolve(window.supabase);
+        script.onerror = () => {
+            libraryPromise = null; // Allow another attempt
+            reject(new Error('Could not load the database library. Please try again.'));
+        };
+        document.head.appendChild(script);
+    });
+    return libraryPromise;
+}
 
 async function initSupabase() {
     if (IS_DEMO) return null;
     if (supabase) return supabase;
-    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    supabase = createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseAnonKey);
+    const { createClient } = await loadSupabaseLibrary();
+    supabase ??= createClient(SITE_CONFIG.supabaseUrl, SITE_CONFIG.supabaseAnonKey);
     return supabase;
 }
 
@@ -210,21 +234,34 @@ export async function validateAccessCodeWithLevel(code) {
 }
 
 /**
- * Search games by game ID, storyteller, or script.
+ * Build a quoted "contains" pattern for a Supabase or() filter. Quoting keeps
+ * commas and parentheses in the search text from breaking the filter.
+ * Spaces and underscores match each other: "Sarah Lin" finds "Sarah_Lin".
+ */
+function containsPattern(text) {
+    const like = text
+        .replace(/[\\%]/g, '\\$&')  // Special characters in LIKE
+        .replace(/[ _]/g, '_');       // LIKE wildcard for one character
+    return `"%${like.replace(/[\\"]/g, '\\$&')}%"`;
+}
+
+/**
+ * Search games by game ID, title, storyteller, or script.
  * @param {string} query - Search query
  * @returns {Promise<Array>} Array of matching games (summary only)
  */
 export async function searchGames(query) {
     if (IS_DEMO) {
-        const q = query.trim().toLowerCase();
+        const normalize = text => (text || '').toLowerCase().replace(/_/g, ' ');
+        const q = normalize(query.trim());
         const gameIdNum = parseInt(q);
         return DEMO_GAMES.filter(g => {
             if (!isNaN(gameIdNum) && q === String(gameIdNum)) return g.game_id === gameIdNum;
-            return (g.story_teller || '').toLowerCase().includes(q) ||
-                   (g.game_mode || '').toLowerCase().includes(q);
+            return [g.story_teller, g.game_mode, g.episode_title].some(text => normalize(text).includes(q));
         }).reverse().slice(0, 20).map(g => ({
             game_id: g.game_id, date: g.date, game_mode: g.game_mode,
-            story_teller: g.story_teller, winning_team: g.winning_team
+            story_teller: g.story_teller, winning_team: g.winning_team,
+            episode_title: g.episode_title
         }));
     }
 
@@ -240,10 +277,12 @@ export async function searchGames(query) {
         .order('game_id', { ascending: false })
         .limit(20);
 
-    if (!isNaN(gameIdNum) && trimmedQuery === String(gameIdNum)) {
+    if (!isNaN(gameIdNum) && trimmedQuery === String(gameIdNum) && gameIdNum <= 2147483647) {
         searchQuery = searchQuery.eq('game_id', gameIdNum);
     } else {
-        searchQuery = searchQuery.or(`story_teller.ilike.%${trimmedQuery}%,game_mode.ilike.%${trimmedQuery}%`);
+        const pattern = containsPattern(trimmedQuery);
+        searchQuery = searchQuery.or(['story_teller', 'game_mode', 'episode_title']
+            .map(column => `${column}.ilike.${pattern}`).join(','));
     }
 
     const { data, error } = await searchQuery;
