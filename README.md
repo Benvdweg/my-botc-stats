@@ -167,7 +167,7 @@ Your game data is safe in Supabase — it's not stored in the repo, so you won't
 
 If you created your database before `setup/migrations/001-secure-access.sql` existed, anyone could change your games and read your access codes. To fix this:
 
-1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**
+1. Paste [`setup/migrations/001-secure-access.sql`](setup/migrations/001-secure-access.sql) into the Supabase SQL Editor and click **Run**. Then do the same with [`002-limit-code-attempts.sql`](setup/migrations/002-limit-code-attempts.sql), which limits guessing of access codes
 2. Publish the updated website files
 3. Change **both** codes in the `access_codes` table
 

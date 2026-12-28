@@ -4,7 +4,7 @@
 -- Paste this entire file into the Supabase SQL Editor and click Run.
 -- (New installations only need schema.sql, which already includes this.)
 --
--- Your games, scripts and codes are kept. Safe to run more than once.
+-- Your games, scripts and codes are kept. Run this before 002.
 -- Afterwards: publish the matching website version, then CHANGE BOTH ACCESS
 -- CODES, because the old ones were publicly readable.
 

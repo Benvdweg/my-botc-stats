@@ -187,7 +187,7 @@ export async function validateAccessCodeWithLevel(code) {
 
     if (error) {
         console.error('Error validating code:', error);
-        return null;
+        throw error; // e.g. too many wrong codes
     }
 
     if (data && data.length > 0 && data[0].is_valid === true) {

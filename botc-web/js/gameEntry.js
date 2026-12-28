@@ -475,7 +475,7 @@ async function verifyCode() {
             showError(codeError, 'Invalid code. Please try again.');
         }
     } catch (error) {
-        showError(codeError, 'Error verifying code. Please try again.');
+        showError(codeError, error.message || 'Error verifying code. Please try again.');
         console.error('Code verification error:', error);
     } finally {
         verifyBtn.disabled = false;
@@ -865,7 +865,7 @@ async function verifyEditCode() {
             showError(editCodeError, 'Invalid code. Please try again.');
         }
     } catch (error) {
-        showError(editCodeError, 'Error verifying code. Please try again.');
+        showError(editCodeError, error.message || 'Error verifying code. Please try again.');
         console.error('Edit code verification error:', error);
     } finally {
         verifyEditCodeBtn.disabled = false;
