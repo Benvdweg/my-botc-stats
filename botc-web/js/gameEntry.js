@@ -28,6 +28,9 @@ import { FABLED, LORICS } from './config.js';
 // Cache for scripts
 let scriptsCache = null;
 
+// Last real script selection, restored after choosing "+ Add New Script..."
+let lastScriptValue = '';
+
 // DOM Elements - Game Entry Modal
 let modal, codeStep, formStep, codeInput, verifyBtn, codeError;
 let team1Input, team2Input, evilTeamRadios, winnerRadios;
@@ -119,6 +122,23 @@ export function initGameEntry(onGameAdded, playerNames) {
 export { updatePlayerNames } from './autocomplete.js';
 
 /**
+ * Select a script in the dropdown. A script that is no longer in the list
+ * (e.g. deleted) gets a temporary option, so editing never loses it.
+ */
+function selectScript(name) {
+    const value = name || '';
+    if (!Array.from(scriptSelect.options).some(o => o.value === value)) {
+        const option = document.createElement('option');
+        option.value = value;
+        option.textContent = value ? `${value} (not in list)` : '(Unknown)';
+        option.dataset.temporary = 'true';
+        scriptSelect.prepend(option);
+    }
+    scriptSelect.value = value;
+    lastScriptValue = value;
+}
+
+/**
  * Load scripts from the database and populate the dropdown
  */
 async function loadScripts() {
@@ -126,6 +146,8 @@ async function loadScripts() {
         const scripts = await fetchScripts();
         if (scripts && scripts.length > 0) {
             scriptsCache = scripts;
+
+            const previousValue = scriptSelect.value;
 
             // Clear existing options and populate with database scripts
             scriptSelect.innerHTML = '';
@@ -142,6 +164,13 @@ async function loadScripts() {
             addNewOption.textContent = '+ Add New Script...';
             addNewOption.className = 'add-new-option';
             scriptSelect.appendChild(addNewOption);
+
+            // Keep the current selection while a game is being edited
+            if (editMode || scripts.some(s => s.name === previousValue)) {
+                selectScript(previousValue);
+            } else {
+                lastScriptValue = scriptSelect.value;
+            }
         }
         // If no scripts from database, keep the hardcoded options
     } catch (error) {
@@ -268,8 +297,10 @@ function setupEventListeners() {
         scriptSelect.addEventListener('change', () => {
             if (scriptSelect.value === '__NEW__') {
                 openNewScriptModal();
-                // Reset to first option so user can re-select "Add New" later
-                scriptSelect.selectedIndex = 0;
+                // Restore the previous script, so cancelling changes nothing
+                selectScript(lastScriptValue);
+            } else {
+                lastScriptValue = scriptSelect.value;
             }
         });
     }
@@ -617,7 +648,9 @@ function clearForm() {
     team2Input.value = '';
     evilTeamRadios.forEach(r => r.checked = false);
     winnerRadios.forEach(r => r.checked = false);
+    scriptSelect.querySelectorAll('option[data-temporary]').forEach(o => o.remove());
     scriptSelect.selectedIndex = 0;
+    lastScriptValue = scriptSelect.value;
     storytellerInput.value = '';
     fabledInput.value = '';
     loricsInput.value = '';
@@ -888,7 +921,7 @@ function populateFormWithGame(game) {
     });
 
     // Set script
-    scriptSelect.value = game.game_mode || 'Trouble Brewing';
+    selectScript(game.game_mode);
 
     // Set storyteller
     storytellerInput.value = game.story_teller || '';
@@ -1021,7 +1054,7 @@ async function saveNewScript() {
 
         // Select the newly added script
         if (scriptSelect) {
-            scriptSelect.value = name;
+            selectScript(name);
         }
 
         // Close modal after a short delay
