@@ -77,3 +77,10 @@ export function parseGameRange(text) {
     }
     return { start, end };
 }
+
+/**
+ * Link to the profile page of a player.
+ */
+export function profileUrl(name) {
+    return `player.html?name=${encodeURIComponent(name)}`;
+}

@@ -5,7 +5,7 @@
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { setScriptCategories } from './config.js';
 import { DEFAULT_RATING } from './elo.js';
-import { escapeHtml, updateScrollLock } from './utils.js';
+import { escapeHtml, profileUrl, updateScrollLock } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 import {
     StorytellerAnalytics,
@@ -515,6 +515,7 @@ function updatePlayerTab() {
     }
 
     container.style.display = 'block';
+    document.getElementById('player-profile-link').href = profileUrl(playerName);
 
     // Update summary cards
     const winPct = stats.games > 0 ? (stats.wins / stats.games * 100).toFixed(1) : '0.0';
@@ -926,7 +927,7 @@ function showGameDetail(game) {
         for (const p of players) {
             const row = document.createElement('tr');
             const roles = (p.roles && p.roles.length > 0) ? p.roles.join(' → ') : (p.role || '-');
-            let nameHtml = escapeHtml((p.name || '-').replace(/_/g, ' '));
+            let nameHtml = `<a class="profile-link" href="${escapeHtml(profileUrl(p.name))}">${escapeHtml(p.name.replace(/_/g, ' '))}</a>`;
 
             // Flag team change
             if (p.initial_team && p.initial_team !== p.team) {

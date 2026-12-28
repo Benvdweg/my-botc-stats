@@ -1344,3 +1344,14 @@ footer a:hover {
 .autocomplete-item .ac-role-type.townsfolk { color: var(--accent-good); }
 .autocomplete-item .ac-role-type.outsiders { color: var(--accent-blue); }
 .autocomplete-item .ac-role-type.travellers { color: var(--accent-purple); }
+
+/* Links to player profiles */
+.profile-link,
+.profile-link-row a {
+    color: var(--accent-blue);
+}
+
+.profile-link-row {
+    margin-top: 12px;
+    text-align: center;
+}

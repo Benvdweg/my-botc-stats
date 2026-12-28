@@ -6,7 +6,7 @@ A free, open-source leaderboard and analytics dashboard for [Blood on the Clockt
 
 **Features:**
 - ELO-based leaderboard with player rankings
-- Per-player rating history charts
+- Player profiles with their own link: rating history, best role, best teammate, recent games
 - Analytics dashboard: scripts, characters, players, storytellers, head-to-head matchups
 - Works on GitHub Pages (free website/hosting) to share with friends
 - Quick game logging with autocomplete for player names and characters
@@ -134,6 +134,7 @@ All settings are in `botc-web/js/site-config.js` (edit via the pencil icon on Gi
 botc-web/
   index.html          # Leaderboard page
   analytics.html      # Analytics dashboard
+  player.html         # Player profile (player.html?name=Sarah_Lin)
   css/                # Stylesheets
   js/
     site-config.js    # YOUR SETTINGS (edit this!)

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Player Profile - BotC Stats</title>
+    <meta name="description" content="Player profile with rating history, best role and recent Blood on the Clocktower games">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/analytics.css">
+    <link rel="stylesheet" href="css/player.css">
+
+    <!-- Chart.js for graphs (fixed version; when updating, also update the integrity hash) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.js"
+            integrity="sha384-ac/FBCWpqQnSQNO3ICjazR6NBQs8P4+znLyNxNa2UFJoN2iiUoodzYWT++JBbDfU"
+            crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Player Profile</h1>
+            <nav class="header-nav">
+                <a href="index.html">Leaderboard</a>
+                <a href="analytics.html">Analytics</a>
+            </nav>
+        </header>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+        </div>
+
+        <div id="error" class="error-message" style="display: none;">
+            <p class="error-text">Failed to load data</p>
+            <button onclick="location.reload()">Retry</button>
+        </div>
+
+        <main id="content" style="display: none;">
+            <div class="profile-top">
+                <h2 id="profile-name"></h2>
+                <div class="profile-actions">
+                    <select id="profile-select" aria-label="Choose a player">
+                        <option value="">-- Choose a player --</option>
+                    </select>
+                    <button id="profile-copy" class="secondary" style="display: none;">Copy link</button>
+                </div>
+            </div>
+            <p id="profile-empty" class="profile-note" style="display: none;"></p>
+
+            <div id="profile-body" style="display: none;">
+                <div id="profile-summary" class="player-summary"></div>
+
+                <section class="profile-section">
+                    <h3>Highlights</h3>
+                    <div id="profile-highlights" class="profile-highlights"></div>
+                </section>
+
+                <section class="profile-section">
+                    <h3>Rating history</h3>
+                    <div class="profile-chart"><canvas id="profile-chart"></canvas></div>
+                </section>
+
+                <section class="profile-section">
+                    <h3>Recent games</h3>
+                    <div class="profile-table">
+                        <table class="analytics-table">
+                            <thead><tr><th>Game</th><th>Script</th><th>Role</th><th>Result</th><th>Rating</th></tr></thead>
+                            <tbody id="profile-games"></tbody>
+                        </table>
+                    </div>
+                    <p class="profile-more"><button id="profile-show-all" class="secondary" style="display: none;"></button></p>
+                </section>
+
+                <section class="profile-section">
+                    <h3>Roles</h3>
+                    <div class="profile-table">
+                        <table class="analytics-table">
+                            <thead><tr><th>Role</th><th>Type</th><th>Games</th><th>Win %</th></tr></thead>
+                            <tbody id="profile-roles"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="js/playerApp.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>
