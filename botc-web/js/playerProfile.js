@@ -2,7 +2,7 @@
  * Calculations for the player profile page.
  */
 
-import { recalcAll, getLeaderboard, MIN_GAMES_FOR_LEADERBOARD } from './elo.js';
+import { recalcAll, getLeaderboard, ratingMargin, MIN_GAMES_FOR_LEADERBOARD } from './elo.js';
 
 // Fewer games than this says too little to call something "best" or "toughest"
 export const MIN_ROLE_GAMES = 3;
@@ -24,13 +24,17 @@ export function findPlayerName(games, name) {
     return null;
 }
 
-/** Count games and wins per key. */
+// Imaginary average games, so that a few lucky games do not beat a long good record
+const PRIOR_GAMES = 5;
+
+/** Count games, wins and expected wins per key. */
 class Tally {
     entries = new Map();
 
-    add(key, win) {
-        const entry = this.entries.get(key) || { name: key, games: 0, wins: 0 };
+    add(key, { win, expected }) {
+        const entry = this.entries.get(key) || { name: key, games: 0, wins: 0, expectedWins: 0 };
         entry.games++;
+        entry.expectedWins += expected;
         if (win) entry.wins++;
         this.entries.set(key, entry);
     }
@@ -38,14 +42,20 @@ class Tally {
     list(minGames = 1) {
         return [...this.entries.values()]
             .filter(entry => entry.games >= minGames)
-            .map(entry => ({ ...entry, winPct: entry.wins / entry.games * 100 }));
+            .map(entry => ({
+                ...entry,
+                winPct: entry.wins / entry.games * 100,
+                expectedPct: entry.expectedWins / entry.games * 100,
+                // Better (+) or worse (-) than expected
+                score: (entry.wins - entry.expectedWins) / (entry.games + PRIOR_GAMES)
+            }));
     }
 }
 
 // Ties are decided by the number of games, then by name
 const byGames = (a, b) => b.games - a.games || a.name.localeCompare(b.name);
-const byBest = (a, b) => b.winPct - a.winPct || byGames(a, b);
-const byWorst = (a, b) => a.winPct - b.winPct || byGames(a, b);
+const byBest = (a, b) => b.score - a.score || byGames(a, b);
+const byWorst = (a, b) => a.score - b.score || byGames(a, b);
 
 /**
  * Calculate everything shown on a profile.
@@ -68,11 +78,11 @@ export function buildPlayerProfile(games, name, minGames = MIN_GAMES_FOR_LEADERB
         const game = gamesById.get(record.gameNumber);
 
         for (const role of new Set(record.roles)) {
-            if (role) roles.add(role, record.win);
+            if (role) roles.add(role, record);
         }
         for (const other of game.players) {
             if (other.name === name) continue;
-            (other.team === record.team ? teammates : opponents).add(other.name, record.win);
+            (other.team === record.team ? teammates : opponents).add(other.name, record);
         }
 
         // Positive: wins in a row, negative: losses in a row
@@ -86,6 +96,7 @@ export function buildPlayerProfile(games, name, minGames = MIN_GAMES_FOR_LEADERB
     return {
         name,
         rating: player.currentRating,
+        margin: ratingMargin(player.ratedGames),
         ratingHistory: player.ratingHistory,
         rank: leaderboard.find(entry => entry.name === name)?.rank ?? null,
         rankedPlayers: leaderboard.length,

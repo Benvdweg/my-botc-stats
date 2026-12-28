@@ -16,7 +16,7 @@ import {
     getCharacterRoleType
 } from './config.js';
 export { categorizeScript, normalizeScriptName, normalizeCharacterName, getCharacterRoleType };
-import { DEFAULT_RATING, ELO_K_FACTOR } from './elo.js';
+import { DEFAULT_RATING, ELO_K_FACTOR, GameBalance } from './elo.js';
 
 // ==========================================
 // UTILITY FUNCTIONS
@@ -665,13 +665,15 @@ const CHARACTER_INITIAL_RATING = DEFAULT_RATING;
 /**
  * Calculate ELO ratings for all characters based on game outcomes.
  * Uses team average approach - each character's ELO change is based on
- * their team's average rating vs the opposing team's average rating.
+ * their team's average rating vs the opposing team's average rating, and on how
+ * often Evil wins on that script (same as player ELO).
  *
  * @param {Array} games - Array of game objects (sorted by game_id)
  * @returns {Object} Map of character name to {rating, games, wins}
  */
 export function calculateCharacterElo(games) {
     const ratings = Object.create(null);  // character_name -> { rating, games, wins }
+    const balance = new GameBalance();
 
     // Sort games by game_id to ensure consistent chronological order
     const sortedGames = [...games].sort((a, b) => a.game_id - b.game_id);
@@ -689,7 +691,10 @@ export function calculateCharacterElo(games) {
         )];
 
         // Skip games with no characters on either team
-        if (goodChars.length === 0 || evilChars.length === 0) continue;
+        if (goodChars.length === 0 || evilChars.length === 0) {
+            balance.record(game.game_mode, winningTeam);
+            continue;
+        }
 
         // Initialize ratings for new characters
         for (const char of [...goodChars, ...evilChars]) {
@@ -707,7 +712,8 @@ export function calculateCharacterElo(games) {
         const evilAvg = averageRating(evilChars, ratings);
 
         // Calculate expected scores using ELO formula
-        const expGood = 1 / (1 + Math.pow(10, (evilAvg - goodAvg) / 400));
+        const expGood = balance.expectedGood(game.game_mode, goodAvg, evilAvg);
+        balance.record(game.game_mode, winningTeam);
         const expEvil = 1 - expGood;
 
         // Determine actual results

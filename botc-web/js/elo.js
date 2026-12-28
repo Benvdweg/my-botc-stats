@@ -4,11 +4,12 @@
  */
 
 import SITE_CONFIG from './site-config.js';
+import { getCharacterRoleType, normalizeScriptName } from './config.js';
 
 // Constants (from site-config.js)
-export const DEFAULT_RATING = SITE_CONFIG.defaultRating || 1500;
-export const ELO_K_FACTOR = SITE_CONFIG.kFactor || 32;
-export const MIN_GAMES_FOR_LEADERBOARD = SITE_CONFIG.minGamesForLeaderboard || 5;
+export const DEFAULT_RATING = SITE_CONFIG.defaultRating ?? 1500;
+export const ELO_K_FACTOR = SITE_CONFIG.kFactor ?? 32;
+export const MIN_GAMES_FOR_LEADERBOARD = SITE_CONFIG.minGamesForLeaderboard ?? 5;
 
 /**
  * Calculate expected score using ELO formula.
@@ -20,6 +21,49 @@ export function expectedScore(ratingA, ratingB) {
     return 1.0 / (1.0 + Math.pow(10, (ratingB - ratingA) / 400));
 }
 
+// How many imaginary games the starting guess counts for. Higher = the win rates
+// need more real games before they influence the ratings.
+const BALANCE_PRIOR_GAMES = 20; // All games together, starting at 50/50
+const SCRIPT_PRIOR_GAMES = 10;  // One script, starting at the rate of all games
+
+/**
+ * Keeps track of how often Evil wins, overall and per script. This decides how
+ * surprising a result is: if Evil nearly always wins on a script, a Good win
+ * there is worth more points. Only earlier games count, so a new game never
+ * changes the points of older ones.
+ */
+export class GameBalance {
+    total = { games: 0, evilWins: 0 };
+    scripts = new Map();
+
+    /** Chance (0-1) that Evil wins on this script when both teams are equally strong. */
+    evilChance(script) {
+        const { games, evilWins } = this.total;
+        const overall = (evilWins + BALANCE_PRIOR_GAMES / 2) / (games + BALANCE_PRIOR_GAMES);
+        const own = this.scripts.get(normalizeScriptName(script || '')) || { games: 0, evilWins: 0 };
+        return (own.evilWins + SCRIPT_PRIOR_GAMES * overall) / (own.games + SCRIPT_PRIOR_GAMES);
+    }
+
+    /** Chance (0-1) that Good wins, given the average rating of both teams. */
+    expectedGood(script, goodRating, evilRating) {
+        const evil = this.evilChance(script);
+        const evilBonus = 400 * Math.log10(evil / (1 - evil)); // As rating points
+        return expectedScore(goodRating, evilRating + evilBonus);
+    }
+
+    record(script, winningTeam) {
+        const key = normalizeScriptName(script || '');
+        if (!this.scripts.has(key)) this.scripts.set(key, { games: 0, evilWins: 0 });
+        for (const count of [this.total, this.scripts.get(key)]) {
+            count.games++;
+            if (winningTeam === 'Evil') count.evilWins++;
+        }
+    }
+}
+
+/** Travellers are known to everyone and can join late, so they are not rated. */
+const isTraveller = player => getCharacterRoleType(player.role || '') === 'Travellers';
+
 /**
  * Player class to track individual player stats
  */
@@ -29,6 +73,7 @@ export class Player {
         this.currentRating = DEFAULT_RATING;
         this.ratingHistory = [];
         this.gameHistory = [];
+        this.ratedGames = 0; // Without games as a Traveller
         this.gamesOverall = 0;
         this.winsOverall = 0;
         this.gamesGood = 0;
@@ -40,7 +85,7 @@ export class Player {
     /**
      * Record a single game for this player.
      */
-    recordGame(gameNumber, date, team, role, win, ratingBefore, ratingAfter, initialTeam = null, roles = null) {
+    recordGame(gameNumber, date, team, role, win, ratingBefore, ratingAfter, initialTeam = null, roles = null, { rated = true, expected = null } = {}) {
         if (roles === null) {
             roles = [role];
         }
@@ -58,8 +103,12 @@ export class Player {
             ratingAfter,
             initialTeam,
             roles,
+            rated,
+            expected, // Chance to win beforehand (0-1)
         };
         this.gameHistory.push(record);
+
+        if (rated) this.ratedGames += 1;
 
         // Update win/loss counters
         this.gamesOverall += 1;
@@ -129,6 +178,7 @@ function teamAverage(teamList, players) {
  */
 export function recalcAll(gameLog) {
     const players = Object.create(null); // No built-in keys such as "constructor"
+    const balance = new GameBalance();
 
     // Sort games chronologically by game_id
     const sortedGames = [...gameLog].sort((a, b) => a.game_id - b.game_id);
@@ -142,15 +192,16 @@ export function recalcAll(gameLog) {
         }
 
         // Partition players by final team
-        const teamGood = game.players.filter(p => p.team === "Good");
-        const teamEvil = game.players.filter(p => p.team === "Evil");
+        const rated = game.players.filter(p => !isTraveller(p));
+        const teamGood = rated.filter(p => p.team === "Good");
+        const teamEvil = rated.filter(p => p.team === "Evil");
 
         // Calculate team averages
         const avgGood = teamAverage(teamGood, players);
         const avgEvil = teamAverage(teamEvil, players);
 
         // Calculate expected scores
-        const expGood = expectedScore(avgGood, avgEvil);
+        const expGood = balance.expectedGood(game.game_mode, avgGood, avgEvil);
         const expEvil = 1.0 - expGood;
 
         // Determine results
@@ -162,12 +213,10 @@ export function recalcAll(gameLog) {
             const player = players[p.name];
             const ratingBefore = player.currentRating;
 
-            let delta;
-            if (p.team === "Good") {
-                delta = ELO_K_FACTOR * (resultGood - expGood);
-            } else {
-                delta = ELO_K_FACTOR * (resultEvil - expEvil);
-            }
+            const isRated = rated.includes(p);
+            const expected = p.team === "Good" ? expGood : expEvil;
+            const result = p.team === "Good" ? resultGood : resultEvil;
+            const delta = isRated ? ELO_K_FACTOR * (result - expected) : 0;
 
             const newRating = ratingBefore + delta;
             player.currentRating = newRating;
@@ -182,9 +231,12 @@ export function recalcAll(gameLog) {
                 ratingBefore,
                 newRating,
                 p.initial_team,
-                p.roles
+                p.roles,
+                { rated: isRated, expected }
             );
         }
+
+        balance.record(game.game_mode, game.winning_team);
     }
 
     return players;
@@ -203,16 +255,30 @@ export function pctToStr(value) {
 }
 
 /**
+ * How far luck alone typically moves a rating after this many games. An average
+ * player ends up within this distance of the starting rating about 2 out of 3 times.
+ * (Formula fitted to simulated games between equally strong players.)
+ */
+export function ratingMargin(games) {
+    const pull = ELO_K_FACTOR / 1280; // Ratings are pulled back to the average
+    if (pull <= 0 || pull >= 1) return 0;
+    return ELO_K_FACTOR / 2 * Math.sqrt((1 - (1 - pull) ** games) / pull);
+}
+
+/**
  * Get leaderboard data from players object.
  * @param {Object} players - Map of player name to Player object
  * @param {number} minGames - Minimum games required to appear on leaderboard
+ * @param {boolean} includeProvisional - Also return players with too few games,
+ *   at the end and with rank null
  * @returns {Array} Sorted array of player data for leaderboard
  */
-export function getLeaderboard(players, minGames = MIN_GAMES_FOR_LEADERBOARD) {
+export function getLeaderboard(players, minGames = MIN_GAMES_FOR_LEADERBOARD, includeProvisional = false) {
     const leaderboard = [];
 
     for (const [name, player] of Object.entries(players)) {
-        if (player.gamesOverall < minGames) {
+        const provisional = player.gamesOverall < minGames;
+        if (provisional && !includeProvisional) {
             continue;
         }
 
@@ -221,6 +287,8 @@ export function getLeaderboard(players, minGames = MIN_GAMES_FOR_LEADERBOARD) {
         leaderboard.push({
             name: player.name,
             rating: player.currentRating,
+            margin: ratingMargin(player.ratedGames),
+            provisional,
             gamesPlayed: player.gamesOverall,
             overallWinPct: winPcts.overall,
             goodWinPct: winPcts.good,
@@ -230,12 +298,14 @@ export function getLeaderboard(players, minGames = MIN_GAMES_FOR_LEADERBOARD) {
         });
     }
 
-    // Sort by rating (highest first)
-    leaderboard.sort((a, b) => b.rating - a.rating);
+    // Ranked players first, then by rating (highest first)
+    leaderboard.sort((a, b) => a.provisional - b.provisional || b.rating - a.rating);
 
-    // Add rank
+    // Add rank. The same rating on screen gives the same rank (1, 2, 2, 4).
     leaderboard.forEach((player, index) => {
-        player.rank = index + 1;
+        const previous = leaderboard[index - 1];
+        const tied = previous && Math.round(previous.rating) === Math.round(player.rating);
+        player.rank = player.provisional ? null : tied ? previous.rank : index + 1;
     });
 
     return leaderboard;
@@ -246,7 +316,7 @@ export function getLeaderboard(players, minGames = MIN_GAMES_FOR_LEADERBOARD) {
  * @param {Object} player - Player object from leaderboard
  * @param {number} startGame - Starting game number
  * @param {number} endGame - Ending game number
- * @returns {number|null} Rating delta or null if can't calculate
+ * @returns {number|null} Rating delta or null if the player did not play in the range
  */
 export function getRatingDelta(player, startGame, endGame) {
     if (startGame === null || endGame === null) {
@@ -254,7 +324,7 @@ export function getRatingDelta(player, startGame, endGame) {
     }
 
     const history = player.ratingHistory;
-    if (!history || history.length === 0) {
+    if (!history || !history.some(entry => entry.gameNumber >= startGame && entry.gameNumber <= endGame)) {
         return null;
     }
 
@@ -294,4 +364,29 @@ export function getRatingDelta(player, startGame, endGame) {
     }
 
     return ratingAfter - ratingBefore;
+}
+
+/**
+ * Sort the leaderboard by a column. Provisional players always come last, and
+ * players without a value (no games as Evil, for example) after those with one.
+ * @returns {Array} New sorted array
+ */
+export function sortLeaderboard(leaderboard, column, ascending) {
+    const value = {
+        name: player => player.name.toLowerCase(),
+        rank: player => player.rank ?? -player.rating,
+        overall: player => player.overallWinPct,
+        good: player => player.goodWinPct,
+        evil: player => player.evilWinPct,
+        games: player => player.gamesPlayed
+    }[column] || (player => player.rating);
+
+    return [...leaderboard].sort((a, b) => {
+        const x = value(a);
+        const y = value(b);
+        const order = typeof x === 'string' ? x.localeCompare(y) : x - y;
+        return a.provisional - b.provisional
+            || (x === null) - (y === null)
+            || (ascending ? order : -order);
+    });
 }

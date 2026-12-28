@@ -16,7 +16,7 @@ const byId = id => document.getElementById(id);
 const display = text => escapeHtml(String(text || '').replace(/_/g, ' '));
 const plural = (count, word, many = `${word}s`) => `${count} ${count === 1 ? word : many}`;
 const percent = value => value === null ? '-' : `${pctToStr(value)}%`;
-const record = entry => `${percent(entry.winPct)} won in ${plural(entry.games, 'game')}`;
+const record = entry => `${percent(entry.winPct)} won in ${plural(entry.games, 'game')} (expected ${percent(entry.expectedPct)})`;
 
 async function init() {
     try {
@@ -69,7 +69,7 @@ function showProfile(profile) {
             <div class="stat-detail">${detail}</div>
         </div>`;
     byId('profile-summary').innerHTML = [
-        card(profile.rating.toFixed(0), 'Rating', profile.rank
+        card(`${profile.rating.toFixed(0)} <small class="rating-margin">±${profile.margin.toFixed(0)}</small>`, 'Rating', profile.rank
             ? `Rank ${profile.rank} of ${profile.rankedPlayers}`
             : `${plural(profile.gamesUntilRank, 'more game')} needed for a rank`),
         card(percent(profile.winPct), 'Overall Win %', `${profile.wins} of ${plural(profile.games, 'game')}`),
@@ -121,12 +121,15 @@ function showRoles(roles) {
 
 function showGames(history) {
     const render = items => {
-        byId('profile-games').innerHTML = items.map(({ game, win, team, roles, delta }) => `<tr>
+        byId('profile-games').innerHTML = items.map(({ game, win, team, roles, delta, expected, rated }) => `<tr>
             <td>${escapeHtml(game.episode_title || `#${game.game_id}`)}</td>
             <td>${display(game.game_mode) || '-'}</td>
             <td class="${team === 'Good' ? 'good-text' : 'evil-text'}">${roles.filter(Boolean).map(display).join(' → ') || team}</td>
+            <td>${(expected * 100).toFixed(0)}%</td>
             <td>${win ? 'Won' : 'Lost'}</td>
-            <td class="${delta >= 0 ? 'delta-positive-text' : 'delta-negative-text'}">${delta >= 0 ? '+' : ''}${delta.toFixed(1)}</td>
+            ${rated
+                ? `<td class="${delta >= 0 ? 'delta-positive-text' : 'delta-negative-text'}">${delta >= 0 ? '+' : ''}${delta.toFixed(1)}</td>`
+                : '<td title="Travellers are not rated">-</td>'}
         </tr>`).join('');
     };
     render(history.slice(0, RECENT_GAMES));

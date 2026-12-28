@@ -440,6 +440,9 @@ function updateScriptsTab() {
 // CHARACTERS TAB
 // ==========================================
 
+// Fewer games than this says little about a character: shown in grey, at the bottom
+const MIN_CHARACTER_GAMES = 5;
+
 /**
  * Update the characters tab table.
  */
@@ -457,15 +460,17 @@ function updateCharactersTab() {
         const eloData = characterEloRatings[char.character];
         return {
             ...char,
-            elo: eloData ? Math.round(eloData.rating) : DEFAULT_RATING
+            elo: eloData ? Math.round(eloData.rating) : DEFAULT_RATING,
+            fewGames: char.games < MIN_CHARACTER_GAMES
         };
-    });
+    }).sort((a, b) => a.fewGames - b.fewGames);
 
     for (const char of charactersWithElo) {
         const row = document.createElement('tr');
         row.dataset.character = char.character;
         row.dataset.roleType = char.role_type;
         row.dataset.elo = char.elo;
+        row.classList.toggle('few-games', char.fewGames);
 
         // Color-code ELO: green if at or above the starting rating, red if below
         const eloClass = char.elo >= DEFAULT_RATING ? 'elo-positive' : 'elo-negative';
@@ -1398,6 +1403,9 @@ function sortCharactersTable(sortKey, ascending) {
     }[sortKey];
 
     rows.sort((a, b) => {
+        const fewGames = a.classList.contains('few-games') - b.classList.contains('few-games');
+        if (fewGames !== 0) return fewGames;
+
         let aVal = a.cells[colIndex].textContent.trim();
         let bVal = b.cells[colIndex].textContent.trim();
 

@@ -2,7 +2,7 @@
  * Blood on the Clocktower Stats - Main Application
  */
 
-import { recalcAll, getLeaderboard, pctToStr, getRatingDelta } from './elo.js';
+import { recalcAll, getLeaderboard, pctToStr, getRatingDelta, sortLeaderboard } from './elo.js';
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { initGameEntry, updatePlayerNames } from './gameEntry.js';
 import { categorizeScript, setScriptCategories } from './config.js';
@@ -166,7 +166,11 @@ function getFilteredGames() {
 function recalcForFilter() {
     const filteredGames = getFilteredGames();
     players = recalcAll(filteredGames);
-    leaderboard = getLeaderboard(players);
+    leaderboard = getLeaderboard(players, undefined, true);
+
+    const note = document.getElementById('rating-note');
+    note.textContent = currentGameTypeFilter === 'all' ? '' :
+        `These are separate ratings, calculated from ${currentGameTypeFilter === 'normal' ? 'Normal' : 'Teensyville'} games only.`;
 }
 
 /**
@@ -219,48 +223,10 @@ function updateStatsSummary() {
 function renderLeaderboard() {
     const { start, end } = parseGameRange(gameRangeInput.value);
 
-    // Sort the leaderboard
-    const sortedLeaderboard = [...leaderboard].sort((a, b) => {
-        let aVal, bVal;
+    // Without a range there is nothing to show in the Delta column
+    document.querySelector('.leaderboard-table').classList.toggle('no-delta', start === null || end === null);
 
-        switch (currentSort.column) {
-            case 'rank':
-                aVal = a.rank;
-                bVal = b.rank;
-                break;
-            case 'name':
-                aVal = a.name.toLowerCase();
-                bVal = b.name.toLowerCase();
-                return currentSort.ascending
-                    ? aVal.localeCompare(bVal)
-                    : bVal.localeCompare(aVal);
-            case 'rating':
-                aVal = a.rating;
-                bVal = b.rating;
-                break;
-            case 'overall':
-                aVal = a.overallWinPct || 0;
-                bVal = b.overallWinPct || 0;
-                break;
-            case 'good':
-                aVal = a.goodWinPct || 0;
-                bVal = b.goodWinPct || 0;
-                break;
-            case 'evil':
-                aVal = a.evilWinPct || 0;
-                bVal = b.evilWinPct || 0;
-                break;
-            case 'games':
-                aVal = a.gamesPlayed;
-                bVal = b.gamesPlayed;
-                break;
-            default:
-                aVal = a.rating;
-                bVal = b.rating;
-        }
-
-        return currentSort.ascending ? aVal - bVal : bVal - aVal;
-    });
+    const sortedLeaderboard = sortLeaderboard(leaderboard, currentSort.column, currentSort.ascending);
 
     // Clear existing rows
     tableBodyEl.innerHTML = '';
@@ -273,7 +239,7 @@ function renderLeaderboard() {
         const deltaTextClass = delta !== null ? (delta > 0 ? 'delta-positive-text' : delta < 0 ? 'delta-negative-text' : '') : '';
 
         const row = document.createElement('tr');
-        row.className = `clickable ${deltaClass}`;
+        row.className = `clickable ${deltaClass} ${player.provisional ? 'provisional' : ''}`;
         row.dataset.playerName = player.name;
 
         // Rank styling
@@ -283,13 +249,13 @@ function renderLeaderboard() {
         else if (player.rank === 3) rankClass = 'rank-3';
 
         row.innerHTML = `
-            <td class="rank ${rankClass}">${player.rank}</td>
-            <td class="player-name">${escapeHtml(formatPlayerName(player.name))}</td>
-            <td class="rating">${player.rating.toFixed(1)}</td>
+            <td class="rank ${rankClass}">${player.rank ?? '-'}</td>
+            <td class="player-name">${escapeHtml(formatPlayerName(player.name))}${player.provisional ? ' <span class="provisional-label">provisional</span>' : ''}</td>
+            <td class="rating">${player.rating.toFixed(0)} <span class="rating-margin">±${player.margin.toFixed(0)}</span></td>
             <td class="delta ${deltaTextClass}">${deltaStr}</td>
             <td class="pct">
                 <div class="pct-bar">
-                    <span>${pctToStr(player.overallWinPct)}%</span>
+                    <span>${pctLabel(player.overallWinPct)}</span>
                     <div class="bar">
                         <div class="bar-fill overall" style="width: ${player.overallWinPct || 0}%"></div>
                     </div>
@@ -297,7 +263,7 @@ function renderLeaderboard() {
             </td>
             <td class="pct">
                 <div class="pct-bar">
-                    <span>${pctToStr(player.goodWinPct)}%</span>
+                    <span>${pctLabel(player.goodWinPct)}</span>
                     <div class="bar">
                         <div class="bar-fill good" style="width: ${player.goodWinPct || 0}%"></div>
                     </div>
@@ -305,7 +271,7 @@ function renderLeaderboard() {
             </td>
             <td class="pct">
                 <div class="pct-bar">
-                    <span>${pctToStr(player.evilWinPct)}%</span>
+                    <span>${pctLabel(player.evilWinPct)}</span>
                     <div class="bar">
                         <div class="bar-fill evil" style="width: ${player.evilWinPct || 0}%"></div>
                     </div>
@@ -320,6 +286,11 @@ function renderLeaderboard() {
 
     // Update column headers for sort indicators
     updateSortIndicators();
+}
+
+/** Percentage, or "-" when there are no games to calculate it from */
+function pctLabel(value) {
+    return value === null ? '-' : `${pctToStr(value)}%`;
 }
 
 /**
@@ -374,7 +345,7 @@ function setupEventListeners() {
                 currentSort.ascending = !currentSort.ascending;
             } else {
                 currentSort.column = column;
-                currentSort.ascending = column === 'name'; // Default ascending for name
+                currentSort.ascending = column === 'name' || column === 'rank';
             }
             renderLeaderboard();
         });

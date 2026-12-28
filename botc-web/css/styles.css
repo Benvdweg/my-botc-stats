@@ -1355,3 +1355,44 @@ footer a:hover {
     margin-top: 12px;
     text-align: center;
 }
+
+/* Rating details on the leaderboard */
+.leaderboard-table.no-delta th:nth-child(4),
+.leaderboard-table.no-delta td:nth-child(4) {
+    display: none;
+}
+
+.leaderboard-table tr.provisional td {
+    color: var(--text-secondary);
+}
+
+.provisional-label,
+.rating-margin,
+.rating-note,
+.rating-help {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: normal;
+}
+
+.rating-note:not(:empty),
+.rating-help {
+    margin-bottom: 12px;
+}
+
+.rating-help summary {
+    cursor: pointer;
+}
+
+.rating-help ul {
+    margin: 8px 0 0 20px;
+    line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding-left: 5px;
+        padding-right: 5px;
+    }
+}

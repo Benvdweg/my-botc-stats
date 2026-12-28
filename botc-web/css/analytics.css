@@ -911,3 +911,14 @@
 #storytellers-body tr:hover {
     background: rgba(var(--accent-rgb), 0.1);
 }
+
+/* Too few games to say much */
+.few-games td {
+    opacity: 0.5;
+}
+
+.few-games-note {
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}

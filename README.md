@@ -5,7 +5,7 @@ A free, open-source leaderboard and analytics dashboard for [Blood on the Clockt
 **[Live Demo](https://rossfw.github.io/botc-stats/botc-web/)**
 
 **Features:**
-- ELO-based leaderboard with player rankings
+- ELO-based leaderboard with player rankings; unexpected wins are worth more, based on earlier games on the same script
 - Player profiles with their own link: rating history, best role, best teammate, recent games
 - Analytics dashboard: scripts, characters, players, storytellers, head-to-head matchups
 - Works on GitHub Pages (free website/hosting) to share with friends
@@ -124,7 +124,7 @@ All settings are in `botc-web/js/site-config.js` (edit via the pencil icon on Gi
 | `supabaseUrl` | `YOUR_SUPABASE_URL` | Your Supabase Project URL |
 | `supabaseAnonKey` | `YOUR_SUPABASE_ANON_KEY` | Your Supabase **Publishable key** (starts with `sb_publishable_`) |
 | `communityName` | `Blood on the Clocktower` | Shown in the site header |
-| `minGamesForLeaderboard` | `1` | Min games to appear on leaderboard |
+| `minGamesForLeaderboard` | `1` | Min games to get a rank (others are shown as provisional) |
 | `defaultRating` | `1500` | Starting ELO for new players |
 | `kFactor` | `32` | ELO volatility (higher = bigger swings) |
 
