@@ -6,7 +6,7 @@ import { recalcAll, getLeaderboard, pctToStr, getRatingDelta } from './elo.js';
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { initGameEntry, updatePlayerNames } from './gameEntry.js';
 import { categorizeScript, setScriptCategories } from './config.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, updateScrollLock } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 
 // Global state
@@ -222,23 +222,19 @@ function parseGameRange() {
         return { start: null, end: null };
     }
 
-    try {
-        if (rangeStr.includes('-')) {
-            const parts = rangeStr.split('-');
-            if (parts.length === 2) {
-                const start = parts[0].trim() ? parseInt(parts[0].trim()) : null;
-                const end = parts[1].trim() ? parseInt(parts[1].trim()) : null;
-                return { start, end };
-            }
-        } else {
-            const gameNum = parseInt(rangeStr);
-            return { start: gameNum, end: gameNum };
-        }
-    } catch {
-        return { start: null, end: null };
-    }
+    const parts = rangeStr.split('-');
+    if (parts.length > 2) return { start: null, end: null };
 
-    return { start: null, end: null };
+    const [start, end] = [parts[0], parts[parts.length - 1]].map(part => {
+        const number = parseInt(part, 10);
+        return Number.isNaN(number) ? null : number;
+    });
+
+    // Accept a reversed range such as 69-67
+    if (start !== null && end !== null && start > end) {
+        return { start: end, end: start };
+    }
+    return { start, end };
 }
 
 /**
@@ -436,7 +432,7 @@ function showPlayerModal(player) {
 
     // Show modal
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 
     // Render chart using Chart.js
     renderRatingChart(player, chartContainer);
@@ -448,7 +444,7 @@ function showPlayerModal(player) {
 function closePlayerModal() {
     const modal = document.querySelector('.modal-overlay');
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    updateScrollLock();
 
     // Destroy existing chart
     const chartContainer = document.getElementById('rating-chart');

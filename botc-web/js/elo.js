@@ -128,7 +128,7 @@ function teamAverage(teamList, players) {
  * @returns {Object} Map of player name to Player object with calculated stats
  */
 export function recalcAll(gameLog) {
-    const players = {};
+    const players = Object.create(null); // No built-in keys such as "constructor"
 
     // Sort games chronologically by game_id
     const sortedGames = [...gameLog].sort((a, b) => a.game_id - b.game_id);

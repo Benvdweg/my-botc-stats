@@ -23,6 +23,7 @@ import {
 } from './supabase.js';
 
 import { initAutocomplete } from './autocomplete.js';
+import { updateScrollLock } from './utils.js';
 import { FABLED, LORICS, getCharacterRoleType } from './config.js';
 
 // Cache for scripts
@@ -364,7 +365,7 @@ function openModal() {
     if (editMode) resetToAddMode();
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 
     // Check if we already have a valid code
     const storedCode = getStoredCode();
@@ -394,7 +395,7 @@ function closeModal() {
 
     cancelAutoClose();
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    updateScrollLock();
 
     // Reset edit mode if closing
     if (editMode) {
@@ -794,7 +795,7 @@ function hideSuccess(element) {
  */
 function openSearchModal() {
     searchModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 
     // Check if we have edit permission stored
     const level = getStoredPermissionLevel();
@@ -814,7 +815,7 @@ function openSearchModal() {
  */
 function closeSearchModal() {
     searchModal.classList.remove('active');
-    document.body.style.overflow = '';
+    updateScrollLock();
 }
 
 /**
@@ -987,7 +988,7 @@ async function loadGameForEdit(gameId) {
 
         // Show the game entry modal
         modal.classList.add('active');
-        document.body.style.overflow = 'hidden';
+        updateScrollLock();
         codeStep.style.display = 'none';
         formStep.style.display = 'block';
 
@@ -1097,7 +1098,7 @@ function openNewScriptModal() {
     if (!newScriptModal) return;
 
     newScriptModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 
     // Clear previous values and errors
     if (newScriptName) newScriptName.value = '';
@@ -1118,7 +1119,7 @@ function openNewScriptModal() {
 function closeNewScriptModal() {
     if (!newScriptModal) return;
     newScriptModal.classList.remove('active');
-    document.body.style.overflow = '';
+    updateScrollLock();
 }
 
 /**

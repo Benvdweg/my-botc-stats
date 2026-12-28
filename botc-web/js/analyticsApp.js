@@ -4,7 +4,7 @@
 
 import { fetchGames, fetchScripts, isDemoMode } from './supabase.js';
 import { setScriptCategories } from './config.js';
-import { escapeHtml } from './utils.js';
+import { escapeHtml, updateScrollLock } from './utils.js';
 import SITE_CONFIG from './site-config.js';
 import {
     StorytellerAnalytics,
@@ -851,7 +851,7 @@ function showGameHistory(title, badge, games) {
     }
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 }
 
 /**
@@ -947,7 +947,7 @@ function showGameDetail(game) {
     renderPlayers(document.getElementById('game-detail-evil-body'), (game.players || []).filter(p => p.team === 'Evil'));
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 }
 
 /**
@@ -957,7 +957,7 @@ function closeGameDetail() {
     const modal = document.getElementById('game-detail-modal');
     if (modal) {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        updateScrollLock();
     }
 }
 
@@ -968,7 +968,7 @@ function closeScriptDetail() {
     const modal = document.getElementById('script-detail-modal');
     if (modal) {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        updateScrollLock();
     }
 }
 
@@ -1259,7 +1259,7 @@ function showStorytellerDetail(storytellerName) {
     }
 
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 }
 
 /**
@@ -1269,7 +1269,7 @@ function closeStorytellerDetail() {
     const modal = document.getElementById('storyteller-detail-modal');
     if (modal) {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        updateScrollLock();
         if (stWinRateChart) {
             stWinRateChart.destroy();
             stWinRateChart = null;
@@ -1567,7 +1567,7 @@ function showCharacterDetail(characterName, roleType, elo) {
 
     // Show modal
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    updateScrollLock();
 
     // Set up close handlers
     const closeBtn = modal.querySelector('.modal-close');
@@ -1584,6 +1584,6 @@ function closeCharacterDetail() {
     const modal = document.getElementById('character-detail-modal');
     if (modal) {
         modal.classList.remove('active');
-        document.body.style.overflow = '';
+        updateScrollLock();
     }
 }

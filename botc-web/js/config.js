@@ -291,14 +291,14 @@ export function getCharacterRoleType(characterName) {
     const normalized = normalizeCharacterName(characterName);
 
     // Try exact match first
-    if (CHARACTER_ROLE_TYPES[normalized]) {
+    if (Object.hasOwn(CHARACTER_ROLE_TYPES, normalized)) {
         return CHARACTER_ROLE_TYPES[normalized];
     }
 
     // Try with hyphen replaced by underscore
     if (normalized.includes("-")) {
         const altNormalized = normalized.replace(/-/g, "_");
-        if (CHARACTER_ROLE_TYPES[altNormalized]) {
+        if (Object.hasOwn(CHARACTER_ROLE_TYPES, altNormalized)) {
             return CHARACTER_ROLE_TYPES[altNormalized];
         }
     }
@@ -306,7 +306,7 @@ export function getCharacterRoleType(characterName) {
     // Try with underscore replaced by hyphen
     if (normalized.includes("_")) {
         const altNormalized = normalized.replace(/_/g, "-");
-        if (CHARACTER_ROLE_TYPES[altNormalized]) {
+        if (Object.hasOwn(CHARACTER_ROLE_TYPES, altNormalized)) {
             return CHARACTER_ROLE_TYPES[altNormalized];
         }
     }

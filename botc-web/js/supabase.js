@@ -7,6 +7,7 @@
 
 import SITE_CONFIG from './site-config.js';
 import { DEMO_GAMES } from './demo-data.js';
+import { mergeNameVariants } from './utils.js';
 
 // ==========================================
 // DEMO MODE DETECTION
@@ -44,21 +45,33 @@ async function initSupabase() {
  */
 export async function fetchGames() {
     if (IS_DEMO) {
-        return DEMO_GAMES;
+        return mergeNameVariants(DEMO_GAMES);
     }
 
     await initSupabase();
-    const { data, error } = await supabase
-        .from('games')
-        .select('*')
-        .order('game_id', { ascending: true });
 
-    if (error) {
-        console.error('Error fetching games:', error);
-        throw error;
-    }
+    // Supabase returns a limited number of rows per request (1000 by default),
+    // so keep fetching until we have all of them
+    const rows = [];
+    let total = 0;
+    do {
+        const { data, count, error } = await supabase
+            .from('games')
+            .select('*', { count: 'exact' })
+            .order('game_id', { ascending: true })
+            .range(rows.length, rows.length + 999);
 
-    return data.map(game => ({
+        if (error) {
+            console.error('Error fetching games:', error);
+            throw error;
+        }
+
+        if (data.length === 0) break;
+        rows.push(...data);
+        total = count ?? 0;
+    } while (rows.length < total);
+
+    return mergeNameVariants(rows.map(game => ({
         game_id: game.game_id,
         date: game.date,
         players: game.players,
@@ -67,7 +80,7 @@ export async function fetchGames() {
         story_teller: game.story_teller,
         modifiers: game.modifiers || null,
         episode_title: game.episode_title
-    }));
+    })));
 }
 
 /**

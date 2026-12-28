@@ -146,13 +146,14 @@ export class StorytellerAnalytics {
         // Filter by modifier
         this.games = filterByModifier(games, modifierFilter);
 
-        this.scriptStats = {};
+        // Objects without built-in keys, so names like "constructor" are safe
+        this.scriptStats = Object.create(null);
         this.categoryTotals = {
             Normal: { games: 0, good_wins: 0, evil_wins: 0 },
             Teensyville: { games: 0, good_wins: 0, evil_wins: 0 }
         };
-        this.playerStats = {};
-        this.modifierStats = { fabled: {}, lorics: {} };
+        this.playerStats = Object.create(null);
+        this.modifierStats = { fabled: Object.create(null), lorics: Object.create(null) };
 
         this._computeScriptStats();
         this._computePlayerStats();
@@ -219,8 +220,8 @@ export class StorytellerAnalytics {
                         good_wins: 0,
                         evil_games: 0,
                         evil_wins: 0,
-                        scripts: {},
-                        roles: {}
+                        scripts: Object.create(null),
+                        roles: Object.create(null)
                     };
                 }
 
@@ -336,7 +337,7 @@ export class StorytellerAnalytics {
      * @returns {Array} Array of { name, games, good_wins, evil_wins, good_pct, evil_pct, balance }
      */
     getStorytellerStats() {
-        const stats = {};
+        const stats = Object.create(null);
         for (const game of this.games) {
             const stVal = game.story_teller || '';
             if (!stVal) continue;
@@ -471,12 +472,12 @@ export class StorytellerAnalytics {
         }
 
         // Aggregate per-character stats
-        const charStats = {};
+        const charStats = Object.create(null);
         for (const game of filteredGames) {
             const winningTeam = game.winning_team;
 
             // Map each role to teams of players with that role
-            const roleTeams = {};
+            const roleTeams = Object.create(null);
             for (const p of (game.players || [])) {
                 const role = p.role || '';
                 if (!role) continue;
@@ -669,7 +670,7 @@ const CHARACTER_INITIAL_RATING = 1500;
  * @returns {Object} Map of character name to {rating, games, wins}
  */
 export function calculateCharacterElo(games) {
-    const ratings = {};  // character_name -> { rating, games, wins }
+    const ratings = Object.create(null);  // character_name -> { rating, games, wins }
 
     // Sort games by game_id to ensure consistent chronological order
     const sortedGames = [...games].sort((a, b) => a.game_id - b.game_id);
@@ -766,9 +767,9 @@ function averageRating(characters, ratings) {
  * @returns {Object} Breakdown with wins/losses by script and players who played it
  */
 export function getCharacterScriptBreakdown(games, characterName) {
-    const winsByScript = {};   // script -> count
-    const lossesByScript = {}; // script -> count
-    const playerCounts = {};   // player -> count (for "Played By" - still counts each player)
+    const winsByScript = Object.create(null);   // script -> count
+    const lossesByScript = Object.create(null); // script -> count
+    const playerCounts = Object.create(null);   // player -> count (for "Played By" - still counts each player)
     let totalWins = 0;
     let totalGames = 0;
 
