@@ -1618,6 +1618,15 @@
           "Witch"
         ],
         "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
       }
     ],
     "winning_team": "Evil",
@@ -3157,7 +3166,7 @@
     "story_teller": "Yigit",
     "modifiers": null,
     "created_at": "2026-05-10T20:53:32.181603+00:00",
-    "episode_title": null
+    "episode_title": "Slayer Does It Again"
   },
   {
     "id": 44,
@@ -3242,7 +3251,7 @@
     "story_teller": "Yigit",
     "modifiers": null,
     "created_at": "2026-05-10T20:54:12.074352+00:00",
-    "episode_title": null
+    "episode_title": "The Ringmaster"
   },
   {
     "id": 45,
@@ -3309,7 +3318,7 @@
     "story_teller": "Ben",
     "modifiers": null,
     "created_at": "2026-05-14T20:26:15.030705+00:00",
-    "episode_title": null
+    "episode_title": "Lost At Sea"
   },
   {
     "id": 46,
@@ -3367,7 +3376,7 @@
     "story_teller": "Gijs",
     "modifiers": null,
     "created_at": "2026-05-14T20:51:00.233641+00:00",
-    "episode_title": null
+    "episode_title": "Dead Man Walking"
   },
   {
     "id": 47,
@@ -3461,7 +3470,7 @@
     "story_teller": "Yigit",
     "modifiers": null,
     "created_at": "2026-12-27T23:27:52.154229+00:00",
-    "episode_title": null
+    "episode_title": "The Clocktower Returns"
   },
   {
     "id": 48,
@@ -3689,6 +3698,314 @@
     "story_teller": "Gijs",
     "modifiers": null,
     "created_at": "2026-12-27T23:48:31.566694+00:00",
+    "episode_title": "It's All Ogre Now"
+  },
+  {
+    "id": 51,
+    "game_id": 51,
+    "date": "2026-12-30T22:04:34.898488+00:00",
+    "players": [
+      {
+        "name": "Kaan",
+        "role": "Empath",
+        "team": "Good",
+        "roles": [
+          "Empath"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Vortox",
+        "team": "Evil",
+        "roles": [
+          "Vortox"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Clockmaker",
+        "team": "Good",
+        "roles": [
+          "Clockmaker"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Scarlet_Woman",
+        "team": "Evil",
+        "roles": [
+          "Scarlet_Woman"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Olav",
+        "role": "Courtier",
+        "team": "Good",
+        "roles": [
+          "Courtier"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "Race To The Bottom",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-30T22:04:34.898488+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 52,
+    "game_id": 52,
+    "date": "2026-12-30T22:05:28.666281+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Olav",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Professor",
+        "team": "Good",
+        "roles": [
+          "Professor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Evil_Twin",
+        "team": "Evil",
+        "roles": [
+          "Evil_Twin"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Good",
+    "game_mode": "On Thin Ice",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-30T22:05:28.666281+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 53,
+    "game_id": 53,
+    "date": "2026-12-30T22:06:47.836061+00:00",
+    "players": [
+      {
+        "name": "Kaan",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Yasar",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Mastermind",
+        "team": "Evil",
+        "roles": [
+          "Mastermind"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Casper",
+        "role": "Philosopher",
+        "team": "Good",
+        "roles": [
+          "Philosopher"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "On Thin Ice",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-30T22:06:47.836061+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 54,
+    "game_id": 54,
+    "date": "2026-12-30T22:07:41.440684+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Mastermind",
+        "team": "Evil",
+        "roles": [
+          "Mastermind"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Ben",
+        "role": "Philosopher",
+        "team": "Good",
+        "roles": [
+          "Philosopher"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Finn",
+        "role": "Professor",
+        "team": "Good",
+        "roles": [
+          "Professor"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Artist",
+        "team": "Good",
+        "roles": [
+          "Artist"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Casper",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "On Thin Ice",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-30T22:07:41.440684+00:00",
+    "episode_title": null
+  },
+  {
+    "id": 55,
+    "game_id": 55,
+    "date": "2026-12-30T22:08:24.31429+00:00",
+    "players": [
+      {
+        "name": "Yasar",
+        "role": "Slayer",
+        "team": "Good",
+        "roles": [
+          "Slayer"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Ben",
+        "role": "Mastermind",
+        "team": "Evil",
+        "roles": [
+          "Mastermind"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Finn",
+        "role": "Philosopher",
+        "team": "Good",
+        "roles": [
+          "Philosopher"
+        ],
+        "initial_team": "Good"
+      },
+      {
+        "name": "Kaan",
+        "role": "Pukka",
+        "team": "Evil",
+        "roles": [
+          "Pukka"
+        ],
+        "initial_team": "Evil"
+      },
+      {
+        "name": "Casper",
+        "role": "Seamstress",
+        "team": "Good",
+        "roles": [
+          "Seamstress"
+        ],
+        "initial_team": "Good"
+      }
+    ],
+    "winning_team": "Evil",
+    "game_mode": "On Thin Ice",
+    "story_teller": "Yigit",
+    "modifiers": null,
+    "created_at": "2026-12-30T22:08:24.31429+00:00",
     "episode_title": null
   }
 ]
